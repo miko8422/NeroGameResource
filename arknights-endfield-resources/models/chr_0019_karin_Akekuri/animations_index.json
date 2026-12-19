@@ -1,0 +1,2796 @@
+{
+  "charId": "chr_0019_karin",
+  "clipCount": 310,
+  "clips": [
+    {
+      "name": "A_actor_girl_ao_tilt_body_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_ao_tilt_body_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_ao_tilt_ikb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_ao_tilt_ikf",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_ao_tilt_pose",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_blown_end",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.7333,
+      "numFrames": 105,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_dead",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.2667,
+      "numFrames": 137,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_dodge_b_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.9333,
+      "numFrames": 177,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_dodge_b_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.9333,
+      "numFrames": 177,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_dodge_f_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.1333,
+      "numFrames": 69,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_dodge_f_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.1333,
+      "numFrames": 69,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_hit_b",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.6,
+      "numFrames": 37,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_hit_f",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.6,
+      "numFrames": 37,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_hit_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.5833,
+      "numFrames": 36,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_hit_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.6,
+      "numFrames": 37,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_normal_dodge_b_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.8,
+      "numFrames": 169,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_normal_dodge_b_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.8,
+      "numFrames": 169,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_step_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.8333,
+      "numFrames": 111,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_step_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.8333,
+      "numFrames": 111,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_stun_end",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_stun_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_tie",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_b",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_bf",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_bl",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_br",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_f",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_fb",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_fl",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_fr",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_loop_insuti",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_retreat",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_bl_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9333,
+      "numFrames": 237,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_bl_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.1667,
+      "numFrames": 251,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_br_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.1667,
+      "numFrames": 251,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_br_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9333,
+      "numFrames": 237,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_fl_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.6333,
+      "numFrames": 219,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_fl_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9667,
+      "numFrames": 239,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_fr_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9667,
+      "numFrames": 239,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_battle_walk_switch_fr_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.6333,
+      "numFrames": 219,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_cloth_correct",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_fall_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4833,
+      "numFrames": 90,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_fall_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4833,
+      "numFrames": 90,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_avoid_b",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_avoid_f",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_avoid_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_avoid_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_bump_f",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_bump_heavy_b",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_bump_heavy_f",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_bump_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_bump_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_land_block_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.05,
+      "numFrames": 244,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_land_block_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.05,
+      "numFrames": 244,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_jump_start_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_to_battle",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0833,
+      "numFrames": 66,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_turn_l_0",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_turn_l_180",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_turn_l_180 (1)",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_turn_l_90",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_turn_r_0",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_turn_r_180",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_idle_turn_r_90",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bomb_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.2833,
+      "numFrames": 138,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bomb_pose",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.0167,
+      "numFrames": 2,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bomb_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_aim_pose_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 90,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_attack",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_end_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.8,
+      "numFrames": 109,
+      "boneTracks": 90,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_pose_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 90,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_start_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.2833,
+      "numFrames": 78,
+      "boneTracks": 90,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_switch_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.7333,
+      "numFrames": 45,
+      "boneTracks": 90,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_to_aim_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 90,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_bow_to_hold_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 90,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 8.3333,
+      "numFrames": 501,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_01",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.6667,
+      "numFrames": 401,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_03",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 7.8333,
+      "numFrames": 471,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_04",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 7.7667,
+      "numFrames": 467,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_05",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.6667,
+      "numFrames": 401,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_06",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 9.1667,
+      "numFrames": 551,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_07",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 10.8333,
+      "numFrames": 651,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_08",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 10.3333,
+      "numFrames": 621,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_09",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 9.5,
+      "numFrames": 571,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_call_10",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.7333,
+      "numFrames": 345,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_check_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 80,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_check_end_dislike",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.8333,
+      "numFrames": 171,
+      "boneTracks": 80,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_check_end_like",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 80,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_check_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.8333,
+      "numFrames": 411,
+      "boneTracks": 80,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_check_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.1667,
+      "numFrames": 131,
+      "boneTracks": 80,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_collect_l",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_collect_r",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_cooking",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.2,
+      "numFrames": 373,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_drown",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.8333,
+      "numFrames": 231,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_exert_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_exert_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.0,
+      "numFrames": 241,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_exert_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.4333,
+      "numFrames": 87,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_nefarp2_grab",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.8333,
+      "numFrames": 171,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_operate_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.8333,
+      "numFrames": 111,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_operate_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_operate_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_pickup_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_pickup_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.9167,
+      "numFrames": 116,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_pickup_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.4167,
+      "numFrames": 86,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_rope_d_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.2833,
+      "numFrames": 138,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_rope_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.75,
+      "numFrames": 166,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_rope_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_rope_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.2667,
+      "numFrames": 317,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_shelter",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.4167,
+      "numFrames": 326,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_sit_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.8333,
+      "numFrames": 231,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_sit_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.5,
+      "numFrames": 271,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_sit_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_talkrighthandship",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.7333,
+      "numFrames": 345,
+      "boneTracks": 80,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_tap",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_thinkship_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.9833,
+      "numFrames": 120,
+      "boneTracks": 81,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_thinkship_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.9167,
+      "numFrames": 296,
+      "boneTracks": 81,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_thinkship_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 81,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_throw_l",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_throw_r",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_touch_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_touch_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_touch_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_watch_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_watch_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.4167,
+      "numFrames": 86,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_watch_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.75,
+      "numFrames": 46,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_sp_01",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.0,
+      "numFrames": 361,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_sp_02",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.0,
+      "numFrames": 361,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.1667,
+      "numFrames": 71,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_startup_b",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_startup_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_startup_f",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_startup_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_interact_zipline_stop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_bump_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_bump_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_jump_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_jump_start_l_02",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_jump_start_r_02",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_loop_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_loop_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_loop_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_loop_wading",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0167,
+      "numFrames": 62,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_start_lb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_start_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0167,
+      "numFrames": 62,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_start_rb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_stepon_d_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_stepon_d_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_stepon_u_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_stepon_u_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_stop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_stop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_to_walk_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5333,
+      "numFrames": 93,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_run_to_walk_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5333,
+      "numFrames": 93,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_bump_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8333,
+      "numFrames": 51,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_bump_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8333,
+      "numFrames": 51,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_dash_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_dash_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_dash_sp_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_dash_sp_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_jump_start_l_02",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_jump_start_r_02",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_loop_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_loop_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_loop_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_pivot_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_pivot_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.7667,
+      "numFrames": 47,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_start_lb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9667,
+      "numFrames": 59,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_start_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.7667,
+      "numFrames": 47,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_start_rb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9667,
+      "numFrames": 59,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_stepon_d_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_stepon_d_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_stepon_u_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_stepon_u_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_to_run_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_sprint_to_run_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_bump_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5667,
+      "numFrames": 95,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_bump_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5667,
+      "numFrames": 95,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_loop_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_loop_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_loop_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_loop_wading",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_pivot_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_pivot_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_quickstop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_quickstop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_start_l_0_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_start_l_180_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_start_l_90_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_start_r_0_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_start_r_180_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_start_r_90_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 101,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stepon_d_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stepon_d_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stepon_u_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stepon_u_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stop_strafe_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_walk_stop_strafe_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 88,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_girl_wind_loop_additive_body",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 87,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_air_atk_end",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.1667,
+      "numFrames": 191,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_air_atk_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_air_atk_start",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_attack_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_attack_02",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.75,
+      "numFrames": 226,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_attack_03",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.1667,
+      "numFrames": 191,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_attack_04",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.6667,
+      "numFrames": 221,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_blown_end",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.9667,
+      "numFrames": 179,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_blown_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3167,
+      "numFrames": 80,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_blown_start",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_combo_skill",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.55,
+      "numFrames": 274,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_dead",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 243,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_hit_heavy",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.8333,
+      "numFrames": 231,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_hit_whack_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 285,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_hit_whack_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 285,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 285,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_normal_skill",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.1667,
+      "numFrames": 251,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_power_attack",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.5,
+      "numFrames": 271,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_skill_ult",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 7.5,
+      "numFrames": 451,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_to_idle",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.6,
+      "numFrames": 157,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_walk_stop_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.2,
+      "numFrames": 73,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_battle_walk_stop_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.2,
+      "numFrames": 73,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_cloth_ik_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 55,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_cloth_ik_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 55,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_cloth_leanopenclose",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 55,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_cloth_openclose",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 55,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_cloth_tilt_fb1",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 3,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_cloth_tilt_fb2",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 3,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_cloth_tilt_rl",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 3,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_gacha",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 3.7833,
+      "numFrames": 228,
+      "boneTracks": 248,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_hair_roll",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 38,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_hair_yaw_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 38,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_hair_yaw_m",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 38,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_hair_yaw_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 38,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_idle_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.9833,
+      "numFrames": 120,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_idle_loop_additive_cloth",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.9833,
+      "numFrames": 120,
+      "boneTracks": 55,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_idle_to_battle",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_idle_to_relax",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 3.9167,
+      "numFrames": 236,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_interact_receive_gift",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.6667,
+      "numFrames": 281,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_interact_sit_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.1667,
+      "numFrames": 251,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_interact_sit_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.5,
+      "numFrames": 271,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_interact_sit_playcard_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.5,
+      "numFrames": 271,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_interact_sit_sp",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.0,
+      "numFrames": 301,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_interact_sit_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_lookat_body_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 114,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_lookat_body_m",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 114,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_lookat_body_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 114,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_relax_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_relax_react",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 8.9167,
+      "numFrames": 536,
+      "boneTracks": 245,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_relax_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 10.5,
+      "numFrames": 631,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_relax_sp_02",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 8.8333,
+      "numFrames": 531,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_run_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_sprint_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_sprint_stop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_sprint_stop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_uiteam_Idle01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_uiteam_Idle02",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_uiteam_Idle03",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_uiteam_Idle04",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_equip_to_overview_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 3.3333,
+      "numFrames": 201,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_ui_idle_to_relax",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 3.9167,
+      "numFrames": 236,
+      "boneTracks": 248,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_equip_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 248,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_skill_loop_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_start_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 4.2833,
+      "numFrames": 258,
+      "boneTracks": 248,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_to_equip_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.8333,
+      "numFrames": 171,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_to_skill_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.3333,
+      "numFrames": 201,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_to_upgrade_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_to_weapon_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.8333,
+      "numFrames": 171,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_upgrade_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_overview_weapon_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_ui_relax_loop",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 286,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_ui_relax_react",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 8.9167,
+      "numFrames": 536,
+      "boneTracks": 247,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_ui_relax_sp_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 10.5,
+      "numFrames": 631,
+      "boneTracks": 248,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_ui_relax_sp_02",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 8.8333,
+      "numFrames": 531,
+      "boneTracks": 248,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_skill_to_overview_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.8333,
+      "numFrames": 111,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_upgrade_to_overview_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 1.75,
+      "numFrames": 106,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_weapon_to_equip_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 3.4333,
+      "numFrames": 207,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_Karin_ui_weapon_to_overview_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.3667,
+      "numFrames": 143,
+      "boneTracks": 249,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_walk_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 246,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_karin_wind_loop_additive_cloth",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 247,
+      "morphTracks": 0
+    }
+  ]
+}
