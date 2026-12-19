@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeroGameResource — Arknights: Endfield 3D Model & Motion Showcase</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Telemetry & Branding Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-accent"></span>
+        <div>
+          <div class="brand-title">NERO GAME RESOURCE <span class="badge-gold">ENDFIELD ARCHIVE</span></div>
+          <div class="brand-sub">Playable Operator 3D Models, Cel Shader &amp; Avatar Motion Bank</div>
+        </div>
+      </div>
+
+      <div class="header-stats" id="globalStats">
+        <div class="stat-pill"><span class="stat-label">OPERATORS</span><span class="stat-val" id="statTotalChars">--</span></div>
+        <div class="stat-pill"><span class="stat-label">MOTIONS</span><span class="stat-val" id="statTotalAnims">--</span></div>
+        <div class="stat-pill"><span class="stat-label">ACTIVE RIG</span><span class="stat-val" id="statRigInfo">--</span></div>
+        <div class="stat-pill"><span class="stat-label">FPS</span><span class="stat-val" id="statFps">60</span></div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left Sidebar: Playable Character Roster -->
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <h2>OPERATOR ROSTER</h2>
+          <span class="count-tag" id="charCountTag">0</span>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="charSearch" class="search-input" placeholder="Search operator name or ID..." />
+          <select id="bodyTypeFilter" class="select-input">
+            <option value="ALL">All Body Types</option>
+          </select>
+        </div>
+        <div class="scroll-list" id="charList"></div>
+      </aside>
+
+      <!-- Center 3D WebGL2 Viewport -->
+      <main class="viewport-wrap">
+        <div id="canvasContainer" class="canvas-container"></div>
+
+        <!-- Floating Top-Left Active Operator Card -->
+        <div class="hud-card hud-top-left">
+          <div class="hud-char-id" id="hudCharId">chr_0004_pelica</div>
+          <div class="hud-char-name" id="hudCharName">Perlica</div>
+          <div class="hud-clip-name" id="hudClipName">Loading model...</div>
+        </div>
+
+        <!-- Floating Top-Right Shader & Camera Controls -->
+        <div class="hud-card hud-top-right">
+          <div class="control-group">
+            <label class="ctrl-label">SHADER MODE</label>
+            <div class="seg-btns">
+              <button class="seg-btn active" data-shader="cel" id="btnShaderCel">Anime Cel</button>
+              <button class="seg-btn" data-shader="pbr" id="btnShaderPbr">Standard PBR</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="ctrl-row">
+              <span>Ink Outlines</span>
+              <input type="checkbox" id="chkOutlines" checked />
+            </label>
+            <input type="range" id="rngOutline" min="0.0005" max="0.0045" step="0.0002" value="0.0018" />
+          </div>
+
+          <div class="control-group">
+            <label class="ctrl-row">
+              <span>Key Light Angle</span>
+              <span id="lblSunAngle">35°</span>
+            </label>
+            <input type="range" id="rngSunAngle" min="-180" max="180" step="2" value="35" />
+          </div>
+
+          <div class="control-group">
+            <label class="ctrl-label">CAMERA PRESET</label>
+            <div class="seg-btns">
+              <button class="seg-btn active" data-cam="full">Full</button>
+              <button class="seg-btn" data-cam="face">Face</button>
+              <button class="seg-btn" data-cam="action">Wide</button>
+            </div>
+          </div>
+
+          <div class="control-group toggles-inline">
+            <label><input type="checkbox" id="chkTurntable" /> Turntable</label>
+            <label><input type="checkbox" id="chkSkeleton" /> Bones</label>
+            <label><input type="checkbox" id="chkRootLock" /> Lock Root XZ</label>
+          </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="spinner"></div>
+          <div class="loading-text" id="loadingText">Initializing 3D Viewport...</div>
+        </div>
+
+        <!-- Bottom Playback & Timeline Scrubber Bar -->
+        <div class="timeline-bar">
+          <button class="icon-btn" id="btnPlayPause" title="Play / Pause (Space)">❚❚</button>
+          <button class="icon-btn" id="btnResetPose" title="Bind T-Pose">T</button>
+
+          <div class="scrubber-wrap">
+            <input type="range" id="timelineScrubber" min="0" max="1" step="0.001" value="0" />
+            <div class="time-readout">
+              <span id="lblCurTime">0.00s</span> / <span id="lblDurTime">0.00s</span>
+              <span class="frame-readout" id="lblFrameInfo">(Frame 0 / 0)</span>
+            </div>
+          </div>
+
+          <select id="speedSelect" class="select-compact" title="Playback Speed">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+
+          <label class="loop-toggle"><input type="checkbox" id="chkLoop" checked /> Loop</label>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Avatar Animation Bank -->
+      <aside class="panel panel-right">
+        <div class="panel-header">
+          <h2>AVATAR MOTIONS</h2>
+          <span class="count-tag" id="animCountTag">0</span>
+        </div>
+
+        <div class="cat-tabs" id="catTabs">
+          <button class="cat-tab active" data-cat="ALL">All</button>
+          <button class="cat-tab" data-cat="3c">3C</button>
+          <button class="cat-tab" data-cat="battle">Battle</button>
+          <button class="cat-tab" data-cat="ui">UI</button>
+          <button class="cat-tab" data-cat="interact">Interact</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="animSearch" class="search-input" placeholder="Filter animations (e.g. idle, run, attack, ult)..." />
+        </div>
+
+        <div class="scroll-list" id="animList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

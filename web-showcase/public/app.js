@@ -1,0 +1,978 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+
+// ---------------------------------------------------------------------------
+// DOM References
+// ---------------------------------------------------------------------------
+const el = {
+  canvasContainer: document.getElementById('canvasContainer'),
+  statTotalChars: document.getElementById('statTotalChars'),
+  statTotalAnims: document.getElementById('statTotalAnims'),
+  statRigInfo: document.getElementById('statRigInfo'),
+  statFps: document.getElementById('statFps'),
+  charCountTag: document.getElementById('charCountTag'),
+  charSearch: document.getElementById('charSearch'),
+  bodyTypeFilter: document.getElementById('bodyTypeFilter'),
+  charList: document.getElementById('charList'),
+  animCountTag: document.getElementById('animCountTag'),
+  catTabs: document.getElementById('catTabs'),
+  animSearch: document.getElementById('animSearch'),
+  animList: document.getElementById('animList'),
+  hudCharId: document.getElementById('hudCharId'),
+  hudCharName: document.getElementById('hudCharName'),
+  hudClipName: document.getElementById('hudClipName'),
+  btnShaderCel: document.getElementById('btnShaderCel'),
+  btnShaderPbr: document.getElementById('btnShaderPbr'),
+  chkOutlines: document.getElementById('chkOutlines'),
+  rngOutline: document.getElementById('rngOutline'),
+  rngSunAngle: document.getElementById('rngSunAngle'),
+  lblSunAngle: document.getElementById('lblSunAngle'),
+  chkTurntable: document.getElementById('chkTurntable'),
+  chkSkeleton: document.getElementById('chkSkeleton'),
+  chkRootLock: document.getElementById('chkRootLock'),
+  loadingOverlay: document.getElementById('loadingOverlay'),
+  loadingText: document.getElementById('loadingText'),
+  btnPlayPause: document.getElementById('btnPlayPause'),
+  btnResetPose: document.getElementById('btnResetPose'),
+  timelineScrubber: document.getElementById('timelineScrubber'),
+  lblCurTime: document.getElementById('lblCurTime'),
+  lblDurTime: document.getElementById('lblDurTime'),
+  lblFrameInfo: document.getElementById('lblFrameInfo'),
+  speedSelect: document.getElementById('speedSelect'),
+  chkLoop: document.getElementById('chkLoop'),
+};
+
+// ---------------------------------------------------------------------------
+// Three.js Scene, Renderer, Lights & OutlineEffect Setup
+// ---------------------------------------------------------------------------
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 100);
+camera.position.set(0.45, 1.15, 2.95);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+el.canvasContainer.appendChild(renderer.domElement);
+
+const outlineEffect = new OutlineEffect(renderer, {
+  defaultThickness: 0.0018,
+  defaultColor: [0.065, 0.052, 0.058],
+  defaultAlpha: 0.92,
+  defaultKeepAlive: false,
+});
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.target.set(0, 0.92, 0);
+controls.minDistance = 0.35;
+controls.maxDistance = 12.0;
+
+// Studio 3-point anime lighting + hemisphere bounce
+const hemiLight = new THREE.HemisphereLight(0xf6f8ff, 0x383d4f, 1.15);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight(0xfff9f2, 2.35);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 0.5;
+keyLight.shadow.camera.far = 12;
+keyLight.shadow.camera.left = -2.2;
+keyLight.shadow.camera.right = 2.2;
+keyLight.shadow.camera.top = 2.6;
+keyLight.shadow.camera.bottom = -0.5;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0xcfe0ff, 0.65);
+fillLight.position.set(-2.5, 1.8, 1.5);
+scene.add(fillLight);
+
+const backRimLight = new THREE.DirectionalLight(0xffe9c8, 0.85);
+backRimLight.position.set(0, 2.4, -2.8);
+scene.add(backRimLight);
+
+function updateSunAzimuth(deg) {
+  const rad = (deg * Math.PI) / 180;
+  const radius = 3.6;
+  keyLight.position.set(Math.sin(rad) * radius, 2.8, Math.cos(rad) * radius);
+  el.lblSunAngle.textContent = `${deg}°`;
+}
+updateSunAzimuth(35);
+
+// Tactical Endfield Floor Platform & Grid
+const grid = new THREE.GridHelper(10, 20, 0xf0c43e, 0x262c3a);
+grid.material.opacity = 0.38;
+grid.material.transparent = true;
+scene.add(grid);
+
+const shadowFloor = new THREE.Mesh(
+  new THREE.CircleGeometry(3.5, 48),
+  new THREE.ShadowMaterial({ opacity: 0.34 })
+);
+shadowFloor.rotation.x = -Math.PI / 2;
+shadowFloor.position.y = 0.001;
+shadowFloor.receiveShadow = true;
+scene.add(shadowFloor);
+
+// ---------------------------------------------------------------------------
+// Custom Endfield Anime Cel Ramp & Material Builder
+// ---------------------------------------------------------------------------
+function buildAnimeCelGradientMap(isFace = false) {
+  // Smooth-edged anime cel step in RGBAFormat for universal WebGL2 compatibility
+  const stops = isFace
+    ? [196, 196, 200, 212, 232, 246, 255, 255]
+    : [158, 158, 162, 178, 214, 242, 255, 255];
+  const data = new Uint8Array(stops.length * 4);
+  for (let i = 0; i < stops.length; i++) {
+    const v = stops[i];
+    data[i * 4] = v;
+    data[i * 4 + 1] = Math.round(v * (i === 3 || i === 4 ? 0.96 : 1.0)); // subtle warm terminator
+    data[i * 4 + 2] = Math.round(v * (i === 3 || i === 4 ? 0.94 : 1.0));
+    data[i * 4 + 3] = 255;
+  }
+  const tex = new THREE.DataTexture(data, stops.length, 1, THREE.RGBAFormat);
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+const CEL_GRAD_SURFACE = buildAnimeCelGradientMap(false);
+const CEL_GRAD_FACE = buildAnimeCelGradientMap(true);
+
+function createEndfieldCelMaterial(pbrMat, meshName) {
+  const nl = `${pbrMat.name} ${meshName}`.toLowerCase();
+  const isFace = nl.includes('face');
+  const isIris = nl.includes('iris');
+  const skipOutline = isIris || nl.includes('eyebrow') || nl.includes('brow') || nl.includes('furcard') || nl.includes('hairt') || nl.includes('glass');
+
+  const cel = new THREE.MeshToonMaterial({
+    name: `${pbrMat.name}_Cel`,
+    color: pbrMat.color ? pbrMat.color.clone() : new THREE.Color(1, 1, 1),
+    map: pbrMat.map || null,
+    gradientMap: isFace ? CEL_GRAD_FACE : CEL_GRAD_SURFACE,
+    normalMap: isFace ? null : (pbrMat.normalMap || null),
+    normalScale: pbrMat.normalScale ? pbrMat.normalScale.clone().multiplyScalar(0.75) : new THREE.Vector2(0.75, 0.75),
+    alphaMap: pbrMat.alphaMap || null,
+    alphaTest: pbrMat.alphaTest || 0,
+    transparent: pbrMat.transparent || false,
+    opacity: pbrMat.opacity ?? 1.0,
+    side: pbrMat.side,
+    emissive: isIris ? new THREE.Color(0.28, 0.30, 0.35) : (pbrMat.emissive ? pbrMat.emissive.clone() : new THREE.Color(0, 0, 0)),
+    emissiveMap: isIris ? (pbrMat.map || null) : (pbrMat.emissiveMap || null),
+    emissiveIntensity: isIris ? 1.0 : (pbrMat.emissiveIntensity ?? 1.0),
+  });
+
+  // Inject stylized anime Fresnel rim highlight on grazing view angles
+  const rimGain = isFace ? 0.10 : (isIris ? 0.0 : 0.24);
+  cel.onBeforeCompile = (shader) => {
+    shader.uniforms.uRimStrength = { value: rimGain };
+    shader.fragmentShader = `uniform float uRimStrength;\n` + shader.fragmentShader.replace(
+      '#include <dithering_fragment>',
+      `
+      if (uRimStrength > 0.001) {
+        float fres = 1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0);
+        float rim = smoothstep(0.64, 0.86, fres) * uRimStrength;
+        gl_FragColor.rgb += vec3(0.94, 0.96, 1.0) * rim * clamp(gl_FragColor.rgb + 0.2, 0.0, 1.0);
+      }
+      #include <dithering_fragment>
+      `
+    );
+  };
+
+  const baseThick = Number(el.rngOutline.value) || 0.0018;
+  const outlineParams = {
+    thickness: isFace ? baseThick * 0.45 : baseThick,
+    color: [0.065, 0.052, 0.058],
+    alpha: 0.92,
+    visible: !skipOutline,
+    isFace,
+    skipOutline,
+  };
+  cel.userData.outlineParameters = { ...outlineParams };
+  pbrMat.userData.outlineParameters = { ...outlineParams };
+  return cel;
+}
+
+// ---------------------------------------------------------------------------
+// Application State
+// ---------------------------------------------------------------------------
+const gltfLoader = new GLTFLoader();
+const utf8Decoder = new TextDecoder('utf-8');
+
+const state = {
+  characters: [],
+  activeChar: null,
+  clips: [],
+  activeCategory: 'ALL',
+  activeClipName: null,
+  activeClipRawBuffer: null,
+  shaderMode: 'cel', // 'cel' | 'pbr'
+  modelRoot: null,
+  skeletonHelper: null,
+  mixer: null,
+  activeAction: null,
+  activeDuration: 0,
+  activeSampleRate: 30,
+  isPlaying: true,
+  isScrubbing: false,
+  charHeight: 1.66,
+  animCtx: null, // { frames, adapters, restPose, meshesByLeaf, clipCache }
+  loadToken: 0,
+};
+
+function setLoading(visible, msg = '') {
+  if (msg) el.loadingText.textContent = msg;
+  el.loadingOverlay.classList.toggle('hidden', !visible);
+}
+
+// ---------------------------------------------------------------------------
+// Character & Rig Loading + Exact EFA2 <-> GLB Basis Conjugation
+// ---------------------------------------------------------------------------
+function isMatrixNearlyIdentity(m, eps = 1e-4) {
+  const e = m.elements;
+  return (
+    Math.abs(e[0] - 1) < eps && Math.abs(e[5] - 1) < eps && Math.abs(e[10] - 1) < eps && Math.abs(e[15] - 1) < eps &&
+    Math.abs(e[1]) < eps && Math.abs(e[2]) < eps && Math.abs(e[4]) < eps && Math.abs(e[6]) < eps &&
+    Math.abs(e[8]) < eps && Math.abs(e[9]) < eps && Math.abs(e[12]) < eps && Math.abs(e[13]) < eps && Math.abs(e[14]) < eps
+  );
+}
+
+function buildRigAnimationContext(modelRoot, frames) {
+  modelRoot.position.set(0, 0, 0);
+  modelRoot.quaternion.identity();
+  modelRoot.scale.set(1, 1, 1);
+  modelRoot.updateMatrixWorld(true);
+
+  const nodesByName = new Map();
+  const restPose = [];
+  const meshesByLeaf = new Map();
+
+  modelRoot.traverse((obj) => {
+    const existing = nodesByName.get(obj.name);
+    if (!existing || (obj.isBone && !existing.isBone)) {
+      nodesByName.set(obj.name, obj);
+    }
+    restPose.push({
+      obj,
+      pos: obj.position.clone(),
+      quat: obj.quaternion.clone(),
+      scl: obj.scale.clone(),
+    });
+    if (obj.isMesh && obj.morphTargetDictionary) {
+      for (const key of [obj.name, obj.parent?.name]) {
+        if (!key) continue;
+        if (!meshesByLeaf.has(key)) meshesByLeaf.set(key, []);
+        const arr = meshesByLeaf.get(key);
+        if (!arr.includes(obj)) arr.push(obj);
+      }
+    }
+  });
+
+  const wEfa = new Array(frames.length);
+  for (let i = 0; i < frames.length; i++) {
+    const f = frames[i];
+    const q = new THREE.Quaternion(f.lr[0], f.lr[1], f.lr[2], f.lr[3]).normalize();
+    const mLoc = new THREE.Matrix4().compose(
+      new THREE.Vector3(f.lp[0], f.lp[1], f.lp[2]),
+      q,
+      new THREE.Vector3(f.ls[0], f.ls[1], f.ls[2])
+    );
+    wEfa[i] = f.parentIdx < 0 ? mLoc : new THREE.Matrix4().multiplyMatrices(wEfa[f.parentIdx], mLoc);
+  }
+
+  const adapters = new Array(frames.length).fill(null);
+  for (let i = 0; i < frames.length; i++) {
+    const f = frames[i];
+    const node = nodesByName.get(f.name);
+    if (!node) continue;
+
+    const wParentGlbInv = node.parent
+      ? new THREE.Matrix4().copy(node.parent.matrixWorld).invert()
+      : new THREE.Matrix4();
+    const wEfaParent = f.parentIdx >= 0 ? wEfa[f.parentIdx] : new THREE.Matrix4();
+
+    // L_mat = W_glb(node.parent)^{-1} * W_efa(parent), R_mat = W_efa(i)^{-1} * W_glb(node)
+    const L = new THREE.Matrix4().multiplyMatrices(wParentGlbInv, wEfaParent);
+    const R = new THREE.Matrix4().copy(wEfa[i]).invert().multiply(node.matrixWorld);
+    const directPass = isMatrixNearlyIdentity(L) && isMatrixNearlyIdentity(R);
+
+    adapters[i] = {
+      name: f.name,
+      uuid: node.uuid,
+      isRootMotionBone: f.name === 'Root',
+      L,
+      R,
+      directPass,
+      lp: f.lp,
+      lr: f.lr,
+      ls: f.ls,
+    };
+  }
+
+  return {
+    frames,
+    adapters,
+    restPose,
+    meshesByLeaf,
+    clipCache: new Map(),
+  };
+}
+
+function resetRigToBindPose() {
+  if (!state.animCtx) return;
+  for (const item of state.animCtx.restPose) {
+    item.obj.position.copy(item.pos);
+    item.obj.quaternion.copy(item.quat);
+    item.obj.scale.copy(item.scl);
+    if (item.obj.isMesh && item.obj.morphTargetInfluences) {
+      item.obj.morphTargetInfluences.fill(0);
+    }
+  }
+}
+
+function makeUniformTimes(K, t0, dt) {
+  const times = new Float32Array(K);
+  for (let k = 0; k < K; k++) {
+    times[k] = t0 + k * dt;
+  }
+  return times;
+}
+
+function buildThreeClipFromEfc1(clipName, ab, animCtx, lockRootXZ) {
+  const cacheKey = `${clipName}|lock:${lockRootXZ ? 1 : 0}`;
+  if (animCtx.clipCache.has(cacheKey)) {
+    return animCtx.clipCache.get(cacheKey);
+  }
+
+  const dv = new DataView(ab);
+  const u8 = new Uint8Array(ab);
+  if (String.fromCharCode(u8[0], u8[1], u8[2], u8[3]) !== 'EFC1') {
+    throw new Error('Unexpected clip binary header');
+  }
+
+  const sampleRate = dv.getFloat32(4, true);
+  const duration = dv.getFloat32(8, true);
+  const btCnt = dv.getUint32(12, true);
+  const mtCnt = dv.getUint32(16, true);
+  let pos = 20;
+
+  const tracks = [];
+  const tmpV = new THREE.Vector3();
+  const tmpQ = new THREE.Quaternion();
+  const tmpS = new THREE.Vector3();
+  const tmpM = new THREE.Matrix4();
+  const tmpOut = new THREE.Matrix4();
+
+  for (let b = 0; b < btCnt; b++) {
+    const fidx = dv.getInt32(pos, true); pos += 4;
+
+    const pk = dv.getUint32(pos, true);
+    const t0_p = dv.getFloat32(pos + 4, true);
+    const dt_p = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    const pv = pk > 0 ? new Float32Array(ab, pos, pk * 3) : null;
+    pos += pk * 12;
+
+    const rk = dv.getUint32(pos, true);
+    const t0_r = dv.getFloat32(pos + 4, true);
+    const dt_r = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    const rv = rk > 0 ? new Float32Array(ab, pos, rk * 4) : null;
+    pos += rk * 16;
+
+    const sk = dv.getUint32(pos, true);
+    const t0_s = dv.getFloat32(pos + 4, true);
+    const dt_s = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    const sv = sk > 0 ? new Float32Array(ab, pos, sk * 3) : null;
+    pos += sk * 12;
+
+    const ad = animCtx.adapters[fidx];
+    if (!ad) continue;
+
+    if (ad.directPass) {
+      if (pk > 0) {
+        let posVals = pv;
+        if (lockRootXZ && ad.isRootMotionBone) {
+          posVals = new Float32Array(pv);
+          for (let k = 0; k < pk; k++) {
+            posVals[k * 3] = 0;
+            posVals[k * 3 + 2] = 0;
+          }
+        }
+        tracks.push(new THREE.VectorKeyframeTrack(`${ad.uuid}.position`, makeUniformTimes(pk, t0_p, dt_p), posVals));
+      }
+      if (rk > 0) {
+        tracks.push(new THREE.QuaternionKeyframeTrack(`${ad.uuid}.quaternion`, makeUniformTimes(rk, t0_r, dt_r), rv));
+      }
+      if (sk > 0) {
+        tracks.push(new THREE.VectorKeyframeTrack(`${ad.uuid}.scale`, makeUniformTimes(sk, t0_s, dt_s), sv));
+      }
+    } else {
+      // Full 4x4 basis conjugation fallback: M_glb = L * M_efa * R
+      const K = Math.max(pk, rk, sk);
+      if (K === 0) continue;
+      let t0 = 0, dt = 0;
+      if (pk === K && K > 1) { t0 = t0_p; dt = dt_p; }
+      else if (rk === K && K > 1) { t0 = t0_r; dt = dt_r; }
+      else if (sk === K && K > 1) { t0 = t0_s; dt = dt_s; }
+      else { t0 = pk > 0 ? t0_p : (rk > 0 ? t0_r : t0_s); dt = 0; }
+
+      const times = makeUniformTimes(K, t0, dt);
+      const outP = new Float32Array(K * 3);
+      const outR = new Float32Array(K * 4);
+      const outS = new Float32Array(K * 3);
+
+      for (let k = 0; k < K; k++) {
+        if (pk === K) tmpV.set(pv[k * 3], pv[k * 3 + 1], pv[k * 3 + 2]);
+        else if (pk === 1) tmpV.set(pv[0], pv[1], pv[2]);
+        else tmpV.set(ad.lp[0], ad.lp[1], ad.lp[2]);
+
+        if (rk === K) tmpQ.set(rv[k * 4], rv[k * 4 + 1], rv[k * 4 + 2], rv[k * 4 + 3]);
+        else if (rk === 1) tmpQ.set(rv[0], rv[1], rv[2], rv[3]);
+        else tmpQ.set(ad.lr[0], ad.lr[1], ad.lr[2], ad.lr[3]);
+
+        if (sk === K) tmpS.set(sv[k * 3], sv[k * 3 + 1], sv[k * 3 + 2]);
+        else if (sk === 1) tmpS.set(sv[0], sv[1], sv[2]);
+        else tmpS.set(ad.ls[0], ad.ls[1], ad.ls[2]);
+
+        tmpM.compose(tmpV, tmpQ, tmpS);
+        tmpOut.multiplyMatrices(ad.L, tmpM).multiply(ad.R);
+        tmpOut.decompose(tmpV, tmpQ, tmpS);
+
+        if (lockRootXZ && ad.isRootMotionBone) {
+          tmpV.x = 0;
+          tmpV.z = 0;
+        }
+        outP[k * 3] = tmpV.x; outP[k * 3 + 1] = tmpV.y; outP[k * 3 + 2] = tmpV.z;
+        if (k > 0) {
+          const prevDot = outR[(k - 1) * 4] * tmpQ.x + outR[(k - 1) * 4 + 1] * tmpQ.y + outR[(k - 1) * 4 + 2] * tmpQ.z + outR[(k - 1) * 4 + 3] * tmpQ.w;
+          if (prevDot < 0) tmpQ.set(-tmpQ.x, -tmpQ.y, -tmpQ.z, -tmpQ.w);
+        }
+        outR[k * 4] = tmpQ.x; outR[k * 4 + 1] = tmpQ.y; outR[k * 4 + 2] = tmpQ.z; outR[k * 4 + 3] = tmpQ.w;
+        outS[k * 3] = tmpS.x; outS[k * 3 + 1] = tmpS.y; outS[k * 3 + 2] = tmpS.z;
+      }
+
+      tracks.push(new THREE.VectorKeyframeTrack(`${ad.uuid}.position`, times, outP));
+      tracks.push(new THREE.QuaternionKeyframeTrack(`${ad.uuid}.quaternion`, times, outR));
+      tracks.push(new THREE.VectorKeyframeTrack(`${ad.uuid}.scale`, times, outS));
+    }
+  }
+
+  for (let m = 0; m < mtCnt; m++) {
+    const leafLen = dv.getUint32(pos, true); pos += 4;
+    const leafName = utf8Decoder.decode(u8.subarray(pos, pos + leafLen));
+    pos += (leafLen + 3) & ~3;
+
+    const chLen = dv.getUint32(pos, true); pos += 4;
+    const chName = utf8Decoder.decode(u8.subarray(pos, pos + chLen));
+    pos += (chLen + 3) & ~3;
+
+    const mk = dv.getUint32(pos, true);
+    const t0_m = dv.getFloat32(pos + 4, true);
+    const dt_m = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    const mw = mk > 0 ? new Float32Array(ab, pos, mk) : null;
+    pos += mk * 4;
+
+    if (mk === 0) continue;
+    const meshes = animCtx.meshesByLeaf.get(leafName);
+    if (!meshes) continue;
+    const times = makeUniformTimes(mk, t0_m, dt_m);
+    for (const mesh of meshes) {
+      const idx = mesh.morphTargetDictionary?.[chName];
+      if (idx !== undefined) {
+        tracks.push(new THREE.NumberKeyframeTrack(`${mesh.uuid}.morphTargetInfluences[${idx}]`, times, mw));
+      }
+    }
+  }
+
+  const clip = new THREE.AnimationClip(clipName, duration > 0 ? duration : -1, tracks);
+  const entry = { clip, sampleRate: sampleRate || 30, duration: clip.duration };
+  animCtx.clipCache.set(cacheKey, entry);
+  return entry;
+}
+
+function applyShaderModeToCurrentModel() {
+  if (!state.modelRoot) return;
+  const useCel = state.shaderMode === 'cel';
+  const baseThick = Number(el.rngOutline.value) || 0.0018;
+
+  state.modelRoot.traverse((obj) => {
+    if (!obj.isMesh || !obj.userData.pbrMaterial) return;
+    const activeMat = useCel ? obj.userData.celMaterial : obj.userData.pbrMaterial;
+    if (activeMat.userData?.outlineParameters) {
+      const op = activeMat.userData.outlineParameters;
+      op.thickness = op.isFace ? baseThick * 0.45 : baseThick;
+      op.visible = el.chkOutlines.checked && !op.skipOutline;
+    }
+    obj.material = activeMat;
+  });
+
+  el.btnShaderCel.classList.toggle('active', useCel);
+  el.btnShaderPbr.classList.toggle('active', !useCel);
+}
+
+function applyCameraPreset(preset) {
+  const h = state.charHeight || 1.66;
+  if (preset === 'face') {
+    controls.target.set(0, h * 0.87, 0);
+    camera.position.set(0.14, h * 0.89, h * 0.56);
+  } else if (preset === 'action') {
+    controls.target.set(0, h * 0.54, 0);
+    camera.position.set(1.15, h * 0.72, h * 2.25);
+  } else {
+    controls.target.set(0, h * 0.53, 0);
+    camera.position.set(0.42, h * 0.64, h * 1.68);
+  }
+  controls.update();
+  document.querySelectorAll('[data-cam]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.cam === preset);
+  });
+}
+
+async function selectCharacter(charEntry) {
+  const token = ++state.loadToken;
+  state.activeChar = charEntry;
+  renderCharacterList();
+
+  el.hudCharId.textContent = charEntry.charId;
+  el.hudCharName.textContent = charEntry.cnName ? `${charEntry.displayName} (${charEntry.cnName})` : charEntry.displayName;
+  el.hudClipName.textContent = 'Loading 3D model & motion bank...';
+  setLoading(true, `Loading ${charEntry.displayName} (${charEntry.charId})...`);
+
+  try {
+    const [gltf, animData] = await Promise.all([
+      gltfLoader.loadAsync(`/api/characters/${encodeURIComponent(charEntry.charId)}/model.glb`),
+      fetch(`/api/characters/${encodeURIComponent(charEntry.charId)}/animations`).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      }),
+    ]);
+
+    if (token !== state.loadToken) return;
+
+    // Dispose previous character model cleanly
+    if (state.mixer) {
+      state.mixer.stopAllAction();
+      state.mixer = null;
+    }
+    if (state.skeletonHelper) {
+      scene.remove(state.skeletonHelper);
+      state.skeletonHelper.dispose?.();
+      state.skeletonHelper = null;
+    }
+    if (state.modelRoot) {
+      scene.remove(state.modelRoot);
+      state.modelRoot.traverse((o) => {
+        if (o.isMesh) {
+          o.geometry?.dispose();
+          for (const m of [o.userData.pbrMaterial, o.userData.celMaterial]) {
+            if (!m) continue;
+            for (const k of ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'roughnessMap', 'metalnessMap']) {
+              m[k]?.dispose?.();
+            }
+            m.dispose?.();
+          }
+        }
+      });
+      state.modelRoot = null;
+    }
+
+    const modelRoot = gltf.scene;
+
+    // Prepare dual PBR & Endfield Anime Cel materials + UV1 fur-card alpha masks
+    let vertCount = 0;
+    let meshCount = 0;
+    modelRoot.traverse((obj) => {
+      if (!obj.isMesh) return;
+      meshCount++;
+      vertCount += obj.geometry?.attributes?.position?.count || 0;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      obj.frustumCulled = false; // prevent skinned limbs from culling during wide combat jumps
+
+      const srcMat = obj.material;
+      if (srcMat.userData?.endfield_uv2_alpha_in_ao && srcMat.aoMap) {
+        srcMat.alphaMap = srcMat.aoMap;
+        srcMat.alphaMap.channel = 1; // UV1 fur-strand mask
+        srcMat.aoMap = null;
+        srcMat.alphaTest = 0.45;
+        srcMat.side = THREE.DoubleSide;
+        srcMat.needsUpdate = true;
+      }
+
+      obj.userData.pbrMaterial = srcMat;
+      obj.userData.celMaterial = createEndfieldCelMaterial(srcMat, obj.name);
+    });
+
+    state.animCtx = buildRigAnimationContext(modelRoot, animData.frames);
+    state.modelRoot = modelRoot;
+    scene.add(modelRoot);
+
+    // Measure upright character height for smart camera framing
+    const bbox = new THREE.Box3().setFromObject(modelRoot);
+    const size = new THREE.Vector3();
+    bbox.getSize(size);
+    state.charHeight = Math.max(0.8, Math.min(2.6, size.y || 1.66));
+
+    state.skeletonHelper = new THREE.SkeletonHelper(modelRoot);
+    state.skeletonHelper.visible = el.chkSkeleton.checked;
+    scene.add(state.skeletonHelper);
+
+    applyShaderModeToCurrentModel();
+    const activeCamBtn = document.querySelector('[data-cam].active');
+    applyCameraPreset(activeCamBtn ? activeCamBtn.dataset.cam : 'full');
+
+    state.mixer = new THREE.AnimationMixer(modelRoot);
+    state.clips = animData.clips;
+    state.activeAction = null;
+    state.activeClipName = null;
+    state.activeClipRawBuffer = null;
+
+    const boneCount = charEntry.stats?.bones || animData.frameCount;
+    el.statRigInfo.textContent = `${(vertCount / 1000).toFixed(1)}k V · ${boneCount} B · ${meshCount} M`;
+    renderAnimationList();
+
+    // Auto-play default idle_loop animation
+    const defaultIdle =
+      state.clips.find((c) => c.name.toLowerCase().endsWith('_idle_loop') && !c.name.toLowerCase().includes('_girl_') && !c.name.toLowerCase().includes('_boy_')) ||
+      state.clips.find((c) => c.name.toLowerCase().includes('idle_loop')) ||
+      state.clips[0];
+
+    setLoading(false);
+    if (defaultIdle) {
+      await playAnimationClip(defaultIdle.name);
+    }
+  } catch (err) {
+    console.error('[LoadCharacterError]', err);
+    el.hudClipName.textContent = `Error: ${err.message}`;
+    setLoading(false);
+  }
+}
+
+async function playAnimationClip(clipName) {
+  if (!state.activeChar || !state.mixer || !state.animCtx) return;
+  state.activeClipName = clipName;
+  renderAnimationList();
+  el.hudClipName.textContent = `Loading ${clipName}...`;
+
+  try {
+    const res = await fetch(
+      `/api/characters/${encodeURIComponent(state.activeChar.charId)}/animations/${encodeURIComponent(clipName)}`
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const ab = await res.arrayBuffer();
+    if (state.activeClipName !== clipName) return;
+
+    state.activeClipRawBuffer = ab;
+    activateDecodedClip(clipName, ab);
+  } catch (err) {
+    console.error('[PlayClipError]', err);
+    el.hudClipName.textContent = `Clip Error: ${err.message}`;
+  }
+}
+
+function activateDecodedClip(clipName, ab) {
+  const { clip, sampleRate, duration } = buildThreeClipFromEfc1(
+    clipName,
+    ab,
+    state.animCtx,
+    el.chkRootLock.checked
+  );
+
+  state.mixer.stopAllAction();
+  resetRigToBindPose();
+
+  const action = state.mixer.clipAction(clip);
+  action.setLoop(el.chkLoop.checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+  action.clampWhenFinished = !el.chkLoop.checked;
+  action.timeScale = Number(el.speedSelect.value) || 1.0;
+  action.reset().play();
+  action.paused = !state.isPlaying;
+
+  state.activeAction = action;
+  state.activeDuration = Math.max(0.001, duration);
+  state.activeSampleRate = sampleRate || 30;
+  el.hudClipName.textContent = clipName;
+  el.lblDurTime.textContent = `${duration.toFixed(2)}s`;
+  el.btnPlayPause.textContent = state.isPlaying ? '❚❚' : '▶';
+}
+
+// ---------------------------------------------------------------------------
+// UI Rendering & Filtering
+// ---------------------------------------------------------------------------
+function renderCharacterList() {
+  const q = el.charSearch.value.trim().toLowerCase();
+  const bt = el.bodyTypeFilter.value;
+
+  const filtered = state.characters.filter((c) => {
+    if (bt !== 'ALL' && c.bodyType !== bt) return false;
+    if (!q) return true;
+    return (
+      c.displayName.toLowerCase().includes(q) ||
+      (c.cnName && c.cnName.toLowerCase().includes(q)) ||
+      c.charId.toLowerCase().includes(q)
+    );
+  });
+
+  el.charCountTag.textContent = `${filtered.length} / ${state.characters.length}`;
+  el.charList.innerHTML = '';
+
+  for (const c of filtered) {
+    const div = document.createElement('div');
+    div.className = `char-item${state.activeChar?.charId === c.charId ? ' active' : ''}`;
+    div.dataset.charId = c.charId;
+    const animCnt = c.stats?.animations ?? '--';
+    const vertK = c.stats?.vertices ? `${(c.stats.vertices / 1000).toFixed(1)}k V` : '';
+    div.innerHTML = `
+      <div class="char-row-top">
+        <div>
+          <span class="char-name">${c.displayName}</span>
+          ${c.cnName ? `<span class="char-cn">${c.cnName}</span>` : ''}
+        </div>
+        ${c.bodyType ? `<span class="char-body-badge">${c.bodyType}</span>` : ''}
+      </div>
+      <div class="char-row-sub">
+        <span>${c.charId}</span>
+        <span>${vertK ? `${vertK} · ` : ''}${animCnt} clips</span>
+      </div>
+    `;
+    div.addEventListener('click', () => {
+      if (state.activeChar?.charId !== c.charId) {
+        selectCharacter(c);
+      }
+    });
+    el.charList.appendChild(div);
+  }
+}
+
+function renderAnimationList() {
+  const q = el.animSearch.value.trim().toLowerCase();
+  const cat = state.activeCategory;
+
+  const filtered = state.clips.filter((c) => {
+    if (cat !== 'ALL' && c.category !== cat) return false;
+    if (!q) return true;
+    return c.name.toLowerCase().includes(q);
+  });
+
+  el.animCountTag.textContent = `${filtered.length} / ${state.clips.length}`;
+  el.animList.innerHTML = '';
+
+  const frag = document.createDocumentFragment();
+  for (const c of filtered) {
+    const div = document.createElement('div');
+    div.className = `anim-item${state.activeClipName === c.name ? ' active' : ''}`;
+    div.dataset.clipName = c.name;
+    div.innerHTML = `
+      <div class="anim-title">${c.name}</div>
+      <div class="anim-meta">
+        <span class="cat-pill cat-${c.category}">${c.category}</span>
+        <span>${c.duration.toFixed(2)}s · ${c.numFrames}f · ${c.sampleRate}fps</span>
+      </div>
+    `;
+    div.addEventListener('click', () => playAnimationClip(c.name));
+    frag.appendChild(div);
+  }
+  el.animList.appendChild(frag);
+}
+
+// ---------------------------------------------------------------------------
+// Event Listeners
+// ---------------------------------------------------------------------------
+el.charSearch.addEventListener('input', renderCharacterList);
+el.bodyTypeFilter.addEventListener('change', renderCharacterList);
+el.animSearch.addEventListener('input', renderAnimationList);
+
+el.catTabs.addEventListener('click', (e) => {
+  const btn = e.target.closest('.cat-tab');
+  if (!btn) return;
+  state.activeCategory = btn.dataset.cat;
+  el.catTabs.querySelectorAll('.cat-tab').forEach((b) => b.classList.toggle('active', b === btn));
+  renderAnimationList();
+});
+
+el.btnShaderCel.addEventListener('click', () => {
+  state.shaderMode = 'cel';
+  applyShaderModeToCurrentModel();
+});
+
+el.btnShaderPbr.addEventListener('click', () => {
+  state.shaderMode = 'pbr';
+  applyShaderModeToCurrentModel();
+});
+
+el.chkOutlines.addEventListener('change', applyShaderModeToCurrentModel);
+el.rngOutline.addEventListener('input', applyShaderModeToCurrentModel);
+el.rngSunAngle.addEventListener('input', () => updateSunAzimuth(Number(el.rngSunAngle.value)));
+
+document.querySelectorAll('[data-cam]').forEach((btn) => {
+  btn.addEventListener('click', () => applyCameraPreset(btn.dataset.cam));
+});
+
+el.chkSkeleton.addEventListener('change', () => {
+  if (state.skeletonHelper) state.skeletonHelper.visible = el.chkSkeleton.checked;
+});
+
+el.chkRootLock.addEventListener('change', () => {
+  if (state.activeClipName && state.activeClipRawBuffer) {
+    activateDecodedClip(state.activeClipName, state.activeClipRawBuffer);
+  }
+});
+
+el.btnPlayPause.addEventListener('click', () => {
+  state.isPlaying = !state.isPlaying;
+  if (state.activeAction) state.activeAction.paused = !state.isPlaying;
+  el.btnPlayPause.textContent = state.isPlaying ? '❚❚' : '▶';
+});
+
+el.btnResetPose.addEventListener('click', () => {
+  if (state.mixer) state.mixer.stopAllAction();
+  state.activeAction = null;
+  state.activeClipName = null;
+  resetRigToBindPose();
+  renderAnimationList();
+  el.hudClipName.textContent = 'Bind Rest Pose (T-Pose)';
+  el.lblCurTime.textContent = '0.00s';
+  el.lblDurTime.textContent = '0.00s';
+  el.lblFrameInfo.textContent = '(Rest Pose)';
+});
+
+el.speedSelect.addEventListener('change', () => {
+  if (state.activeAction) {
+    state.activeAction.timeScale = Number(el.speedSelect.value) || 1.0;
+  }
+});
+
+el.chkLoop.addEventListener('change', () => {
+  if (state.activeAction) {
+    state.activeAction.setLoop(el.chkLoop.checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+    state.activeAction.clampWhenFinished = !el.chkLoop.checked;
+  }
+});
+
+el.timelineScrubber.addEventListener('input', () => {
+  if (!state.activeAction) return;
+  state.isScrubbing = true;
+  const t = Number(el.timelineScrubber.value) * state.activeDuration;
+  state.activeAction.paused = false;
+  state.mixer.setTime(0);
+  state.activeAction.time = t;
+  state.mixer.update(0);
+  state.activeAction.paused = !state.isPlaying;
+});
+
+el.timelineScrubber.addEventListener('change', () => {
+  state.isScrubbing = false;
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    el.btnPlayPause.click();
+  }
+});
+
+function handleResize() {
+  const w = el.canvasContainer.clientWidth || 800;
+  const h = el.canvasContainer.clientHeight || 600;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', handleResize);
+new ResizeObserver(handleResize).observe(el.canvasContainer);
+
+// ---------------------------------------------------------------------------
+// Main Render Loop
+// ---------------------------------------------------------------------------
+const clock = new THREE.Clock();
+let fpsFrames = 0;
+let fpsAccum = 0;
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.1);
+
+  fpsFrames++;
+  fpsAccum += dt;
+  if (fpsAccum >= 0.5) {
+    el.statFps.textContent = String(Math.round(fpsFrames / fpsAccum));
+    fpsFrames = 0;
+    fpsAccum = 0;
+  }
+
+  if (el.chkTurntable.checked && state.modelRoot) {
+    state.modelRoot.rotation.y += dt * 0.65;
+  }
+
+  if (state.mixer && state.activeAction && !state.isScrubbing) {
+    state.mixer.update(dt);
+    const cur = state.activeAction.time % Math.max(0.0001, state.activeDuration);
+    el.timelineScrubber.value = String(cur / state.activeDuration);
+    el.lblCurTime.textContent = `${cur.toFixed(2)}s`;
+    const totF = Math.max(1, Math.round(state.activeDuration * state.activeSampleRate));
+    const curF = Math.min(totF, Math.round(cur * state.activeSampleRate));
+    el.lblFrameInfo.textContent = `(Frame ${curF} / ${totF})`;
+  }
+
+  controls.update();
+  if (el.chkOutlines.checked) {
+    outlineEffect.render(scene, camera);
+  } else {
+    renderer.render(scene, camera);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bootstrap
+// ---------------------------------------------------------------------------
+async function init() {
+  handleResize();
+  animate();
+
+  try {
+    const res = await fetch('/api/characters');
+    const manifest = await res.json();
+    state.characters = manifest.characters || [];
+
+    el.statTotalChars.textContent = String(state.characters.length);
+    const totalAnims = manifest.totalAnimations || state.characters.reduce((acc, c) => acc + (c.stats?.animations || 0), 0);
+    el.statTotalAnims.textContent = totalAnims.toLocaleString();
+
+    const bodyTypes = [...new Set(state.characters.map((c) => c.bodyType).filter(Boolean))].sort();
+    for (const bt of bodyTypes) {
+      const opt = document.createElement('option');
+      opt.value = bt;
+      opt.textContent = bt;
+      el.bodyTypeFilter.appendChild(opt);
+    }
+
+    renderCharacterList();
+
+    // Start with Perlica (chr_0004_pelica) or first character
+    const defaultChar = state.characters.find((c) => c.charId === 'chr_0004_pelica') || state.characters[0];
+    if (defaultChar) {
+      await selectCharacter(defaultChar);
+    } else {
+      setLoading(false);
+    }
+  } catch (err) {
+    console.error('[InitError]', err);
+    setLoading(true, `Failed to load character manifest: ${err.message}`);
+  }
+}
+
+init();

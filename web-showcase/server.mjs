@@ -1,0 +1,502 @@
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT || 3000);
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const THREE_DIR = path.join(__dirname, 'node_modules', 'three');
+const MODELS_ROOT = path.resolve(__dirname, '..', 'arknights-endfield-resources', 'models');
+const MANIFEST_PATH = path.join(MODELS_ROOT, 'characters_manifest.json');
+
+// Precomputed 65,536-entry IEEE-754 float16 -> float32 lookup table
+const F16_TO_F32 = new Float32Array(65536);
+{
+  const buf = new ArrayBuffer(4);
+  const u32 = new Uint32Array(buf);
+  const f32 = new Float32Array(buf);
+  for (let h = 0; h < 65536; h++) {
+    const s = (h & 0x8000) << 16;
+    const e = (h >> 10) & 0x1f;
+    const m = h & 0x03ff;
+    if (e === 0) {
+      if (m === 0) {
+        u32[0] = s;
+      } else {
+        let mm = m;
+        let ee = -14;
+        while ((mm & 0x0400) === 0) {
+          mm <<= 1;
+          ee--;
+        }
+        mm &= 0x03ff;
+        u32[0] = s | ((ee + 127) << 23) | (mm << 13);
+      }
+    } else if (e === 31) {
+      u32[0] = s | 0x7f800000 | (m << 13);
+    } else {
+      u32[0] = s | ((e - 15 + 127) << 23) | (m << 13);
+    }
+    F16_TO_F32[h] = f32[0];
+  }
+}
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.glb': 'model/gltf-binary',
+};
+
+function loadCharactersList() {
+  if (fs.existsSync(MANIFEST_PATH)) {
+    const parsed = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+    return parsed;
+  }
+  // Fallback dynamic directory scan if manifest is still being finalized
+  const dirs = fs.existsSync(MODELS_ROOT)
+    ? fs.readdirSync(MODELS_ROOT, { withFileTypes: true }).filter((d) => d.isDirectory())
+    : [];
+  const characters = [];
+  for (const d of dirs) {
+    const folder = d.name;
+    const idxFp = path.join(MODELS_ROOT, folder, 'animations_index.json');
+    if (!fs.existsSync(idxFp)) continue;
+    const idxData = JSON.parse(fs.readFileSync(idxFp, 'utf8'));
+    const cid = idxData.charId;
+    const glbFp = path.join(MODELS_ROOT, folder, `${cid}.glb`);
+    if (!fs.existsSync(glbFp)) continue;
+    const displayName = folder.slice(cid.length + 1).replace(/_/g, ' ');
+    characters.push({
+      charId: cid,
+      displayName,
+      cnName: '',
+      bodyType: '',
+      folder,
+      files: { glb: `${cid}.glb`, animations: 'animations.efanim.gz', materials: 'materials.json' },
+      stats: { animations: idxData.clipCount },
+    });
+  }
+  return { game: 'Arknights: Endfield', characterCount: characters.length, characters };
+}
+
+function classifyClipCategory(cname) {
+  const nl = cname.toLowerCase();
+  if (nl.includes('_battle_') || nl.includes('attack') || nl.includes('skill') || nl.includes('ult') || nl.includes('hit') || nl.includes('die')) return 'battle';
+  if (nl.includes('_ui_') || nl.includes('gacha') || nl.includes('overview') || nl.includes('charinfo') || nl.includes('team') || nl.includes('potential') || nl.includes('weapon')) return 'ui';
+  if (nl.includes('interact') || nl.includes('campfire') || nl.includes('sit') || nl.includes('chair') || nl.includes('ladder') || nl.includes('zipline') || nl.includes('collect') || nl.includes('mine')) return 'interact';
+  return '3c';
+}
+
+// LRU Cache of parsed EFA2 character animation archives (max 3 characters in memory ~ 450 MB max)
+const EFA2_CACHE = new Map();
+const MAX_CACHE_ENTRIES = 3;
+
+function getParsedEfa2(charEntry) {
+  const cid = charEntry.charId;
+  if (EFA2_CACHE.has(cid)) {
+    const val = EFA2_CACHE.get(cid);
+    EFA2_CACHE.delete(cid);
+    EFA2_CACHE.set(cid, val);
+    return val;
+  }
+
+  const gzPath = path.join(MODELS_ROOT, charEntry.folder, 'animations.efanim.gz');
+  if (!fs.existsSync(gzPath)) {
+    throw new Error(`Animation archive not found: ${gzPath}`);
+  }
+
+  const rawBuf = zlib.gunzipSync(fs.readFileSync(gzPath));
+  if (rawBuf.subarray(0, 4).toString('ascii') !== 'EFA2') {
+    throw new Error(`Invalid EFA2 header in ${gzPath}`);
+  }
+
+  const dv = new DataView(rawBuf.buffer, rawBuf.byteOffset, rawBuf.byteLength);
+  const fcount = dv.getUint32(8, true);
+  let pos = 12;
+
+  const frames = new Array(fcount);
+  for (let i = 0; i < fcount; i++) {
+    const nl = dv.getInt32(pos, true); pos += 4;
+    const name = rawBuf.subarray(pos, pos + nl).toString('utf8'); pos += nl;
+    const pl = dv.getInt32(pos, true); pos += 4;
+    const fpath = rawBuf.subarray(pos, pos + pl).toString('utf8'); pos += pl;
+    const parentIdx = dv.getInt32(pos, true); pos += 4;
+    const lp = [dv.getFloat32(pos, true), dv.getFloat32(pos + 4, true), dv.getFloat32(pos + 8, true)]; pos += 12;
+    const lr = [dv.getFloat32(pos, true), dv.getFloat32(pos + 4, true), dv.getFloat32(pos + 8, true), dv.getFloat32(pos + 12, true)]; pos += 16;
+    const ls = [dv.getFloat32(pos, true), dv.getFloat32(pos + 4, true), dv.getFloat32(pos + 8, true)]; pos += 12;
+    frames[i] = { name, path: fpath, parentIdx, lp, lr, ls };
+  }
+
+  const ccount = dv.getUint32(pos, true); pos += 4;
+  const clips = [];
+  const clipOffsets = new Map();
+
+  for (let c = 0; c < ccount; c++) {
+    const cl = dv.getInt32(pos, true); pos += 4;
+    const cname = rawBuf.subarray(pos, pos + cl).toString('utf8'); pos += cl;
+    const bodyOffset = pos;
+
+    const sampleRate = dv.getFloat32(pos, true);
+    const btCnt = dv.getUint32(pos + 4, true);
+    const mtCnt = dv.getUint32(pos + 8, true);
+    pos += 12;
+
+    let maxTime = 0;
+    let maxFrames = 0;
+
+    for (let b = 0; b < btCnt; b++) {
+      pos += 4; // fidx
+      const pk = dv.getUint32(pos, true);
+      const t0_p = dv.getFloat32(pos + 4, true);
+      const dt_p = dv.getFloat32(pos + 8, true);
+      pos += 12;
+      if (pk === 1) pos += 12;
+      else if (pk > 1) pos += 16 + (pk - 1) * 6;
+      if (pk > 0) maxTime = Math.max(maxTime, t0_p + (pk - 1) * dt_p);
+      if (pk > maxFrames) maxFrames = pk;
+
+      const rk = dv.getUint32(pos, true);
+      const t0_r = dv.getFloat32(pos + 4, true);
+      const dt_r = dv.getFloat32(pos + 8, true);
+      pos += 12 + rk * 8;
+      if (rk > 0) maxTime = Math.max(maxTime, t0_r + (rk - 1) * dt_r);
+      if (rk > maxFrames) maxFrames = rk;
+
+      const sk = dv.getUint32(pos, true);
+      const t0_s = dv.getFloat32(pos + 4, true);
+      const dt_s = dv.getFloat32(pos + 8, true);
+      pos += 12 + sk * 6;
+      if (sk > 0) maxTime = Math.max(maxTime, t0_s + (sk - 1) * dt_s);
+      if (sk > maxFrames) maxFrames = sk;
+    }
+
+    for (let m = 0; m < mtCnt; m++) {
+      const ml1 = dv.getInt32(pos, true); pos += 4 + ml1;
+      const ml2 = dv.getInt32(pos, true); pos += 4 + ml2;
+      const mk = dv.getUint32(pos, true);
+      const t0_m = dv.getFloat32(pos + 4, true);
+      const dt_m = dv.getFloat32(pos + 8, true);
+      pos += 12 + mk * 2;
+      if (mk > 0) maxTime = Math.max(maxTime, t0_m + (mk - 1) * dt_m);
+    }
+
+    const meta = {
+      name: cname,
+      category: classifyClipCategory(cname),
+      sampleRate: Math.round(sampleRate * 100) / 100,
+      duration: Math.round(maxTime * 10000) / 10000,
+      numFrames: maxFrames,
+      boneTracks: btCnt,
+      morphTracks: mtCnt,
+    };
+    clips.push(meta);
+    clipOffsets.set(cname, { offset: bodyOffset, duration: meta.duration });
+  }
+
+  const parsed = { rawBuf, dv, frames, clips, clipOffsets };
+  if (EFA2_CACHE.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = EFA2_CACHE.keys().next().value;
+    EFA2_CACHE.delete(oldestKey);
+  }
+  EFA2_CACHE.set(cid, parsed);
+  return parsed;
+}
+
+function decodeClipToBinaryEfc1(parsed, clipName) {
+  const info = parsed.clipOffsets.get(clipName);
+  if (!info) return null;
+
+  const { rawBuf, dv } = parsed;
+  let pos = info.offset;
+  const sampleRate = dv.getFloat32(pos, true);
+  const btCnt = dv.getUint32(pos + 4, true);
+  const mtCnt = dv.getUint32(pos + 8, true);
+  pos += 12;
+
+  // First pass: calculate exact 4-byte-aligned output buffer byte size
+  let scanPos = pos;
+  let outBytes = 16; // "EFC1" + sampleRate + duration + btCnt + mtCnt (wait: 4 + 4 + 4 + 4 + 4 = 20 bytes)
+  outBytes = 20;
+
+  for (let b = 0; b < btCnt; b++) {
+    scanPos += 4;
+    const pk = dv.getUint32(scanPos, true); scanPos += 12 + (pk === 1 ? 12 : (pk > 1 ? 16 + (pk - 1) * 6 : 0));
+    const rk = dv.getUint32(scanPos, true); scanPos += 12 + rk * 8;
+    const sk = dv.getUint32(scanPos, true); scanPos += 12 + sk * 6;
+    outBytes += 4 + (12 + pk * 12) + (12 + rk * 16) + (12 + sk * 12);
+  }
+
+  for (let m = 0; m < mtCnt; m++) {
+    const ml1 = dv.getInt32(scanPos, true);
+    const mpath = rawBuf.subarray(scanPos + 4, scanPos + 4 + ml1).toString('utf8');
+    scanPos += 4 + ml1;
+    const leafBytes = Buffer.byteLength(mpath.split('/').pop(), 'utf8');
+    const padLeaf = (leafBytes + 3) & ~3;
+
+    const ml2 = dv.getInt32(scanPos, true);
+    scanPos += 4 + ml2;
+    const padCh = (ml2 + 3) & ~3;
+
+    const mk = dv.getUint32(scanPos, true);
+    scanPos += 12 + mk * 2;
+    outBytes += 4 + padLeaf + 4 + padCh + 12 + mk * 4;
+  }
+
+  const outAb = new ArrayBuffer(outBytes);
+  const outU8 = new Uint8Array(outAb);
+  const outDv = new DataView(outAb);
+  const outF32 = new Float32Array(outAb);
+
+  // Header: "EFC1" (20 bytes)
+  outU8[0] = 0x45; outU8[1] = 0x46; outU8[2] = 0x43; outU8[3] = 0x31;
+  outDv.setFloat32(4, sampleRate, true);
+  outDv.setFloat32(8, info.duration, true);
+  outDv.setUint32(12, btCnt, true);
+  outDv.setUint32(16, mtCnt, true);
+  let wByte = 20;
+
+  for (let b = 0; b < btCnt; b++) {
+    const fidx = dv.getInt32(pos, true); pos += 4;
+    outDv.setInt32(wByte, fidx, true); wByte += 4;
+
+    // Position
+    const pk = dv.getUint32(pos, true);
+    const t0_p = dv.getFloat32(pos + 4, true);
+    const dt_p = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    outDv.setUint32(wByte, pk, true);
+    outDv.setFloat32(wByte + 4, t0_p, true);
+    outDv.setFloat32(wByte + 8, dt_p, true);
+    wByte += 12;
+
+    if (pk === 1) {
+      const wf = wByte >> 2;
+      outF32[wf] = dv.getFloat32(pos, true);
+      outF32[wf + 1] = dv.getFloat32(pos + 4, true);
+      outF32[wf + 2] = dv.getFloat32(pos + 8, true);
+      pos += 12;
+      wByte += 12;
+    } else if (pk > 1) {
+      const p0x = dv.getFloat32(pos, true);
+      const p0y = dv.getFloat32(pos + 4, true);
+      const p0z = dv.getFloat32(pos + 8, true);
+      const pScale = dv.getFloat32(pos + 12, true);
+      pos += 16;
+
+      const wf = wByte >> 2;
+      outF32[wf] = p0x; outF32[wf + 1] = p0y; outF32[wf + 2] = p0z;
+      const nDiff = pk - 1;
+      for (let c = 0; c < 3; c++) {
+        const p0c = c === 0 ? p0x : (c === 1 ? p0y : p0z);
+        let acc = 0;
+        let rOff = pos + c * nDiff * 2;
+        for (let k = 1; k < pk; k++) {
+          acc = (acc + dv.getUint16(rOff, true)) & 0xffff;
+          rOff += 2;
+          const s16 = acc >= 0x8000 ? acc - 0x10000 : acc;
+          outF32[wf + k * 3 + c] = p0c + s16 * pScale;
+        }
+      }
+      pos += nDiff * 6;
+      wByte += pk * 12;
+    }
+
+    // Rotation
+    const rk = dv.getUint32(pos, true);
+    const t0_r = dv.getFloat32(pos + 4, true);
+    const dt_r = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    outDv.setUint32(wByte, rk, true);
+    outDv.setFloat32(wByte + 4, t0_r, true);
+    outDv.setFloat32(wByte + 8, dt_r, true);
+    wByte += 12;
+
+    if (rk > 0) {
+      const wf = wByte >> 2;
+      for (let c = 0; c < 4; c++) {
+        let acc = 0;
+        let rOff = pos + c * rk * 2;
+        for (let k = 0; k < rk; k++) {
+          acc = (acc + dv.getUint16(rOff, true)) & 0xffff;
+          rOff += 2;
+          const s16 = acc >= 0x8000 ? acc - 0x10000 : acc;
+          outF32[wf + k * 4 + c] = s16 / 32767.0;
+        }
+      }
+      for (let k = 0; k < rk; k++) {
+        const idx = wf + k * 4;
+        const x = outF32[idx], y = outF32[idx + 1], z = outF32[idx + 2], w = outF32[idx + 3];
+        const inv = 1.0 / Math.max(Math.hypot(x, y, z, w), 1e-12);
+        outF32[idx] = x * inv; outF32[idx + 1] = y * inv; outF32[idx + 2] = z * inv; outF32[idx + 3] = w * inv;
+      }
+      pos += rk * 8;
+      wByte += rk * 16;
+    }
+
+    // Scale
+    const sk = dv.getUint32(pos, true);
+    const t0_s = dv.getFloat32(pos + 4, true);
+    const dt_s = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    outDv.setUint32(wByte, sk, true);
+    outDv.setFloat32(wByte + 4, t0_s, true);
+    outDv.setFloat32(wByte + 8, dt_s, true);
+    wByte += 12;
+
+    if (sk > 0) {
+      const wf = wByte >> 2;
+      for (let i = 0; i < sk * 3; i++) {
+        outF32[wf + i] = F16_TO_F32[dv.getUint16(pos + i * 2, true)];
+      }
+      pos += sk * 6;
+      wByte += sk * 12;
+    }
+  }
+
+  // Morphs (normalized 0..1)
+  for (let m = 0; m < mtCnt; m++) {
+    const ml1 = dv.getInt32(pos, true); pos += 4;
+    const mpath = rawBuf.subarray(pos, pos + ml1).toString('utf8'); pos += ml1;
+    const leafBuf = Buffer.from(mpath.split('/').pop(), 'utf8');
+    outDv.setUint32(wByte, leafBuf.length, true); wByte += 4;
+    outU8.set(leafBuf, wByte);
+    wByte += (leafBuf.length + 3) & ~3;
+
+    const ml2 = dv.getInt32(pos, true); pos += 4;
+    const chBuf = rawBuf.subarray(pos, pos + ml2); pos += ml2;
+    outDv.setUint32(wByte, chBuf.length, true); wByte += 4;
+    outU8.set(chBuf, wByte);
+    wByte += (chBuf.length + 3) & ~3;
+
+    const mk = dv.getUint32(pos, true);
+    const t0_m = dv.getFloat32(pos + 4, true);
+    const dt_m = dv.getFloat32(pos + 8, true);
+    pos += 12;
+    outDv.setUint32(wByte, mk, true);
+    outDv.setFloat32(wByte + 4, t0_m, true);
+    outDv.setFloat32(wByte + 8, dt_m, true);
+    wByte += 12;
+
+    if (mk > 0) {
+      const wf = wByte >> 2;
+      for (let i = 0; i < mk; i++) {
+        outF32[wf + i] = F16_TO_F32[dv.getUint16(pos + i * 2, true)] * 0.01;
+      }
+      pos += mk * 2;
+      wByte += mk * 4;
+    }
+  }
+
+  return Buffer.from(outAb);
+}
+
+function sendJson(res, status, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-cache',
+  });
+  res.end(body);
+}
+
+function serveStaticFile(res, baseDir, relPath) {
+  const safePath = path.normalize(path.join(baseDir, relPath));
+  if (!safePath.startsWith(baseDir) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Not found');
+    return;
+  }
+  const ext = path.extname(safePath).toLowerCase();
+  const mime = MIME_TYPES[ext] || 'application/octet-stream';
+  const stat = fs.statSync(safePath);
+  res.writeHead(200, {
+    'Content-Type': mime,
+    'Content-Length': stat.size,
+    'Cache-Control': ext === '.glb' ? 'public, max-age=3600' : 'no-cache',
+  });
+  fs.createReadStream(safePath).pipe(res);
+}
+
+const server = http.createServer((req, res) => {
+  try {
+    const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    const pathname = decodeURIComponent(url.pathname);
+
+    if (pathname === '/api/characters') {
+      const manifest = loadCharactersList();
+      return sendJson(res, 200, manifest);
+    }
+
+    const charMatch = pathname.match(/^\/api\/characters\/([^/]+)\/(.+)$/);
+    if (charMatch) {
+      const charId = charMatch[1];
+      const subRoute = charMatch[2];
+      const manifest = loadCharactersList();
+      const charEntry = manifest.characters.find((c) => c.charId === charId);
+      if (!charEntry) {
+        return sendJson(res, 404, { error: `Character not found: ${charId}` });
+      }
+
+      if (subRoute === 'model.glb') {
+        return serveStaticFile(res, path.join(MODELS_ROOT, charEntry.folder), `${charId}.glb`);
+      }
+
+      if (subRoute === 'materials.json') {
+        return serveStaticFile(res, path.join(MODELS_ROOT, charEntry.folder), 'materials.json');
+      }
+
+      if (subRoute === 'animations') {
+        const parsed = getParsedEfa2(charEntry);
+        return sendJson(res, 200, {
+          charId,
+          frameCount: parsed.frames.length,
+          clipCount: parsed.clips.length,
+          frames: parsed.frames,
+          clips: parsed.clips,
+        });
+      }
+
+      if (subRoute.startsWith('animations/')) {
+        const clipName = subRoute.slice('animations/'.length);
+        const parsed = getParsedEfa2(charEntry);
+        const bin = decodeClipToBinaryEfc1(parsed, clipName);
+        if (!bin) {
+          return sendJson(res, 404, { error: `Animation clip not found: ${clipName}` });
+        }
+        res.writeHead(200, {
+          'Content-Type': 'application/octet-stream',
+          'Content-Length': bin.length,
+          'Cache-Control': 'public, max-age=3600',
+        });
+        return res.end(bin);
+      }
+    }
+
+    if (pathname.startsWith('/vendor/three/')) {
+      const rel = pathname.slice('/vendor/three/'.length);
+      return serveStaticFile(res, THREE_DIR, rel);
+    }
+
+    const staticRel = pathname === '/' ? 'index.html' : pathname.slice(1);
+    return serveStaticFile(res, PUBLIC_DIR, staticRel);
+  } catch (err) {
+    console.error('[ServerError]', err);
+    return sendJson(res, 500, { error: String(err?.message || err) });
+  }
+});
+
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`[NeroGameResource Web Showcase] Running at http://localhost:${PORT}`);
+  console.log(`[NeroGameResource Web Showcase] Models directory: ${MODELS_ROOT}`);
+});

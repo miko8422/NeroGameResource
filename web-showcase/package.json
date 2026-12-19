@@ -1,0 +1,13 @@
+{
+  "name": "nero-game-resource-web-showcase",
+  "version": "1.0.0",
+  "description": "Interactive 3D Character Model & Avatar Animation Web Showcase for NeroGameResource (Arknights: Endfield)",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

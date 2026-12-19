@@ -1,0 +1,1229 @@
+{
+  "game": "Arknights: Endfield",
+  "characterCount": 37,
+  "totalAnimations": 11562,
+  "maxSingleFileMB": 66.71,
+  "characters": [
+    {
+      "charId": "chr_0002_endminm",
+      "actorKey": "endminm",
+      "displayName": "Endministrator (M)",
+      "cnName": "管理员",
+      "safeName": "Endministrator_M",
+      "bodyType": "boy",
+      "folder": "chr_0002_endminm_Endministrator_M",
+      "files": {
+        "blend": "chr_0002_endminm.blend",
+        "glb": "chr_0002_endminm.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 51.37,
+        "glb": 9.14,
+        "animations": 23.97
+      },
+      "stats": {
+        "meshes": 11,
+        "vertices": 59053,
+        "bones": 401,
+        "animations": 306,
+        "categories": {
+          "3c": 148,
+          "battle": 62,
+          "interact": 75,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0003_endminf",
+      "actorKey": "endminf",
+      "displayName": "Endministrator (F)",
+      "cnName": "管理员",
+      "safeName": "Endministrator_F",
+      "bodyType": "girl",
+      "folder": "chr_0003_endminf_Endministrator_F",
+      "files": {
+        "blend": "chr_0003_endminf.blend",
+        "glb": "chr_0003_endminf.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 31.81,
+        "glb": 6.68,
+        "animations": 25.03
+      },
+      "stats": {
+        "meshes": 11,
+        "vertices": 51341,
+        "bones": 419,
+        "animations": 326,
+        "categories": {
+          "3c": 158,
+          "battle": 64,
+          "interact": 83,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0004_pelica",
+      "actorKey": "pelica",
+      "displayName": "Perlica",
+      "cnName": "佩丽卡",
+      "safeName": "Perlica",
+      "bodyType": "girl",
+      "folder": "chr_0004_pelica_Perlica",
+      "files": {
+        "blend": "chr_0004_pelica.blend",
+        "glb": "chr_0004_pelica.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 39.19,
+        "glb": 8.25,
+        "animations": 27.86
+      },
+      "stats": {
+        "meshes": 10,
+        "vertices": 57023,
+        "bones": 385,
+        "animations": 382,
+        "categories": {
+          "3c": 171,
+          "battle": 67,
+          "interact": 123,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0005_chen",
+      "actorKey": "chen",
+      "displayName": "Chen Qianyu",
+      "cnName": "陈千语",
+      "safeName": "Chen_Qianyu",
+      "bodyType": "girl",
+      "folder": "chr_0005_chen_Chen_Qianyu",
+      "files": {
+        "blend": "chr_0005_chen.blend",
+        "glb": "chr_0005_chen.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 22.95,
+        "glb": 6.17,
+        "animations": 25.13
+      },
+      "stats": {
+        "meshes": 9,
+        "vertices": 56454,
+        "bones": 409,
+        "animations": 320,
+        "categories": {
+          "3c": 155,
+          "battle": 64,
+          "interact": 79,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0006_wolfgd",
+      "actorKey": "wolfgd",
+      "displayName": "Wulfgard",
+      "cnName": "狼卫",
+      "safeName": "Wulfgard",
+      "bodyType": "gentleman",
+      "folder": "chr_0006_wolfgd_Wulfgard",
+      "files": {
+        "blend": "chr_0006_wolfgd.blend",
+        "glb": "chr_0006_wolfgd.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 57.81,
+        "glb": 10.98,
+        "animations": 17.73
+      },
+      "stats": {
+        "meshes": 14,
+        "vertices": 66497,
+        "bones": 323,
+        "animations": 300,
+        "categories": {
+          "3c": 148,
+          "battle": 63,
+          "interact": 67,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0007_ikut",
+      "actorKey": "ikut",
+      "displayName": "Arclight",
+      "cnName": "弧光",
+      "safeName": "Arclight",
+      "bodyType": "girl",
+      "folder": "chr_0007_ikut_Arclight",
+      "files": {
+        "blend": "chr_0007_ikut.blend",
+        "glb": "chr_0007_ikut.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 24.04,
+        "glb": 5.5,
+        "animations": 19.11
+      },
+      "stats": {
+        "meshes": 7,
+        "vertices": 46511,
+        "bones": 339,
+        "animations": 312,
+        "categories": {
+          "3c": 150,
+          "battle": 66,
+          "interact": 75,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0009_azrila",
+      "actorKey": "azrila",
+      "displayName": "Ember",
+      "cnName": "余烬",
+      "safeName": "Ember",
+      "bodyType": "lady",
+      "folder": "chr_0009_azrila_Ember",
+      "files": {
+        "blend": "chr_0009_azrila.blend",
+        "glb": "chr_0009_azrila.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 37.91,
+        "glb": 7.5,
+        "animations": 23.89
+      },
+      "stats": {
+        "meshes": 10,
+        "vertices": 56636,
+        "bones": 372,
+        "animations": 297,
+        "categories": {
+          "3c": 143,
+          "battle": 61,
+          "interact": 72,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0011_seraph",
+      "actorKey": "seraph",
+      "displayName": "Xaihi",
+      "cnName": "赛希",
+      "safeName": "Xaihi",
+      "bodyType": "girl",
+      "folder": "chr_0011_seraph_Xaihi",
+      "files": {
+        "blend": "chr_0011_seraph.blend",
+        "glb": "chr_0011_seraph.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 24.83,
+        "glb": 5.49,
+        "animations": 20.4
+      },
+      "stats": {
+        "meshes": 11,
+        "vertices": 47159,
+        "bones": 386,
+        "animations": 316,
+        "categories": {
+          "3c": 155,
+          "battle": 64,
+          "interact": 75,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0012_avywen",
+      "actorKey": "avywen",
+      "displayName": "Avywenna",
+      "cnName": "艾维文娜",
+      "safeName": "Avywenna",
+      "bodyType": "girl",
+      "folder": "chr_0012_avywen_Avywenna",
+      "files": {
+        "blend": "chr_0012_avywen.blend",
+        "glb": "chr_0012_avywen.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 21.56,
+        "glb": 6.23,
+        "animations": 21.98
+      },
+      "stats": {
+        "meshes": 6,
+        "vertices": 62327,
+        "bones": 369,
+        "animations": 309,
+        "categories": {
+          "3c": 149,
+          "battle": 64,
+          "interact": 75,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0013_aglina",
+      "actorKey": "aglina",
+      "displayName": "Gilberta",
+      "cnName": "洁尔佩塔",
+      "safeName": "Gilberta",
+      "bodyType": "girl",
+      "folder": "chr_0013_aglina_Gilberta",
+      "files": {
+        "blend": "chr_0013_aglina.blend",
+        "glb": "chr_0013_aglina.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 25.71,
+        "glb": 6.93,
+        "animations": 24.38
+      },
+      "stats": {
+        "meshes": 8,
+        "vertices": 65051,
+        "bones": 374,
+        "animations": 312,
+        "categories": {
+          "3c": 151,
+          "battle": 64,
+          "interact": 76,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0014_aurora",
+      "actorKey": "aurora",
+      "displayName": "Snowshine",
+      "cnName": "昼雪",
+      "safeName": "Snowshine",
+      "bodyType": "lady",
+      "folder": "chr_0014_aurora_Snowshine",
+      "files": {
+        "blend": "chr_0014_aurora.blend",
+        "glb": "chr_0014_aurora.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 31.88,
+        "glb": 8.13,
+        "animations": 18.52
+      },
+      "stats": {
+        "meshes": 11,
+        "vertices": 66657,
+        "bones": 321,
+        "animations": 299,
+        "categories": {
+          "3c": 143,
+          "battle": 64,
+          "interact": 70,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0015_lifeng",
+      "actorKey": "lifeng",
+      "displayName": "Lifeng",
+      "cnName": "黎风",
+      "safeName": "Lifeng",
+      "bodyType": "littleboy",
+      "folder": "chr_0015_lifeng_Lifeng",
+      "files": {
+        "blend": "chr_0015_lifeng.blend",
+        "glb": "chr_0015_lifeng.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 40.18,
+        "glb": 10.26,
+        "animations": 22.24
+      },
+      "stats": {
+        "meshes": 9,
+        "vertices": 73807,
+        "bones": 333,
+        "animations": 298,
+        "categories": {
+          "3c": 147,
+          "battle": 62,
+          "interact": 67,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0016_laevat",
+      "actorKey": "laevat",
+      "displayName": "Laevatain",
+      "cnName": "莱万汀",
+      "safeName": "Laevatain",
+      "bodyType": "lady",
+      "folder": "chr_0016_laevat_Laevatain",
+      "files": {
+        "blend": "chr_0016_laevat.blend",
+        "glb": "chr_0016_laevat.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 66.71,
+        "glb": 12.26,
+        "animations": 28.08
+      },
+      "stats": {
+        "meshes": 11,
+        "vertices": 77538,
+        "bones": 423,
+        "animations": 309,
+        "categories": {
+          "3c": 148,
+          "battle": 69,
+          "interact": 71,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0017_yvonne",
+      "actorKey": "yvonne",
+      "displayName": "Yvonne",
+      "cnName": "伊冯",
+      "safeName": "Yvonne",
+      "bodyType": "girl",
+      "folder": "chr_0017_yvonne_Yvonne",
+      "files": {
+        "blend": "chr_0017_yvonne.blend",
+        "glb": "chr_0017_yvonne.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 30.57,
+        "glb": 8.34,
+        "animations": 23.32
+      },
+      "stats": {
+        "meshes": 10,
+        "vertices": 72024,
+        "bones": 328,
+        "animations": 321,
+        "categories": {
+          "3c": 152,
+          "battle": 71,
+          "interact": 76,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0018_dapan",
+      "actorKey": "dapan",
+      "displayName": "Da Pan",
+      "cnName": "大潘",
+      "safeName": "Da_Pan",
+      "bodyType": "panda",
+      "folder": "chr_0018_dapan_Da_Pan",
+      "files": {
+        "blend": "chr_0018_dapan.blend",
+        "glb": "chr_0018_dapan.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 37.67,
+        "glb": 15.62,
+        "animations": 17.38
+      },
+      "stats": {
+        "meshes": 9,
+        "vertices": 159023,
+        "bones": 289,
+        "animations": 293,
+        "categories": {
+          "3c": 143,
+          "battle": 64,
+          "interact": 65,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0019_karin",
+      "actorKey": "karin",
+      "displayName": "Akekuri",
+      "cnName": "秋栗",
+      "safeName": "Akekuri",
+      "bodyType": "girl",
+      "folder": "chr_0019_karin_Akekuri",
+      "files": {
+        "blend": "chr_0019_karin.blend",
+        "glb": "chr_0019_karin.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 25.04,
+        "glb": 6.46,
+        "animations": 18.52
+      },
+      "stats": {
+        "meshes": 8,
+        "vertices": 62369,
+        "bones": 294,
+        "animations": 310,
+        "categories": {
+          "3c": 152,
+          "battle": 61,
+          "interact": 75,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0020_meurs",
+      "actorKey": "meurs",
+      "displayName": "Catcher",
+      "cnName": "卡契尔",
+      "safeName": "Catcher",
+      "bodyType": "boy",
+      "folder": "chr_0020_meurs_Catcher",
+      "files": {
+        "blend": "chr_0020_meurs.blend",
+        "glb": "chr_0020_meurs.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 30.02,
+        "glb": 6.95,
+        "animations": 15.43
+      },
+      "stats": {
+        "meshes": 10,
+        "vertices": 55018,
+        "bones": 250,
+        "animations": 294,
+        "categories": {
+          "3c": 142,
+          "battle": 63,
+          "interact": 67,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0021_whiten",
+      "actorKey": "whiten",
+      "displayName": "Estella",
+      "cnName": "埃特拉",
+      "safeName": "Estella",
+      "bodyType": "girl",
+      "folder": "chr_0021_whiten_Estella",
+      "files": {
+        "blend": "chr_0021_whiten.blend",
+        "glb": "chr_0021_whiten.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 21.68,
+        "glb": 5.66,
+        "animations": 17.52
+      },
+      "stats": {
+        "meshes": 8,
+        "vertices": 55282,
+        "bones": 268,
+        "animations": 312,
+        "categories": {
+          "3c": 124,
+          "battle": 119,
+          "interact": 69,
+          "ui": 0
+        }
+      }
+    },
+    {
+      "charId": "chr_0022_bounda",
+      "actorKey": "bounda",
+      "displayName": "Fluorite",
+      "cnName": "萤石",
+      "safeName": "Fluorite",
+      "bodyType": "girl",
+      "folder": "chr_0022_bounda_Fluorite",
+      "files": {
+        "blend": "chr_0022_bounda.blend",
+        "glb": "chr_0022_bounda.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 31.21,
+        "glb": 6.4,
+        "animations": 17.51
+      },
+      "stats": {
+        "meshes": 9,
+        "vertices": 53097,
+        "bones": 274,
+        "animations": 307,
+        "categories": {
+          "3c": 149,
+          "battle": 61,
+          "interact": 75,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0023_antal",
+      "actorKey": "antal",
+      "displayName": "Antal",
+      "cnName": "安塔尔",
+      "safeName": "Antal",
+      "bodyType": "boy",
+      "folder": "chr_0023_antal_Antal",
+      "files": {
+        "blend": "chr_0023_antal.blend",
+        "glb": "chr_0023_antal.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 50.94,
+        "glb": 7.58,
+        "animations": 13.37
+      },
+      "stats": {
+        "meshes": 7,
+        "vertices": 39092,
+        "bones": 154,
+        "animations": 291,
+        "categories": {
+          "3c": 142,
+          "battle": 60,
+          "interact": 67,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0024_deepfin",
+      "actorKey": "deepfin",
+      "displayName": "Alesh",
+      "cnName": "阿列什",
+      "safeName": "Alesh",
+      "bodyType": "gentleman",
+      "folder": "chr_0024_deepfin_Alesh",
+      "files": {
+        "blend": "chr_0024_deepfin.blend",
+        "glb": "chr_0024_deepfin.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 27.56,
+        "glb": 6.64,
+        "animations": 23.33
+      },
+      "stats": {
+        "meshes": 8,
+        "vertices": 54649,
+        "bones": 319,
+        "animations": 295,
+        "categories": {
+          "3c": 142,
+          "battle": 64,
+          "interact": 67,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0025_ardelia",
+      "actorKey": "ardelia",
+      "displayName": "Ardelia",
+      "cnName": "艾尔黛拉",
+      "safeName": "Ardelia",
+      "bodyType": "girl",
+      "folder": "chr_0025_ardelia_Ardelia",
+      "files": {
+        "blend": "chr_0025_ardelia.blend",
+        "glb": "chr_0025_ardelia.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 57.9,
+        "glb": 12.22,
+        "animations": 35.67
+      },
+      "stats": {
+        "meshes": 13,
+        "vertices": 74324,
+        "bones": 439,
+        "animations": 312,
+        "categories": {
+          "3c": 145,
+          "battle": 69,
+          "interact": 76,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0026_lastrite",
+      "actorKey": "lastrite",
+      "displayName": "Last Rite",
+      "cnName": "别礼",
+      "safeName": "Last_Rite",
+      "bodyType": "girl",
+      "folder": "chr_0026_lastrite_Last_Rite",
+      "files": {
+        "blend": "chr_0026_lastrite.blend",
+        "glb": "chr_0026_lastrite.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 27.96,
+        "glb": 8.64,
+        "animations": 34.8
+      },
+      "stats": {
+        "meshes": 12,
+        "vertices": 85732,
+        "bones": 383,
+        "animations": 328,
+        "categories": {
+          "3c": 147,
+          "battle": 64,
+          "interact": 99,
+          "ui": 18
+        }
+      }
+    },
+    {
+      "charId": "chr_0027_tangtang",
+      "actorKey": "tangtang",
+      "displayName": "Tangtang",
+      "cnName": "汤汤",
+      "safeName": "Tangtang",
+      "bodyType": "girl",
+      "folder": "chr_0027_tangtang_Tangtang",
+      "files": {
+        "blend": "chr_0027_tangtang.blend",
+        "glb": "chr_0027_tangtang.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 32.78,
+        "glb": 8.69,
+        "animations": 34.72
+      },
+      "stats": {
+        "meshes": 13,
+        "vertices": 78101,
+        "bones": 424,
+        "animations": 311,
+        "categories": {
+          "3c": 152,
+          "battle": 63,
+          "interact": 75,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0028_wulfa",
+      "actorKey": "wulfa",
+      "displayName": "Rossi",
+      "cnName": "洛茜",
+      "safeName": "Rossi",
+      "bodyType": "loli",
+      "folder": "chr_0028_wulfa_Rossi",
+      "files": {
+        "blend": "chr_0028_wulfa.blend",
+        "glb": "chr_0028_wulfa.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 49.29,
+        "glb": 12.16,
+        "animations": 35.65
+      },
+      "stats": {
+        "meshes": 14,
+        "vertices": 71213,
+        "bones": 433,
+        "animations": 299,
+        "categories": {
+          "3c": 142,
+          "battle": 66,
+          "interact": 74,
+          "ui": 17
+        }
+      }
+    },
+    {
+      "charId": "chr_0029_pograni",
+      "actorKey": "pograni",
+      "displayName": "Pogranichnik",
+      "cnName": "骏卫",
+      "safeName": "Pogranichnik",
+      "bodyType": "gentleman",
+      "folder": "chr_0029_pograni_Pogranichnik",
+      "files": {
+        "blend": "chr_0029_pograni.blend",
+        "glb": "chr_0029_pograni.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 64.2,
+        "glb": 16.73,
+        "animations": 26.31
+      },
+      "stats": {
+        "meshes": 28,
+        "vertices": 135067,
+        "bones": 852,
+        "animations": 295,
+        "categories": {
+          "3c": 141,
+          "battle": 64,
+          "interact": 68,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0030_zhuangfy",
+      "actorKey": "zhuangfy",
+      "displayName": "Zhuang Fangyi",
+      "cnName": "庄方宜",
+      "safeName": "Zhuang_Fangyi",
+      "bodyType": "lady",
+      "folder": "chr_0030_zhuangfy_Zhuang_Fangyi",
+      "files": {
+        "blend": "chr_0030_zhuangfy.blend",
+        "glb": "chr_0030_zhuangfy.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 33.81,
+        "glb": 9.14,
+        "animations": 48.48
+      },
+      "stats": {
+        "meshes": 10,
+        "vertices": 73825,
+        "bones": 492,
+        "animations": 339,
+        "categories": {
+          "3c": 147,
+          "battle": 99,
+          "interact": 72,
+          "ui": 21
+        }
+      }
+    },
+    {
+      "charId": "chr_0031_mifu",
+      "actorKey": "mifu",
+      "displayName": "Mi Fu",
+      "cnName": "弭弗",
+      "safeName": "Mi_Fu",
+      "bodyType": "lady",
+      "folder": "chr_0031_mifu_Mi_Fu",
+      "files": {
+        "blend": "chr_0031_mifu.blend",
+        "glb": "chr_0031_mifu.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 45.96,
+        "glb": 9.92,
+        "animations": 42.91
+      },
+      "stats": {
+        "meshes": 15,
+        "vertices": 81834,
+        "bones": 448,
+        "animations": 310,
+        "categories": {
+          "3c": 154,
+          "battle": 63,
+          "interact": 71,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0032_lizhiyan",
+      "actorKey": "lizhiyan",
+      "displayName": "Arcane",
+      "cnName": "诀",
+      "safeName": "Arcane",
+      "bodyType": "girl",
+      "folder": "chr_0032_lizhiyan_Arcane",
+      "files": {
+        "blend": "chr_0032_lizhiyan.blend",
+        "glb": "chr_0032_lizhiyan.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 46.36,
+        "glb": 10.63,
+        "animations": 45.4
+      },
+      "stats": {
+        "meshes": 16,
+        "vertices": 72820,
+        "bones": 443,
+        "animations": 320,
+        "categories": {
+          "3c": 154,
+          "battle": 68,
+          "interact": 76,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0033_camille",
+      "actorKey": "camille",
+      "displayName": "Camille",
+      "cnName": "卡缪",
+      "safeName": "Camille",
+      "bodyType": "boy",
+      "folder": "chr_0033_camille_Camille",
+      "files": {
+        "blend": "chr_0033_camille.blend",
+        "glb": "chr_0033_camille.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 39.94,
+        "glb": 9.11,
+        "animations": 29.57
+      },
+      "stats": {
+        "meshes": 17,
+        "vertices": 70986,
+        "bones": 350,
+        "animations": 300,
+        "categories": {
+          "3c": 146,
+          "battle": 61,
+          "interact": 71,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0034_typhoea",
+      "actorKey": "typhoea",
+      "displayName": "Typhoeus",
+      "cnName": "提弗洛斯",
+      "safeName": "Typhoeus",
+      "bodyType": "loli",
+      "folder": "chr_0034_typhoea_Typhoeus",
+      "files": {
+        "blend": "chr_0034_typhoea.blend",
+        "glb": "chr_0034_typhoea.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 51.79,
+        "glb": 10.39,
+        "animations": 35.84
+      },
+      "stats": {
+        "meshes": 15,
+        "vertices": 68671,
+        "bones": 437,
+        "animations": 311,
+        "categories": {
+          "3c": 137,
+          "battle": 74,
+          "interact": 78,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0035_liino",
+      "actorKey": "liino",
+      "displayName": "Liino",
+      "cnName": "梨诺",
+      "safeName": "Liino",
+      "bodyType": "girl",
+      "folder": "chr_0035_liino_Liino",
+      "files": {
+        "blend": "chr_0035_liino.blend",
+        "glb": "chr_0035_liino.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 31.58,
+        "glb": 9.08,
+        "animations": 45.28
+      },
+      "stats": {
+        "meshes": 21,
+        "vertices": 92209,
+        "bones": 508,
+        "animations": 316,
+        "categories": {
+          "3c": 151,
+          "battle": 67,
+          "interact": 76,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0036_jsspsi",
+      "actorKey": "jsspsi",
+      "displayName": "Si",
+      "cnName": "祀",
+      "safeName": "Si",
+      "bodyType": "girl",
+      "folder": "chr_0036_jsspsi_Si",
+      "files": {
+        "blend": "chr_0036_jsspsi.blend",
+        "glb": "chr_0036_jsspsi.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 31.87,
+        "glb": 8.51,
+        "animations": 50.42
+      },
+      "stats": {
+        "meshes": 21,
+        "vertices": 70448,
+        "bones": 533,
+        "animations": 329,
+        "categories": {
+          "3c": 151,
+          "battle": 68,
+          "interact": 88,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0037_minghe",
+      "actorKey": "minghe",
+      "displayName": "Argent Flow",
+      "cnName": "明河",
+      "safeName": "Argent_Flow",
+      "bodyType": "tallmale",
+      "folder": "chr_0037_minghe_Argent_Flow",
+      "files": {
+        "blend": "chr_0037_minghe.blend",
+        "glb": "chr_0037_minghe.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 49.98,
+        "glb": 12.01,
+        "animations": 40.14
+      },
+      "stats": {
+        "meshes": 18,
+        "vertices": 86079,
+        "bones": 505,
+        "animations": 302,
+        "categories": {
+          "3c": 146,
+          "battle": 63,
+          "interact": 71,
+          "ui": 22
+        }
+      }
+    },
+    {
+      "charId": "chr_0038_purrche",
+      "actorKey": "purrchena",
+      "displayName": "Purrchena",
+      "cnName": "噗切娜",
+      "safeName": "Purrchena",
+      "bodyType": "panda",
+      "folder": "chr_0038_purrche_Purrchena",
+      "files": {
+        "blend": "chr_0038_purrche.blend",
+        "glb": "chr_0038_purrche.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 35.17,
+        "glb": 13.2,
+        "animations": 30.57
+      },
+      "stats": {
+        "meshes": 23,
+        "vertices": 136877,
+        "bones": 323,
+        "animations": 328,
+        "categories": {
+          "3c": 143,
+          "battle": 72,
+          "interact": 93,
+          "ui": 20
+        }
+      }
+    },
+    {
+      "charId": "chr_0039_mimino",
+      "actorKey": "mimino",
+      "displayName": "Mimino",
+      "cnName": "",
+      "safeName": "Mimino",
+      "bodyType": "girl",
+      "folder": "chr_0039_mimino_Mimino",
+      "files": {
+        "blend": "chr_0039_mimino.blend",
+        "glb": "chr_0039_mimino.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 48.32,
+        "glb": 9.3,
+        "animations": 28.18
+      },
+      "stats": {
+        "meshes": 10,
+        "vertices": 59017,
+        "bones": 437,
+        "animations": 324,
+        "categories": {
+          "3c": 148,
+          "battle": 64,
+          "interact": 92,
+          "ui": 20
+        }
+      }
+    },
+    {
+      "charId": "chr_0040_sweetpie",
+      "actorKey": "sweetpie",
+      "displayName": "Kay",
+      "cnName": "小刻",
+      "safeName": "Kay",
+      "bodyType": "girl",
+      "folder": "chr_0040_sweetpie_Kay",
+      "files": {
+        "blend": "chr_0040_sweetpie.blend",
+        "glb": "chr_0040_sweetpie.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "materials": "materials.json"
+      },
+      "sizesMB": {
+        "blend": 49.0,
+        "glb": 11.3,
+        "animations": 46.49
+      },
+      "stats": {
+        "meshes": 15,
+        "vertices": 77698,
+        "bones": 503,
+        "animations": 329,
+        "categories": {
+          "3c": 154,
+          "battle": 66,
+          "interact": 86,
+          "ui": 23
+        }
+      }
+    }
+  ]
+}
