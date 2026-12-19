@@ -12,6 +12,17 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const THREE_DIR = path.join(__dirname, 'node_modules', 'three');
+const PICO_APK_PATH = path.resolve(
+  __dirname,
+  '..',
+  'pico-spatial-showcase',
+  'app',
+  'build',
+  'outputs',
+  'apk',
+  'debug',
+  'app-debug.apk'
+);
 
 const GAMES = {
   endfield: {
@@ -659,6 +670,20 @@ const server = http.createServer(async (req, res) => {
     // -----------------------------------------------------------------------
     // PICO OS 6 Shared-Space Volumetric App Live Sync Endpoints (`/api/xr/*`)
     // -----------------------------------------------------------------------
+    if (pathname === '/api/xr/NeroAvatarShowcase.apk' && req.method === 'GET') {
+      if (!fs.existsSync(PICO_APK_PATH)) {
+        return sendJson(res, 404, { error: 'APK not built yet. Run gradle assembleDebug in pico-spatial-showcase.' });
+      }
+      const stat = fs.statSync(PICO_APK_PATH);
+      res.writeHead(200, {
+        'Content-Type': 'application/vnd.android.package-archive',
+        'Content-Disposition': 'attachment; filename="NeroAvatarShowcase.apk"',
+        'Content-Length': stat.size,
+        'Cache-Control': 'no-cache',
+      });
+      return fs.createReadStream(PICO_APK_PATH).pipe(res);
+    }
+
     if (pathname === '/api/xr/state' && req.method === 'GET') {
       if (url.searchParams.get('client') === 'pico') {
         xrSession.picoLastSeenMs = Date.now();

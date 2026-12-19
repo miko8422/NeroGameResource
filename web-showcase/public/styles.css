@@ -721,3 +721,21 @@ input[type="range"] {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.xr-apk-btn {
+  display: block;
+  margin-top: 4px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b1118;
+  background: linear-gradient(90deg, #48c9e8 0%, #34d399 100%);
+  padding: 6px 8px;
+  border-radius: 4px;
+  transition: filter 0.14s ease;
+}
+
+.xr-apk-btn:hover {
+  filter: brightness(1.1);
+}
