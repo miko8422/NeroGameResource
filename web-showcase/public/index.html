@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NeroGameResource — Arknights: Endfield 3D Model & Motion Showcase</title>
+  <title>NeroGameResource — Multi-Game 3D Model, Shader &amp; Motion Showcase</title>
   <link rel="stylesheet" href="/styles.css" />
   <script type="importmap">
   {
@@ -19,15 +19,20 @@
     <!-- Top Telemetry & Branding Header -->
     <header class="topbar">
       <div class="brand">
-        <span class="brand-accent"></span>
+        <span class="brand-accent" id="brandAccent"></span>
         <div>
-          <div class="brand-title">NERO GAME RESOURCE <span class="badge-gold">ENDFIELD ARCHIVE</span></div>
-          <div class="brand-sub">Playable Operator 3D Models, Cel Shader &amp; Avatar Motion Bank</div>
+          <div class="brand-title">NERO GAME RESOURCE <span class="badge-gold" id="brandBadge">ENDFIELD ARCHIVE</span></div>
+          <div class="brand-sub" id="brandSub">Playable Operator 3D Models, Cel Shader &amp; Avatar Motion Bank</div>
         </div>
       </div>
 
+      <div class="game-switcher" id="gameSwitcher" role="tablist" aria-label="Select Game Archive">
+        <button class="game-switch-btn active" data-game="endfield" id="btnGameEndfield">Arknights: Endfield</button>
+        <button class="game-switch-btn" data-game="silver-palace" id="btnGameSilverPalace">Silver Palace</button>
+      </div>
+
       <div class="header-stats" id="globalStats">
-        <div class="stat-pill"><span class="stat-label">OPERATORS</span><span class="stat-val" id="statTotalChars">--</span></div>
+        <div class="stat-pill"><span class="stat-label" id="statCharsLabel">OPERATORS</span><span class="stat-val" id="statTotalChars">--</span></div>
         <div class="stat-pill"><span class="stat-label">MOTIONS</span><span class="stat-val" id="statTotalAnims">--</span></div>
         <div class="stat-pill"><span class="stat-label">ACTIVE RIG</span><span class="stat-val" id="statRigInfo">--</span></div>
         <div class="stat-pill"><span class="stat-label">FPS</span><span class="stat-val" id="statFps">60</span></div>
@@ -38,7 +43,7 @@
       <!-- Left Sidebar: Playable Character Roster -->
       <aside class="panel panel-left">
         <div class="panel-header">
-          <h2>OPERATOR ROSTER</h2>
+          <h2 id="rosterPanelTitle">OPERATOR ROSTER</h2>
           <span class="count-tag" id="charCountTag">0</span>
         </div>
         <div class="filter-bar">

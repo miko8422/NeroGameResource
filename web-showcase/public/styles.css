@@ -86,6 +86,41 @@ html, body {
   margin-top: 1px;
 }
 
+.game-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #10131a;
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.game-switch-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.game-switch-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+
+.game-switch-btn.active {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border-color: rgba(240, 196, 62, 0.55);
+  box-shadow: 0 0 10px rgba(240, 196, 62, 0.14);
+}
+
 .header-stats {
   display: flex;
   gap: 10px;

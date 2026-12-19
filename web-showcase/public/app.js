@@ -8,6 +8,11 @@ import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 // ---------------------------------------------------------------------------
 const el = {
   canvasContainer: document.getElementById('canvasContainer'),
+  brandBadge: document.getElementById('brandBadge'),
+  brandSub: document.getElementById('brandSub'),
+  gameSwitcher: document.getElementById('gameSwitcher'),
+  statCharsLabel: document.getElementById('statCharsLabel'),
+  rosterPanelTitle: document.getElementById('rosterPanelTitle'),
   statTotalChars: document.getElementById('statTotalChars'),
   statTotalAnims: document.getElementById('statTotalAnims'),
   statRigInfo: document.getElementById('statRigInfo'),
@@ -157,29 +162,50 @@ const CEL_GRAD_FACE = buildAnimeCelGradientMap(true);
 
 function createEndfieldCelMaterial(pbrMat, meshName) {
   const nl = `${pbrMat.name} ${meshName}`.toLowerCase();
-  const isFace = nl.includes('face');
-  const isIris = nl.includes('iris');
-  const skipOutline = isIris || nl.includes('eyebrow') || nl.includes('brow') || nl.includes('furcard') || nl.includes('hairt') || nl.includes('glass');
+  const isCornea = nl.includes('cornea');
+  const isLashShadow = nl.includes('lashshadow');
+  const isEyeTrans = nl.includes('eyetrans') || nl.includes('irisring');
+  const isEyeOverlay = isCornea || isLashShadow || isEyeTrans;
+  const isIris = !isEyeOverlay && (nl.includes('iris') || nl.includes('pupil'));
+  const isFace = !isIris && !isEyeOverlay && nl.includes('face');
+  const skipOutline =
+    isIris ||
+    isEyeOverlay ||
+    nl.includes('eyebrow') ||
+    nl.includes('brow') ||
+    nl.includes('furcard') ||
+    nl.includes('hairt') ||
+    nl.includes('glass') ||
+    Boolean(pbrMat.transparent);
+
+  if (isEyeOverlay) {
+    pbrMat.depthWrite = false;
+  }
 
   const cel = new THREE.MeshToonMaterial({
     name: `${pbrMat.name}_Cel`,
-    color: pbrMat.color ? pbrMat.color.clone() : new THREE.Color(1, 1, 1),
-    map: pbrMat.map || null,
+    color: isCornea
+      ? new THREE.Color(0.06, 0.08, 0.12)
+      : (pbrMat.color ? pbrMat.color.clone() : new THREE.Color(1, 1, 1)),
+    map: isCornea ? null : (pbrMat.map || null),
     gradientMap: isFace ? CEL_GRAD_FACE : CEL_GRAD_SURFACE,
-    normalMap: isFace ? null : (pbrMat.normalMap || null),
+    normalMap: (isFace || isIris || isEyeOverlay) ? null : (pbrMat.normalMap || null),
     normalScale: pbrMat.normalScale ? pbrMat.normalScale.clone().multiplyScalar(0.75) : new THREE.Vector2(0.75, 0.75),
     alphaMap: pbrMat.alphaMap || null,
     alphaTest: pbrMat.alphaTest || 0,
-    transparent: pbrMat.transparent || false,
-    opacity: pbrMat.opacity ?? 1.0,
+    transparent: isEyeOverlay ? true : (pbrMat.transparent || false),
+    opacity: isCornea ? 0.15 : (pbrMat.opacity ?? 1.0),
+    depthWrite: isEyeOverlay ? false : pbrMat.depthWrite,
     side: pbrMat.side,
-    emissive: isIris ? new THREE.Color(0.28, 0.30, 0.35) : (pbrMat.emissive ? pbrMat.emissive.clone() : new THREE.Color(0, 0, 0)),
+    emissive: isIris
+      ? new THREE.Color(0.28, 0.30, 0.35)
+      : (isCornea ? new THREE.Color(1.0, 1.0, 1.0) : (pbrMat.emissive ? pbrMat.emissive.clone() : new THREE.Color(0, 0, 0))),
     emissiveMap: isIris ? (pbrMat.map || null) : (pbrMat.emissiveMap || null),
-    emissiveIntensity: isIris ? 1.0 : (pbrMat.emissiveIntensity ?? 1.0),
+    emissiveIntensity: isIris ? 1.0 : (isCornea ? 1.45 : (pbrMat.emissiveIntensity ?? 1.0)),
   });
 
   // Inject stylized anime Fresnel rim highlight on grazing view angles
-  const rimGain = isFace ? 0.10 : (isIris ? 0.0 : 0.24);
+  const rimGain = (isIris || isEyeOverlay) ? 0.0 : (isFace ? 0.10 : 0.24);
   cel.onBeforeCompile = (shader) => {
     shader.uniforms.uRimStrength = { value: rimGain };
     shader.fragmentShader = `uniform float uRimStrength;\n` + shader.fragmentShader.replace(
@@ -215,7 +241,10 @@ function createEndfieldCelMaterial(pbrMat, meshName) {
 const gltfLoader = new GLTFLoader();
 const utf8Decoder = new TextDecoder('utf-8');
 
+const initialGameParam = new URLSearchParams(window.location.search).get('game');
+
 const state = {
+  activeGame: initialGameParam === 'silver-palace' ? 'silver-palace' : 'endfield',
   characters: [],
   activeChar: null,
   clips: [],
@@ -321,7 +350,7 @@ function buildRigAnimationContext(modelRoot, frames) {
     adapters[i] = {
       name: f.name,
       uuid: node.uuid,
-      isRootMotionBone: f.name === 'Root',
+      isRootMotionBone: f.name.toLowerCase() === 'root',
       L,
       R,
       directPass,
@@ -498,7 +527,15 @@ function buildThreeClipFromEfc1(clipName, ab, animCtx, lockRootXZ) {
     pos += mk * 4;
 
     if (mk === 0) continue;
-    const meshes = animCtx.meshesByLeaf.get(leafName);
+    let meshes = animCtx.meshesByLeaf.get(leafName);
+    if (!meshes) {
+      for (const arr of animCtx.meshesByLeaf.values()) {
+        if (arr.some((m) => m.morphTargetDictionary?.[chName] !== undefined)) {
+          meshes = arr;
+          break;
+        }
+      }
+    }
     if (!meshes) continue;
     const times = makeUniformTimes(mk, t0_m, dt_m);
     for (const mesh of meshes) {
@@ -609,9 +646,10 @@ async function selectCharacter(charEntry) {
   setLoading(true, `Loading ${charEntry.displayName} (${charEntry.charId})...`);
 
   try {
+    const gameQuery = `?game=${encodeURIComponent(state.activeGame)}`;
     const [gltf, animData] = await Promise.all([
-      gltfLoader.loadAsync(`/api/characters/${encodeURIComponent(charEntry.charId)}/model.glb`),
-      fetch(`/api/characters/${encodeURIComponent(charEntry.charId)}/animations`).then((r) => {
+      gltfLoader.loadAsync(`/api/characters/${encodeURIComponent(charEntry.charId)}/model.glb${gameQuery}`),
+      fetch(`/api/characters/${encodeURIComponent(charEntry.charId)}/animations${gameQuery}`).then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       }),
@@ -677,7 +715,7 @@ async function selectCharacter(charEntry) {
     state.modelRoot = modelRoot;
     state.headNode = null;
     modelRoot.traverse((o) => {
-      if (!state.headNode && (o.name === 'Bip001_Head' || o.name === 'Head')) {
+      if (!state.headNode && (o.name === 'Bip001_Head' || o.name === 'Head' || o.name === 'head')) {
         state.headNode = o;
       }
     });
@@ -712,10 +750,12 @@ async function selectCharacter(charEntry) {
     el.statRigInfo.textContent = `${(vertCount / 1000).toFixed(1)}k V · ${boneCount} B · ${meshCount} M`;
     renderAnimationList();
 
-    // Auto-play default idle_loop animation
+    // Auto-play default idle animation (supports both Endfield & Silver Palace naming)
     const defaultIdle =
-      state.clips.find((c) => c.name.toLowerCase().endsWith('_idle_loop') && !c.name.toLowerCase().includes('_girl_') && !c.name.toLowerCase().includes('_boy_')) ||
-      state.clips.find((c) => c.name.toLowerCase().includes('idle_loop')) ||
+      state.clips.find((c) => !c.isFacial && c.name.toLowerCase().endsWith('_idle_loop') && !c.name.toLowerCase().includes('_girl_') && !c.name.toLowerCase().includes('_boy_')) ||
+      state.clips.find((c) => !c.isFacial && c.name.toLowerCase().includes('standidle')) ||
+      state.clips.find((c) => !c.isFacial && (c.name.toLowerCase().includes('idle_loop') || c.name.toLowerCase().includes('idle01'))) ||
+      state.clips.find((c) => !c.isFacial && c.name.toLowerCase().includes('idle')) ||
       state.clips[0];
 
     setLoading(false);
@@ -750,8 +790,9 @@ async function playAnimationClip(clipName) {
   }
 
   try {
+    const gameQuery = `?game=${encodeURIComponent(state.activeGame)}`;
     const res = await fetch(
-      `/api/characters/${encodeURIComponent(state.activeChar.charId)}/animations/${encodeURIComponent(clipName)}`
+      `/api/characters/${encodeURIComponent(state.activeChar.charId)}/animations/${encodeURIComponent(clipName)}${gameQuery}`
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const ab = await res.arrayBuffer();
@@ -1101,19 +1142,43 @@ function animate() {
 // ---------------------------------------------------------------------------
 // Bootstrap
 // ---------------------------------------------------------------------------
-async function init() {
-  handleResize();
-  animate();
+async function loadGameArchive(gameId) {
+  state.activeGame = gameId;
+  if (el.gameSwitcher) {
+    el.gameSwitcher.querySelectorAll('.game-switch-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.game === gameId);
+    });
+  }
+
+  el.charSearch.value = '';
+  el.animSearch.value = '';
+  state.activeCategory = 'ALL';
+  state.activeFacialSubcategory = 'ALL';
+  el.facialSubFilter.value = 'ALL';
+  el.catTabs.querySelectorAll('.cat-tab').forEach((b) => {
+    b.classList.toggle('active', b.dataset.cat === 'ALL');
+  });
+
+  setLoading(true, `Loading ${gameId === 'silver-palace' ? 'Silver Palace' : 'Arknights: Endfield'} archive...`);
 
   try {
-    const res = await fetch('/api/characters');
+    const res = await fetch(`/api/characters?game=${encodeURIComponent(gameId)}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const manifest = await res.json();
     state.characters = manifest.characters || [];
+
+    const cfg = manifest.gameConfig || {};
+    if (el.brandBadge) el.brandBadge.textContent = cfg.shortBadge || (gameId === 'silver-palace' ? 'SILVER PALACE ARCHIVE' : 'ENDFIELD ARCHIVE');
+    if (el.brandSub) el.brandSub.textContent = cfg.subtitle || '';
+    if (el.statCharsLabel) el.statCharsLabel.textContent = cfg.unitLabel || 'CHARACTERS';
+    if (el.rosterPanelTitle) el.rosterPanelTitle.textContent = cfg.rosterTitle || 'CHARACTER ROSTER';
+    el.charSearch.placeholder = gameId === 'silver-palace' ? 'Search hero name or ID...' : 'Search operator name or ID...';
 
     el.statTotalChars.textContent = String(state.characters.length);
     const totalAnims = manifest.totalAnimations || state.characters.reduce((acc, c) => acc + (c.stats?.animations || 0), 0);
     el.statTotalAnims.textContent = totalAnims.toLocaleString();
 
+    el.bodyTypeFilter.innerHTML = '<option value="ALL">All Body Types</option>';
     const bodyTypes = [...new Set(state.characters.map((c) => c.bodyType).filter(Boolean))].sort();
     for (const bt of bodyTypes) {
       const opt = document.createElement('option');
@@ -1124,17 +1189,31 @@ async function init() {
 
     renderCharacterList();
 
-    // Start with Perlica (chr_0004_pelica) or first character
-    const defaultChar = state.characters.find((c) => c.charId === 'chr_0004_pelica') || state.characters[0];
+    const wantId = cfg.defaultCharId || (gameId === 'silver-palace' ? 'sp_1001_munin' : 'chr_0004_pelica');
+    const defaultChar = state.characters.find((c) => c.charId === wantId) || state.characters[0];
     if (defaultChar) {
       await selectCharacter(defaultChar);
     } else {
       setLoading(false);
     }
   } catch (err) {
-    console.error('[InitError]', err);
-    setLoading(true, `Failed to load character manifest: ${err.message}`);
+    console.error('[LoadGameError]', err);
+    setLoading(true, `Failed to load game archive: ${err.message}`);
   }
+}
+
+if (el.gameSwitcher) {
+  el.gameSwitcher.addEventListener('click', (e) => {
+    const btn = e.target.closest('.game-switch-btn');
+    if (!btn || btn.dataset.game === state.activeGame) return;
+    loadGameArchive(btn.dataset.game);
+  });
+}
+
+async function init() {
+  handleResize();
+  animate();
+  await loadGameArchive(state.activeGame);
 }
 
 init();

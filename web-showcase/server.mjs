@@ -10,8 +10,35 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const THREE_DIR = path.join(__dirname, 'node_modules', 'three');
-const MODELS_ROOT = path.resolve(__dirname, '..', 'arknights-endfield-resources', 'models');
-const MANIFEST_PATH = path.join(MODELS_ROOT, 'characters_manifest.json');
+
+const GAMES = {
+  endfield: {
+    id: 'endfield',
+    title: 'Arknights: Endfield',
+    shortBadge: 'ENDFIELD ARCHIVE',
+    subtitle: 'Playable Operator 3D Models, Anime Cel Shader & Avatar Motion Bank',
+    unitLabel: 'OPERATORS',
+    rosterTitle: 'OPERATOR ROSTER',
+    defaultCharId: 'chr_0004_pelica',
+    modelsRoot: path.resolve(__dirname, '..', 'arknights-endfield-resources', 'models'),
+  },
+  'silver-palace': {
+    id: 'silver-palace',
+    title: 'Silver Palace',
+    shortBadge: 'SILVER PALACE ARCHIVE',
+    subtitle: 'UE5.4 Playable Hero 3D Models, NPR-PBR Anime Shader & Motion Bank',
+    unitLabel: 'HEROES',
+    rosterTitle: 'HERO ROSTER',
+    defaultCharId: 'sp_1001_munin',
+    modelsRoot: path.resolve(__dirname, '..', 'silver-palace-resources', 'models'),
+  },
+};
+
+function resolveGameConfig(gameParam, charIdHint = '') {
+  if (gameParam && GAMES[gameParam]) return GAMES[gameParam];
+  if (charIdHint && charIdHint.startsWith('sp_')) return GAMES['silver-palace'];
+  return GAMES.endfield;
+}
 
 // Precomputed 65,536-entry IEEE-754 float16 -> float32 lookup table
 const F16_TO_F32 = new Float32Array(65536);
@@ -58,44 +85,50 @@ const MIME_TYPES = {
   '.glb': 'model/gltf-binary',
 };
 
-function loadCharactersList() {
-  if (fs.existsSync(MANIFEST_PATH)) {
-    const parsed = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
-    return parsed;
+function loadCharactersList(gameCfg) {
+  const manifestPath = path.join(gameCfg.modelsRoot, 'characters_manifest.json');
+  if (fs.existsSync(manifestPath)) {
+    const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    return { ...parsed, gameId: gameCfg.id, gameConfig: { ...gameCfg, modelsRoot: undefined } };
   }
-  // Fallback dynamic directory scan if manifest is still being finalized
-  const dirs = fs.existsSync(MODELS_ROOT)
-    ? fs.readdirSync(MODELS_ROOT, { withFileTypes: true }).filter((d) => d.isDirectory())
+  const dirs = fs.existsSync(gameCfg.modelsRoot)
+    ? fs.readdirSync(gameCfg.modelsRoot, { withFileTypes: true }).filter((d) => d.isDirectory())
     : [];
   const characters = [];
   for (const d of dirs) {
     const folder = d.name;
-    const idxFp = path.join(MODELS_ROOT, folder, 'animations_index.json');
+    const idxFp = path.join(gameCfg.modelsRoot, folder, 'animations_index.json');
     if (!fs.existsSync(idxFp)) continue;
     const idxData = JSON.parse(fs.readFileSync(idxFp, 'utf8'));
     const cid = idxData.charId;
-    const glbFp = path.join(MODELS_ROOT, folder, `${cid}.glb`);
+    const glbFp = path.join(gameCfg.modelsRoot, folder, `${cid}.glb`);
     if (!fs.existsSync(glbFp)) continue;
-    const displayName = folder.slice(cid.length + 1).replace(/_/g, ' ');
+    const displayName = idxData.displayName || folder.slice(cid.length + 1).replace(/_/g, ' ');
     characters.push({
       charId: cid,
       displayName,
-      cnName: '',
+      cnName: idxData.cnName || '',
       bodyType: '',
       folder,
       files: { glb: `${cid}.glb`, animations: 'animations.efanim.gz', materials: 'materials.json' },
       stats: { animations: idxData.clipCount },
     });
   }
-  return { game: 'Arknights: Endfield', characterCount: characters.length, characters };
+  return {
+    gameId: gameCfg.id,
+    game: gameCfg.title,
+    gameConfig: { ...gameCfg, modelsRoot: undefined },
+    characterCount: characters.length,
+    characters,
+  };
 }
 
 function classifyClipCategory(cname, isFacialArchive = false) {
   if (isFacialArchive || cname.startsWith('Facial_')) return 'facial';
   const nl = cname.toLowerCase();
-  if (nl.includes('_battle_') || nl.includes('attack') || nl.includes('skill') || nl.includes('ult') || nl.includes('hit') || nl.includes('die')) return 'battle';
-  if (nl.includes('_ui_') || nl.includes('gacha') || nl.includes('overview') || nl.includes('charinfo') || nl.includes('team') || nl.includes('potential') || nl.includes('weapon')) return 'ui';
-  if (nl.includes('interact') || nl.includes('campfire') || nl.includes('sit') || nl.includes('chair') || nl.includes('ladder') || nl.includes('zipline') || nl.includes('collect') || nl.includes('mine')) return 'interact';
+  if (nl.includes('_battle_') || nl.includes('_c_a_') || nl.includes('atk') || nl.includes('attack') || nl.includes('skill') || nl.includes('ult') || nl.includes('hit') || nl.includes('die') || nl.includes('dodge')) return 'battle';
+  if (nl.includes('_ui_') || nl.includes('gacha') || nl.includes('overview') || nl.includes('charinfo') || nl.includes('team') || nl.includes('raceshow') || nl.includes('potential') || nl.includes('weapon')) return 'ui';
+  if (nl.includes('interact') || nl.includes('plot') || nl.includes('campfire') || nl.includes('sit') || nl.includes('chair') || nl.includes('ladder') || nl.includes('zipline') || nl.includes('collect') || nl.includes('mine')) return 'interact';
   return '3c';
 }
 
@@ -149,7 +182,7 @@ function parseSingleEfa2File(gzPath, isFacialArchive = false) {
     let maxFrames = 0;
 
     for (let b = 0; b < btCnt; b++) {
-      pos += 4; // fidx
+      pos += 4;
       const pk = dv.getUint32(pos, true);
       const t0_p = dv.getFloat32(pos + 4, true);
       const dt_p = dv.getFloat32(pos + 8, true);
@@ -182,6 +215,7 @@ function parseSingleEfa2File(gzPath, isFacialArchive = false) {
       const dt_m = dv.getFloat32(pos + 8, true);
       pos += 12 + mk * 2;
       if (mk > 0) maxTime = Math.max(maxTime, t0_m + (mk - 1) * dt_m);
+      if (mk > maxFrames) maxFrames = mk;
     }
 
     const cat = classifyClipCategory(cname, isFacialArchive);
@@ -204,32 +238,48 @@ function parseSingleEfa2File(gzPath, isFacialArchive = false) {
   return { frames, clips, clipEntries };
 }
 
-// LRU Cache of parsed EFA2 character animation archives (max 3 characters in memory ~ 450 MB max)
+// LRU Cache of parsed EFA2 character animation archives (max 4 characters in memory)
 const EFA2_CACHE = new Map();
-const MAX_CACHE_ENTRIES = 3;
+const MAX_CACHE_ENTRIES = 4;
 
-function getParsedEfa2(charEntry) {
-  const cid = charEntry.charId;
-  if (EFA2_CACHE.has(cid)) {
-    const val = EFA2_CACHE.get(cid);
-    EFA2_CACHE.delete(cid);
-    EFA2_CACHE.set(cid, val);
+function getParsedEfa2(gameCfg, charEntry) {
+  const cacheKey = `${gameCfg.id}:${charEntry.charId}`;
+  if (EFA2_CACHE.has(cacheKey)) {
+    const val = EFA2_CACHE.get(cacheKey);
+    EFA2_CACHE.delete(cacheKey);
+    EFA2_CACHE.set(cacheKey, val);
     return val;
   }
 
-  const gzPath = path.join(MODELS_ROOT, charEntry.folder, 'animations.efanim.gz');
+  const gzPath = path.join(gameCfg.modelsRoot, charEntry.folder, 'animations.efanim.gz');
   if (!fs.existsSync(gzPath)) {
     throw new Error(`Animation archive not found: ${gzPath}`);
   }
 
   const bodyParsed = parseSingleEfa2File(gzPath, false);
-  const clips = [...bodyParsed.clips];
+  // Also preserve more specific categories from animations_index.json if available
+  const bodyIdxFp = path.join(gameCfg.modelsRoot, charEntry.folder, 'animations_index.json');
+  const idxCatMap = new Map();
+  if (fs.existsSync(bodyIdxFp)) {
+    try {
+      const idxJson = JSON.parse(fs.readFileSync(bodyIdxFp, 'utf8'));
+      for (const c of idxJson.clips || []) {
+        if (c.name && c.category) idxCatMap.set(c.name, c.category);
+      }
+    } catch { /* ignore */ }
+  }
+
+  const clips = bodyParsed.clips.map((c) => {
+    const overrideCat = idxCatMap.get(c.name);
+    return overrideCat ? { ...c, category: overrideCat, subcategory: overrideCat } : c;
+  });
+
   const clipOffsets = new Map();
   for (const ce of bodyParsed.clipEntries) {
     clipOffsets.set(ce.name, ce);
   }
 
-  const facialGzPath = path.join(MODELS_ROOT, charEntry.folder, 'facial_animations.efanim.gz');
+  const facialGzPath = path.join(gameCfg.modelsRoot, charEntry.folder, 'facial_animations.efanim.gz');
   if (fs.existsSync(facialGzPath)) {
     const facialParsed = parseSingleEfa2File(facialGzPath, true);
     for (const fc of facialParsed.clips) {
@@ -245,7 +295,7 @@ function getParsedEfa2(charEntry) {
     const oldestKey = EFA2_CACHE.keys().next().value;
     EFA2_CACHE.delete(oldestKey);
   }
-  EFA2_CACHE.set(cid, parsed);
+  EFA2_CACHE.set(cacheKey, parsed);
   return parsed;
 }
 
@@ -260,10 +310,8 @@ function decodeClipToBinaryEfc1(parsed, clipName) {
   const mtCnt = dv.getUint32(pos + 8, true);
   pos += 12;
 
-  // First pass: calculate exact 4-byte-aligned output buffer byte size
   let scanPos = pos;
-  let outBytes = 16; // "EFC1" + sampleRate + duration + btCnt + mtCnt (wait: 4 + 4 + 4 + 4 + 4 = 20 bytes)
-  outBytes = 20;
+  let outBytes = 20;
 
   for (let b = 0; b < btCnt; b++) {
     scanPos += 4;
@@ -294,7 +342,6 @@ function decodeClipToBinaryEfc1(parsed, clipName) {
   const outDv = new DataView(outAb);
   const outF32 = new Float32Array(outAb);
 
-  // Header: "EFC1" (20 bytes)
   outU8[0] = 0x45; outU8[1] = 0x46; outU8[2] = 0x43; outU8[3] = 0x31;
   outDv.setFloat32(4, sampleRate, true);
   outDv.setFloat32(8, info.duration, true);
@@ -306,7 +353,6 @@ function decodeClipToBinaryEfc1(parsed, clipName) {
     const fidx = dv.getInt32(pos, true); pos += 4;
     outDv.setInt32(wByte, fidx, true); wByte += 4;
 
-    // Position
     const pk = dv.getUint32(pos, true);
     const t0_p = dv.getFloat32(pos + 4, true);
     const dt_p = dv.getFloat32(pos + 8, true);
@@ -348,7 +394,6 @@ function decodeClipToBinaryEfc1(parsed, clipName) {
       wByte += pk * 12;
     }
 
-    // Rotation
     const rk = dv.getUint32(pos, true);
     const t0_r = dv.getFloat32(pos + 4, true);
     const dt_r = dv.getFloat32(pos + 8, true);
@@ -380,7 +425,6 @@ function decodeClipToBinaryEfc1(parsed, clipName) {
       wByte += rk * 16;
     }
 
-    // Scale
     const sk = dv.getUint32(pos, true);
     const t0_s = dv.getFloat32(pos + 4, true);
     const dt_s = dv.getFloat32(pos + 8, true);
@@ -400,7 +444,6 @@ function decodeClipToBinaryEfc1(parsed, clipName) {
     }
   }
 
-  // Morphs (normalized 0..1)
   for (let m = 0; m < mtCnt; m++) {
     const ml1 = dv.getInt32(pos, true); pos += 4;
     const mpath = rawBuf.subarray(pos, pos + ml1).toString('utf8'); pos += ml1;
@@ -468,9 +511,30 @@ const server = http.createServer((req, res) => {
   try {
     const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     const pathname = decodeURIComponent(url.pathname);
+    const gameParam = url.searchParams.get('game');
+
+    if (pathname === '/api/games') {
+      const gamesList = Object.values(GAMES).map((g) => {
+        const m = loadCharactersList(g);
+        const totalAnims = m.totalAnimations || (m.characters || []).reduce((acc, c) => acc + (c.stats?.animations || 0), 0);
+        return {
+          id: g.id,
+          title: g.title,
+          shortBadge: g.shortBadge,
+          subtitle: g.subtitle,
+          unitLabel: g.unitLabel,
+          rosterTitle: g.rosterTitle,
+          defaultCharId: g.defaultCharId,
+          characterCount: (m.characters || []).length,
+          totalAnimations: totalAnims,
+        };
+      });
+      return sendJson(res, 200, { games: gamesList });
+    }
 
     if (pathname === '/api/characters') {
-      const manifest = loadCharactersList();
+      const gameCfg = resolveGameConfig(gameParam);
+      const manifest = loadCharactersList(gameCfg);
       return sendJson(res, 200, manifest);
     }
 
@@ -478,23 +542,25 @@ const server = http.createServer((req, res) => {
     if (charMatch) {
       const charId = charMatch[1];
       const subRoute = charMatch[2];
-      const manifest = loadCharactersList();
+      const gameCfg = resolveGameConfig(gameParam, charId);
+      const manifest = loadCharactersList(gameCfg);
       const charEntry = manifest.characters.find((c) => c.charId === charId);
       if (!charEntry) {
-        return sendJson(res, 404, { error: `Character not found: ${charId}` });
+        return sendJson(res, 404, { error: `Character not found: ${charId} in ${gameCfg.id}` });
       }
 
       if (subRoute === 'model.glb') {
-        return serveStaticFile(res, path.join(MODELS_ROOT, charEntry.folder), `${charId}.glb`);
+        return serveStaticFile(res, path.join(gameCfg.modelsRoot, charEntry.folder), `${charId}.glb`);
       }
 
       if (subRoute === 'materials.json') {
-        return serveStaticFile(res, path.join(MODELS_ROOT, charEntry.folder), 'materials.json');
+        return serveStaticFile(res, path.join(gameCfg.modelsRoot, charEntry.folder), 'materials.json');
       }
 
       if (subRoute === 'animations') {
-        const parsed = getParsedEfa2(charEntry);
+        const parsed = getParsedEfa2(gameCfg, charEntry);
         return sendJson(res, 200, {
+          gameId: gameCfg.id,
           charId,
           frameCount: parsed.frames.length,
           clipCount: parsed.clips.length,
@@ -505,7 +571,7 @@ const server = http.createServer((req, res) => {
 
       if (subRoute.startsWith('animations/')) {
         const clipName = subRoute.slice('animations/'.length);
-        const parsed = getParsedEfa2(charEntry);
+        const parsed = getParsedEfa2(gameCfg, charEntry);
         const bin = decodeClipToBinaryEfc1(parsed, clipName);
         if (!bin) {
           return sendJson(res, 404, { error: `Animation clip not found: ${clipName}` });
@@ -533,6 +599,8 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`[NeroGameResource Web Showcase] Running at http://localhost:${PORT}`);
-  console.log(`[NeroGameResource Web Showcase] Models directory: ${MODELS_ROOT}`);
+  console.log(`[NeroGameResource Multi-Game Web Showcase] Running at http://localhost:${PORT}`);
+  for (const g of Object.values(GAMES)) {
+    console.log(`  [${g.id}] ${g.modelsRoot}`);
+  }
 });

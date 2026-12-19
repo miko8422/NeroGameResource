@@ -1,0 +1,556 @@
+{
+  "game": "Silver Palace",
+  "engine": "Unreal Engine 5.4",
+  "characterCount": 21,
+  "totalAnimations": 15950,
+  "totalBodyAnimations": 12709,
+  "totalFacialAnimations": 3241,
+  "characters": [
+    {
+      "charId": "sp_1001_munin",
+      "heroKey": "Munin",
+      "displayName": "Munin",
+      "cnName": "雾宁·侦探",
+      "bodyType": "Maiden",
+      "folder": "sp_1001_munin_Munin",
+      "files": {
+        "blend": "sp_1001_munin.blend",
+        "glb": "sp_1001_munin.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 398,
+        "morphTargets": 116,
+        "animations": 1235,
+        "bodyAnimations": 939,
+        "facialAnimations": 296,
+        "glbSizeMB": 16.38,
+        "blendSizeMB": 48.95
+      }
+    },
+    {
+      "charId": "sp_1002_hugin",
+      "heroKey": "Hugin",
+      "displayName": "Hugin",
+      "cnName": "海基·侦探",
+      "bodyType": "Guy",
+      "folder": "sp_1002_hugin_Hugin",
+      "files": {
+        "blend": "sp_1002_hugin.blend",
+        "glb": "sp_1002_hugin.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 496,
+        "morphTargets": 116,
+        "animations": 1083,
+        "bodyAnimations": 828,
+        "facialAnimations": 255,
+        "glbSizeMB": 18.89,
+        "blendSizeMB": 70.87
+      }
+    },
+    {
+      "charId": "sp_1003_firtho",
+      "heroKey": "Firtho",
+      "displayName": "Firtho",
+      "cnName": "法索·医生",
+      "bodyType": "Lady",
+      "folder": "sp_1003_firtho_Firtho",
+      "files": {
+        "blend": "sp_1003_firtho.blend",
+        "glb": "sp_1003_firtho.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 379,
+        "morphTargets": 85,
+        "animations": 831,
+        "bodyAnimations": 651,
+        "facialAnimations": 180,
+        "glbSizeMB": 11.2,
+        "blendSizeMB": 38.19
+      }
+    },
+    {
+      "charId": "sp_1004_alf",
+      "heroKey": "Alf",
+      "displayName": "Alf",
+      "cnName": "阿芙·女仆",
+      "bodyType": "Girl",
+      "folder": "sp_1004_alf_Alf",
+      "files": {
+        "blend": "sp_1004_alf.blend",
+        "glb": "sp_1004_alf.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 433,
+        "morphTargets": 125,
+        "animations": 947,
+        "bodyAnimations": 760,
+        "facialAnimations": 187,
+        "glbSizeMB": 14.17,
+        "blendSizeMB": 42.55
+      }
+    },
+    {
+      "charId": "sp_1005_grimm",
+      "heroKey": "Grimm",
+      "displayName": "Grimm",
+      "cnName": "格林·记者",
+      "bodyType": "Boy",
+      "folder": "sp_1005_grimm_Grimm",
+      "files": {
+        "blend": "sp_1005_grimm.blend",
+        "glb": "sp_1005_grimm.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 376,
+        "morphTargets": 88,
+        "animations": 843,
+        "bodyAnimations": 645,
+        "facialAnimations": 198,
+        "glbSizeMB": 10.8,
+        "blendSizeMB": 33.12
+      }
+    },
+    {
+      "charId": "sp_1006_lorin",
+      "heroKey": "Lorin",
+      "displayName": "Lorin",
+      "cnName": "劳伦·警长",
+      "bodyType": "Man",
+      "folder": "sp_1006_lorin_Lorin",
+      "files": {
+        "blend": "sp_1006_lorin.blend",
+        "glb": "sp_1006_lorin.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 312,
+        "morphTargets": 85,
+        "animations": 843,
+        "bodyAnimations": 645,
+        "facialAnimations": 198,
+        "glbSizeMB": 13.62,
+        "blendSizeMB": 43.53
+      }
+    },
+    {
+      "charId": "sp_1007_argos",
+      "heroKey": "Argos",
+      "displayName": "Argos",
+      "cnName": "尔阁·酒保",
+      "bodyType": "Guy",
+      "folder": "sp_1007_argos_Argos",
+      "files": {
+        "blend": "sp_1007_argos.blend",
+        "glb": "sp_1007_argos.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 368,
+        "morphTargets": 90,
+        "animations": 757,
+        "bodyAnimations": 603,
+        "facialAnimations": 154,
+        "glbSizeMB": 11.75,
+        "blendSizeMB": 37.24
+      }
+    },
+    {
+      "charId": "sp_1008_bentham",
+      "heroKey": "Bentham",
+      "displayName": "Bentham",
+      "cnName": "边沁·秘书",
+      "bodyType": "Lady",
+      "folder": "sp_1008_bentham_Bentham",
+      "files": {
+        "blend": "sp_1008_bentham.blend",
+        "glb": "sp_1008_bentham.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 450,
+        "morphTargets": 91,
+        "animations": 794,
+        "bodyAnimations": 588,
+        "facialAnimations": 206,
+        "glbSizeMB": 14.22,
+        "blendSizeMB": 38.77
+      }
+    },
+    {
+      "charId": "sp_1009_lisa",
+      "heroKey": "Lisa",
+      "displayName": "Captain Kaboom",
+      "cnName": "咯噔队长·维修工",
+      "bodyType": "Child",
+      "folder": "sp_1009_lisa_Captain_Kaboom",
+      "files": {
+        "blend": "sp_1009_lisa.blend",
+        "glb": "sp_1009_lisa.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 514,
+        "morphTargets": 88,
+        "animations": 643,
+        "bodyAnimations": 551,
+        "facialAnimations": 92,
+        "glbSizeMB": 12.82,
+        "blendSizeMB": 40.78
+      }
+    },
+    {
+      "charId": "sp_1010_skink",
+      "heroKey": "Skink",
+      "displayName": "Skink",
+      "cnName": "蓝舌·军师",
+      "bodyType": "Man",
+      "folder": "sp_1010_skink_Skink",
+      "files": {
+        "blend": "sp_1010_skink.blend",
+        "glb": "sp_1010_skink.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 502,
+        "morphTargets": 69,
+        "animations": 464,
+        "bodyAnimations": 432,
+        "facialAnimations": 32,
+        "glbSizeMB": 14.17,
+        "blendSizeMB": 24.15
+      }
+    },
+    {
+      "charId": "sp_1011_cordelia",
+      "heroKey": "Cordelia",
+      "displayName": "Cordelia",
+      "cnName": "考狄莱·坏学生",
+      "bodyType": "Girl",
+      "folder": "sp_1011_cordelia_Cordelia",
+      "files": {
+        "blend": "sp_1011_cordelia.blend",
+        "glb": "sp_1011_cordelia.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 470,
+        "morphTargets": 90,
+        "animations": 472,
+        "bodyAnimations": 433,
+        "facialAnimations": 39,
+        "glbSizeMB": 14.0,
+        "blendSizeMB": 42.44
+      }
+    },
+    {
+      "charId": "sp_1013_susan",
+      "heroKey": "Susan",
+      "displayName": "Susan",
+      "cnName": "梭闪·信使",
+      "bodyType": "Maiden",
+      "folder": "sp_1013_susan_Susan",
+      "files": {
+        "blend": "sp_1013_susan.blend",
+        "glb": "sp_1013_susan.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 499,
+        "morphTargets": 88,
+        "animations": 604,
+        "bodyAnimations": 510,
+        "facialAnimations": 94,
+        "glbSizeMB": 14.91,
+        "blendSizeMB": 42.76
+      }
+    },
+    {
+      "charId": "sp_1014_faessy",
+      "heroKey": "Faessy",
+      "displayName": "Feys",
+      "cnName": "菲斯·招待",
+      "bodyType": "Maiden",
+      "folder": "sp_1014_faessy_Feys",
+      "files": {
+        "blend": "sp_1014_faessy.blend",
+        "glb": "sp_1014_faessy.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 511,
+        "morphTargets": 91,
+        "animations": 643,
+        "bodyAnimations": 549,
+        "facialAnimations": 94,
+        "glbSizeMB": 14.35,
+        "blendSizeMB": 40.35
+      }
+    },
+    {
+      "charId": "sp_1016_guna",
+      "heroKey": "Guna",
+      "displayName": "Gucia",
+      "cnName": "古科·学徒",
+      "bodyType": "Girl",
+      "folder": "sp_1016_guna_Gucia",
+      "files": {
+        "blend": "sp_1016_guna.blend",
+        "glb": "sp_1016_guna.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 510,
+        "morphTargets": 90,
+        "animations": 658,
+        "bodyAnimations": 566,
+        "facialAnimations": 92,
+        "glbSizeMB": 15.44,
+        "blendSizeMB": 47.14
+      }
+    },
+    {
+      "charId": "sp_1501_ashley",
+      "heroKey": "Ashley",
+      "displayName": "Ashley",
+      "cnName": "安希尔·灰姑娘",
+      "bodyType": "Lady",
+      "folder": "sp_1501_ashley_Ashley",
+      "files": {
+        "blend": "sp_1501_ashley.blend",
+        "glb": "sp_1501_ashley.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 511,
+        "morphTargets": 89,
+        "animations": 840,
+        "bodyAnimations": 635,
+        "facialAnimations": 205,
+        "glbSizeMB": 18.03,
+        "blendSizeMB": 57.97
+      }
+    },
+    {
+      "charId": "sp_1502_gratia",
+      "heroKey": "Gratia",
+      "displayName": "Gratia",
+      "cnName": "库拉蒂·骑士",
+      "bodyType": "Lady",
+      "folder": "sp_1502_gratia_Gratia",
+      "files": {
+        "blend": "sp_1502_gratia.blend",
+        "glb": "sp_1502_gratia.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 524,
+        "morphTargets": 90,
+        "animations": 806,
+        "bodyAnimations": 615,
+        "facialAnimations": 191,
+        "glbSizeMB": 29.03,
+        "blendSizeMB": 74.74
+      }
+    },
+    {
+      "charId": "sp_1503_rex",
+      "heroKey": "Rex",
+      "displayName": "Rex",
+      "cnName": "雷可司·督察",
+      "bodyType": "Guy",
+      "folder": "sp_1503_rex_Rex",
+      "files": {
+        "blend": "sp_1503_rex.blend",
+        "glb": "sp_1503_rex.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 410,
+        "morphTargets": 89,
+        "animations": 757,
+        "bodyAnimations": 583,
+        "facialAnimations": 174,
+        "glbSizeMB": 13.63,
+        "blendSizeMB": 43.84
+      }
+    },
+    {
+      "charId": "sp_1504_rosy",
+      "heroKey": "Rosy",
+      "displayName": "Red Rose",
+      "cnName": "红蔷薇·舞者",
+      "bodyType": "Lady",
+      "folder": "sp_1504_rosy_Red_Rose",
+      "files": {
+        "blend": "sp_1504_rosy.blend",
+        "glb": "sp_1504_rosy.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 507,
+        "morphTargets": 90,
+        "animations": 911,
+        "bodyAnimations": 683,
+        "facialAnimations": 228,
+        "glbSizeMB": 24.13,
+        "blendSizeMB": 56.93
+      }
+    },
+    {
+      "charId": "sp_1505_cynthia",
+      "heroKey": "Cynthia",
+      "displayName": "Cynthia II",
+      "cnName": "馨西亚二世·千金",
+      "bodyType": "Child",
+      "folder": "sp_1505_cynthia_Cynthia_II",
+      "files": {
+        "blend": "sp_1505_cynthia.blend",
+        "glb": "sp_1505_cynthia.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 380,
+        "morphTargets": 145,
+        "animations": 812,
+        "bodyAnimations": 629,
+        "facialAnimations": 183,
+        "glbSizeMB": 15.4,
+        "blendSizeMB": 39.78
+      }
+    },
+    {
+      "charId": "sp_1507_morgane",
+      "heroKey": "Morgane",
+      "displayName": "Morgane",
+      "cnName": "摩戈·守墓人",
+      "bodyType": "Lady",
+      "folder": "sp_1507_morgane_Morgane",
+      "files": {
+        "blend": "sp_1507_morgane.blend",
+        "glb": "sp_1507_morgane.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 506,
+        "morphTargets": 88,
+        "animations": 487,
+        "bodyAnimations": 393,
+        "facialAnimations": 94,
+        "glbSizeMB": 16.52,
+        "blendSizeMB": 49.31
+      }
+    },
+    {
+      "charId": "sp_1509_tinsley",
+      "heroKey": "Tinsley",
+      "displayName": "Tinsley",
+      "cnName": "汀思黎·优等生",
+      "bodyType": "Girl",
+      "folder": "sp_1509_tinsley_Tinsley",
+      "files": {
+        "blend": "sp_1509_tinsley.blend",
+        "glb": "sp_1509_tinsley.glb",
+        "animations": "animations.efanim.gz",
+        "animationsIndex": "animations_index.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json",
+        "materials": "materials.json"
+      },
+      "stats": {
+        "bones": 528,
+        "morphTargets": 91,
+        "animations": 520,
+        "bodyAnimations": 471,
+        "facialAnimations": 49,
+        "glbSizeMB": 19.43,
+        "blendSizeMB": 53.46
+      }
+    }
+  ]
+}
