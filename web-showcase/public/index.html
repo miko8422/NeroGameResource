@@ -59,6 +59,11 @@
           <div class="hud-char-id" id="hudCharId">chr_0004_pelica</div>
           <div class="hud-char-name" id="hudCharName">Perlica</div>
           <div class="hud-clip-name" id="hudClipName">Loading model...</div>
+          <div class="hud-facial-badge hidden" id="hudFacialRow">
+            <span class="hud-facial-dot"></span>
+            <span id="hudFacialName">None</span>
+            <button class="hud-facial-clear" id="btnClearFacialHud" title="Clear facial layer">×</button>
+          </div>
         </div>
 
         <!-- Floating Top-Right Shader & Camera Controls -->
@@ -145,12 +150,29 @@
           <button class="cat-tab active" data-cat="ALL">All</button>
           <button class="cat-tab" data-cat="3c">3C</button>
           <button class="cat-tab" data-cat="battle">Battle</button>
+          <button class="cat-tab" data-cat="facial">Facial</button>
           <button class="cat-tab" data-cat="ui">UI</button>
           <button class="cat-tab" data-cat="interact">Interact</button>
         </div>
 
         <div class="filter-bar">
-          <input type="text" id="animSearch" class="search-input" placeholder="Filter animations (e.g. idle, run, attack, ult)..." />
+          <input type="text" id="animSearch" class="search-input" placeholder="Filter motions or expressions (e.g. happy, blink, idle, ult)..." />
+          <select id="facialSubFilter" class="select-input hidden">
+            <option value="ALL">All Facial Types (Emotions, LipSync, Blinks, Story)</option>
+            <option value="emotion">Emotions (Happy, Angry, Tsundere, Shy, Sad...)</option>
+            <option value="phoneme">Phonemes &amp; Lip-Sync Visemes (A, I, U, E, O...)</option>
+            <option value="blink_speak">Shared Blinks, Eye Gaze &amp; Speak Loops</option>
+            <option value="battle">Combat &amp; Skill Facial Expressions</option>
+            <option value="ear">Feathered / Animal Ear Morphs</option>
+            <option value="story">Story &amp; Cutscene Timeline Performances</option>
+          </select>
+          <div class="facial-layer-bar">
+            <label title="Play facial &amp; ear morph clips simultaneously on top of active body motion">
+              <input type="checkbox" id="chkLayerFacial" checked />
+              Layer Facial on Body
+            </label>
+            <button class="btn-clear-face hidden" id="btnClearFacial">Reset Face</button>
+          </div>
         </div>
 
         <div class="scroll-list" id="animList"></div>

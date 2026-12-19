@@ -90,7 +90,8 @@ function loadCharactersList() {
   return { game: 'Arknights: Endfield', characterCount: characters.length, characters };
 }
 
-function classifyClipCategory(cname) {
+function classifyClipCategory(cname, isFacialArchive = false) {
+  if (isFacialArchive || cname.startsWith('Facial_')) return 'facial';
   const nl = cname.toLowerCase();
   if (nl.includes('_battle_') || nl.includes('attack') || nl.includes('skill') || nl.includes('ult') || nl.includes('hit') || nl.includes('die')) return 'battle';
   if (nl.includes('_ui_') || nl.includes('gacha') || nl.includes('overview') || nl.includes('charinfo') || nl.includes('team') || nl.includes('potential') || nl.includes('weapon')) return 'ui';
@@ -98,24 +99,16 @@ function classifyClipCategory(cname) {
   return '3c';
 }
 
-// LRU Cache of parsed EFA2 character animation archives (max 3 characters in memory ~ 450 MB max)
-const EFA2_CACHE = new Map();
-const MAX_CACHE_ENTRIES = 3;
+function classifyFacialSubcategory(cname) {
+  if (cname.startsWith('Facial_Emotion_')) return 'emotion';
+  if (cname.startsWith('Facial_Pose_')) return 'phoneme';
+  if (cname.startsWith('Facial_Battle_')) return 'battle';
+  if (cname.startsWith('Facial_Ear_')) return 'ear';
+  if (cname.startsWith('Facial_Story_')) return 'story';
+  return 'blink_speak';
+}
 
-function getParsedEfa2(charEntry) {
-  const cid = charEntry.charId;
-  if (EFA2_CACHE.has(cid)) {
-    const val = EFA2_CACHE.get(cid);
-    EFA2_CACHE.delete(cid);
-    EFA2_CACHE.set(cid, val);
-    return val;
-  }
-
-  const gzPath = path.join(MODELS_ROOT, charEntry.folder, 'animations.efanim.gz');
-  if (!fs.existsSync(gzPath)) {
-    throw new Error(`Animation archive not found: ${gzPath}`);
-  }
-
+function parseSingleEfa2File(gzPath, isFacialArchive = false) {
   const rawBuf = zlib.gunzipSync(fs.readFileSync(gzPath));
   if (rawBuf.subarray(0, 4).toString('ascii') !== 'EFA2') {
     throw new Error(`Invalid EFA2 header in ${gzPath}`);
@@ -140,7 +133,7 @@ function getParsedEfa2(charEntry) {
 
   const ccount = dv.getUint32(pos, true); pos += 4;
   const clips = [];
-  const clipOffsets = new Map();
+  const clipEntries = [];
 
   for (let c = 0; c < ccount; c++) {
     const cl = dv.getInt32(pos, true); pos += 4;
@@ -191,9 +184,13 @@ function getParsedEfa2(charEntry) {
       if (mk > 0) maxTime = Math.max(maxTime, t0_m + (mk - 1) * dt_m);
     }
 
+    const cat = classifyClipCategory(cname, isFacialArchive);
+    const isFacial = cat === 'facial';
     const meta = {
       name: cname,
-      category: classifyClipCategory(cname),
+      category: cat,
+      subcategory: isFacial ? classifyFacialSubcategory(cname) : cat,
+      isFacial,
       sampleRate: Math.round(sampleRate * 100) / 100,
       duration: Math.round(maxTime * 10000) / 10000,
       numFrames: maxFrames,
@@ -201,10 +198,49 @@ function getParsedEfa2(charEntry) {
       morphTracks: mtCnt,
     };
     clips.push(meta);
-    clipOffsets.set(cname, { offset: bodyOffset, duration: meta.duration });
+    clipEntries.push({ name: cname, offset: bodyOffset, duration: meta.duration, rawBuf, dv });
   }
 
-  const parsed = { rawBuf, dv, frames, clips, clipOffsets };
+  return { frames, clips, clipEntries };
+}
+
+// LRU Cache of parsed EFA2 character animation archives (max 3 characters in memory ~ 450 MB max)
+const EFA2_CACHE = new Map();
+const MAX_CACHE_ENTRIES = 3;
+
+function getParsedEfa2(charEntry) {
+  const cid = charEntry.charId;
+  if (EFA2_CACHE.has(cid)) {
+    const val = EFA2_CACHE.get(cid);
+    EFA2_CACHE.delete(cid);
+    EFA2_CACHE.set(cid, val);
+    return val;
+  }
+
+  const gzPath = path.join(MODELS_ROOT, charEntry.folder, 'animations.efanim.gz');
+  if (!fs.existsSync(gzPath)) {
+    throw new Error(`Animation archive not found: ${gzPath}`);
+  }
+
+  const bodyParsed = parseSingleEfa2File(gzPath, false);
+  const clips = [...bodyParsed.clips];
+  const clipOffsets = new Map();
+  for (const ce of bodyParsed.clipEntries) {
+    clipOffsets.set(ce.name, ce);
+  }
+
+  const facialGzPath = path.join(MODELS_ROOT, charEntry.folder, 'facial_animations.efanim.gz');
+  if (fs.existsSync(facialGzPath)) {
+    const facialParsed = parseSingleEfa2File(facialGzPath, true);
+    for (const fc of facialParsed.clips) {
+      clips.push(fc);
+    }
+    for (const ce of facialParsed.clipEntries) {
+      clipOffsets.set(ce.name, ce);
+    }
+  }
+
+  const parsed = { frames: bodyParsed.frames, clips, clipOffsets };
   if (EFA2_CACHE.size >= MAX_CACHE_ENTRIES) {
     const oldestKey = EFA2_CACHE.keys().next().value;
     EFA2_CACHE.delete(oldestKey);
@@ -217,7 +253,7 @@ function decodeClipToBinaryEfc1(parsed, clipName) {
   const info = parsed.clipOffsets.get(clipName);
   if (!info) return null;
 
-  const { rawBuf, dv } = parsed;
+  const { rawBuf, dv } = info;
   let pos = info.offset;
   const sampleRate = dv.getFloat32(pos, true);
   const btCnt = dv.getUint32(pos + 4, true);

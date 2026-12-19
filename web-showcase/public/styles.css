@@ -259,7 +259,7 @@ html, body {
 
 .cat-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 3px;
   padding: 8px 10px 0;
 }
@@ -268,8 +268,8 @@ html, body {
   background: var(--bg-panel-alt);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  padding: 5px 4px;
-  font-size: 11px;
+  padding: 5px 2px;
+  font-size: 10.5px;
   font-weight: 600;
   border-radius: 4px;
   cursor: pointer;
@@ -283,6 +283,40 @@ html, body {
   background: var(--gold-dim);
   color: var(--gold);
   border-color: var(--gold);
+}
+
+.facial-layer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+.facial-layer-bar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #e9a8ff;
+  font-weight: 600;
+}
+
+.btn-clear-face {
+  background: rgba(229, 140, 255, 0.14);
+  border: 1px solid rgba(229, 140, 255, 0.45);
+  color: #e9a8ff;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.btn-clear-face:hover {
+  background: rgba(229, 140, 255, 0.28);
 }
 
 .anim-item {
@@ -303,6 +337,11 @@ html, body {
 .anim-item.active {
   background: var(--gold-dim);
   border-color: var(--gold);
+}
+
+.anim-item.active-facial {
+  background: rgba(229, 140, 255, 0.15);
+  border-color: #e58cff;
 }
 
 .anim-title {
@@ -327,8 +366,47 @@ html, body {
 }
 .cat-3c { color: #67e480; }
 .cat-battle { color: #ff7a6b; }
+.cat-facial { color: #e58cff; }
 .cat-ui { color: #f0c43e; }
 .cat-interact { color: #48c9e8; }
+
+.hud-facial-badge {
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 140, 255, 0.16);
+  border: 1px solid rgba(229, 140, 255, 0.45);
+  color: #f0baff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  pointer-events: auto;
+}
+
+.hud-facial-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e58cff;
+  box-shadow: 0 0 6px #e58cff;
+}
+
+.hud-facial-clear {
+  background: transparent;
+  border: none;
+  color: #f0baff;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.hud-facial-clear:hover {
+  color: #fff;
+}
 
 .viewport-wrap {
   position: relative;
@@ -544,4 +622,8 @@ input[type="range"] {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+.hidden:not(.loading-overlay) {
+  display: none !important;
 }

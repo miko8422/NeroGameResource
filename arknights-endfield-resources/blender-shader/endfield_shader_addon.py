@@ -1091,12 +1091,26 @@ def load_efa2_animations(efa2_gz_path: str, arm_obj, filter_names=None):
 # Blender UI Operators & Sidebar Panel (View3D > N > Endfield)
 # ---------------------------------------------------------------------------
 
-def _default_efa2_Next_to_blend():
+def _default_efa2_Next_to_blend(filename="animations.efanim.gz"):
     if bpy.data.filepath:
-        cand = os.path.join(os.path.dirname(bpy.data.filepath), "animations.efanim.gz")
+        cand = os.path.join(os.path.dirname(bpy.data.filepath), filename)
         if os.path.isfile(cand):
             return cand
     return ""
+
+
+def _reset_facial_pose_bones(arm_obj):
+    """Reset head child facial/ear control pose bones to rest before switching sparse facial clips."""
+    if arm_obj is None or arm_obj.pose is None:
+        return
+    facial_tokens = ("eye", "brow", "lip", "jaw", "mouth", "nose", "tongue", "cheek", "chin", "face", "teeth", "ear_")
+    for pb in arm_obj.pose.bones:
+        nl = pb.name.lower()
+        if any(t in nl for t in facial_tokens):
+            pb.location = (0.0, 0.0, 0.0)
+            pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+            pb.rotation_euler = (0.0, 0.0, 0.0)
+            pb.scale = (1.0, 1.0, 1.0)
 
 
 class ENDFIELD_OT_apply_anime_shader(bpy.types.Operator):
@@ -1174,6 +1188,10 @@ class ENDFIELD_OT_load_animation(bpy.types.Operator):
 
         if arm.animation_data is None:
             arm.animation_data_create()
+        for tr in list(arm.animation_data.nla_tracks):
+            if tr.name.startswith("Endfield_"):
+                arm.animation_data.nla_tracks.remove(tr)
+        _reset_facial_pose_bones(arm)
         arm.animation_data.action = acts[0]
         # Auto-assign matching ShapeKey facial actions if present
         for o in context.scene.objects:
@@ -1189,6 +1207,102 @@ class ENDFIELD_OT_load_animation(bpy.types.Operator):
         context.scene.frame_end = int(round(acts[0].frame_range[1]))
         context.scene.frame_set(context.scene.frame_start)
         self.report({'INFO'}, f"Loaded {len(acts)} animation(s) in {time.time() - t0:.2f}s.")
+        return {'FINISHED'}
+
+
+class ENDFIELD_OT_load_facial_animation(bpy.types.Operator):
+    bl_idname = "endfield.load_facial_animation"
+    bl_label = "Load Facial Animation(s)"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    load_all: bpy.props.BoolProperty(default=False)
+
+    def execute(self, context):
+        arm = context.active_object if (context.active_object and context.active_object.type == 'ARMATURE') else next((o for o in context.scene.objects if o.type == 'ARMATURE'), None)
+        if arm is None:
+            self.report({'ERROR'}, "No Armature found in scene.")
+            return {'CANCELLED'}
+        path = bpy.path.abspath(context.scene.endfield_facial_bank) or _default_efa2_Next_to_blend("facial_animations.efanim.gz")
+        if not os.path.isfile(path):
+            self.report({'ERROR'}, f"facial_animations.efanim.gz not found: {path}")
+            return {'CANCELLED'}
+
+        t0 = time.time()
+        filt = None if self.load_all else [context.scene.endfield_facial_clip]
+        acts = load_efa2_animations(path, arm, filter_names=filt)
+        if not acts:
+            self.report({'WARNING'}, "No matching facial clip found in archive.")
+            return {'CANCELLED'}
+
+        if arm.animation_data is None:
+            arm.animation_data_create()
+        _reset_facial_pose_bones(arm)
+
+        f_act = acts[0]
+        if context.scene.endfield_layer_facial:
+            # Keep active body action on base NLA track "Endfield_Body" so facial action layers cleanly on top!
+            cur_act = arm.animation_data.action
+            if cur_act is not None and not cur_act.name.startswith("Facial_"):
+                for tr in list(arm.animation_data.nla_tracks):
+                    if tr.name == "Endfield_Body":
+                        arm.animation_data.nla_tracks.remove(tr)
+                ntr = arm.animation_data.nla_tracks.new()
+                ntr.name = "Endfield_Body"
+                b_start = max(1, int(round(cur_act.frame_range[0])))
+                st = ntr.strips.new(cur_act.name, b_start, cur_act)
+                st.blend_type = 'REPLACE'
+                st.repeat = max(1.0, round(max(f_act.frame_range[1], cur_act.frame_range[1]) / max(1.0, cur_act.frame_range[1] - cur_act.frame_range[0]), 2))
+            arm.animation_data.action = f_act
+            arm.animation_data.action_blend_type = 'REPLACE'
+        else:
+            for tr in list(arm.animation_data.nla_tracks):
+                if tr.name.startswith("Endfield_"):
+                    arm.animation_data.nla_tracks.remove(tr)
+            arm.animation_data.action = f_act
+            context.scene.frame_start = int(round(f_act.frame_range[0]))
+            context.scene.frame_end = int(round(f_act.frame_range[1]))
+            context.scene.frame_set(context.scene.frame_start)
+
+        for o in context.scene.objects:
+            if o.type == 'MESH' and o.data.shape_keys is not None:
+                ka = bpy.data.actions.get(f"ShapeKey|{o.name}|{f_act.name}")
+                if ka is not None:
+                    if o.data.shape_keys.animation_data is None:
+                        o.data.shape_keys.animation_data_create()
+                    o.data.shape_keys.animation_data.action = ka
+                elif o.data.shape_keys.animation_data is not None:
+                    o.data.shape_keys.animation_data.action = None
+                for kb in o.data.shape_keys.key_blocks:
+                    if ka is None:
+                        kb.value = 0.0
+
+        self.report({'INFO'}, f"Loaded {len(acts)} facial animation(s) in {time.time() - t0:.2f}s.")
+        return {'FINISHED'}
+
+
+class ENDFIELD_OT_clear_facial_layer(bpy.types.Operator):
+    bl_idname = "endfield.clear_facial_layer"
+    bl_label = "Clear Facial Layer"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    def execute(self, context):
+        arm = context.active_object if (context.active_object and context.active_object.type == 'ARMATURE') else next((o for o in context.scene.objects if o.type == 'ARMATURE'), None)
+        if arm is None or arm.animation_data is None:
+            return {'CANCELLED'}
+        _reset_facial_pose_bones(arm)
+        restored_body = None
+        for tr in list(arm.animation_data.nla_tracks):
+            if tr.name == "Endfield_Body" and tr.strips:
+                restored_body = tr.strips[0].action
+                arm.animation_data.nla_tracks.remove(tr)
+        arm.animation_data.action = restored_body
+        for o in context.scene.objects:
+            if o.type == 'MESH' and o.data.shape_keys is not None:
+                if o.data.shape_keys.animation_data is not None:
+                    o.data.shape_keys.animation_data.action = None
+                for kb in o.data.shape_keys.key_blocks:
+                    kb.value = 0.0
+        self.report({'INFO'}, "Cleared facial animation layer.")
         return {'FINISHED'}
 
 
@@ -1222,12 +1336,26 @@ class ENDFIELD_PT_panel(bpy.types.Panel):
         op2 = row2.operator("endfield.load_animation", text="Load All 300+", icon='IMPORT')
         op2.load_all = True
 
+        box3 = layout.box()
+        box3.label(text="Facial & Ear Morph Bank (.efanim.gz)", icon='MONKEY')
+        box3.prop(sc, "endfield_facial_bank", text="Archive")
+        box3.prop(sc, "endfield_facial_clip", text="Facial Clip")
+        box3.prop(sc, "endfield_layer_facial", text="Layer Facial Over Active Body Motion")
+        row3 = box3.row(align=True)
+        fop1 = row3.operator("endfield.load_facial_animation", text="Play Facial", icon='PLAY')
+        fop1.load_all = False
+        fop2 = row3.operator("endfield.load_facial_animation", text="Load All Facial", icon='IMPORT')
+        fop2.load_all = True
+        box3.operator("endfield.clear_facial_layer", text="Clear Facial Layer", icon='X')
+
 
 _CLASSES = (
     ENDFIELD_OT_apply_anime_shader,
     ENDFIELD_OT_toggle_outlines,
     ENDFIELD_OT_sync_sdf_sun,
     ENDFIELD_OT_load_animation,
+    ENDFIELD_OT_load_facial_animation,
+    ENDFIELD_OT_clear_facial_layer,
     ENDFIELD_PT_panel,
 )
 
@@ -1239,6 +1367,9 @@ def register():
     bpy.types.Scene.endfield_outline_width = bpy.props.FloatProperty(name="Outline Width (m)", default=0.0011, min=0.0, max=0.01, precision=4)
     bpy.types.Scene.endfield_anim_bank = bpy.props.StringProperty(name="Animation Archive", subtype='FILE_PATH', default="//animations.efanim.gz")
     bpy.types.Scene.endfield_clip_name = bpy.props.StringProperty(name="Clip Name", default="A_actor_pelica_idle_loop")
+    bpy.types.Scene.endfield_facial_bank = bpy.props.StringProperty(name="Facial Archive", subtype='FILE_PATH', default="//facial_animations.efanim.gz")
+    bpy.types.Scene.endfield_facial_clip = bpy.props.StringProperty(name="Facial Clip", default="Facial_Emotion_happyl")
+    bpy.types.Scene.endfield_layer_facial = bpy.props.BoolProperty(name="Layer Facial Over Body", default=True)
 
 
 def unregister():
@@ -1248,6 +1379,9 @@ def unregister():
     del bpy.types.Scene.endfield_outline_width
     del bpy.types.Scene.endfield_anim_bank
     del bpy.types.Scene.endfield_clip_name
+    del bpy.types.Scene.endfield_facial_bank
+    del bpy.types.Scene.endfield_facial_clip
+    del bpy.types.Scene.endfield_layer_facial
 
 
 if __name__ == "__main__":

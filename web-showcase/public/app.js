@@ -19,10 +19,16 @@ const el = {
   animCountTag: document.getElementById('animCountTag'),
   catTabs: document.getElementById('catTabs'),
   animSearch: document.getElementById('animSearch'),
+  facialSubFilter: document.getElementById('facialSubFilter'),
+  chkLayerFacial: document.getElementById('chkLayerFacial'),
+  btnClearFacial: document.getElementById('btnClearFacial'),
   animList: document.getElementById('animList'),
   hudCharId: document.getElementById('hudCharId'),
   hudCharName: document.getElementById('hudCharName'),
   hudClipName: document.getElementById('hudClipName'),
+  hudFacialRow: document.getElementById('hudFacialRow'),
+  hudFacialName: document.getElementById('hudFacialName'),
+  btnClearFacialHud: document.getElementById('btnClearFacialHud'),
   btnShaderCel: document.getElementById('btnShaderCel'),
   btnShaderPbr: document.getElementById('btnShaderPbr'),
   chkOutlines: document.getElementById('chkOutlines'),
@@ -214,13 +220,19 @@ const state = {
   activeChar: null,
   clips: [],
   activeCategory: 'ALL',
+  activeFacialSubcategory: 'ALL',
   activeClipName: null,
   activeClipRawBuffer: null,
+  activeFacialClipName: null,
+  activeFacialRawBuffer: null,
   shaderMode: 'cel', // 'cel' | 'pbr'
   modelRoot: null,
+  headNode: null,
   skeletonHelper: null,
   mixer: null,
   activeAction: null,
+  activeFacialAction: null,
+  activeFacialUuids: new Set(),
   activeDuration: 0,
   activeSampleRate: 30,
   isPlaying: true,
@@ -523,11 +535,56 @@ function applyShaderModeToCurrentModel() {
   el.btnShaderPbr.classList.toggle('active', !useCel);
 }
 
+function resetFacialOnlyToBindPose() {
+  if (!state.animCtx) return;
+  const uuids = state.activeFacialUuids;
+  for (const item of state.animCtx.restPose) {
+    if (uuids.size === 0 || uuids.has(item.obj.uuid)) {
+      if (uuids.has(item.obj.uuid)) {
+        item.obj.position.copy(item.pos);
+        item.obj.quaternion.copy(item.quat);
+        item.obj.scale.copy(item.scl);
+      }
+    }
+    if (item.obj.isMesh && item.obj.morphTargetInfluences) {
+      item.obj.morphTargetInfluences.fill(0);
+    }
+  }
+}
+
+function updateFacialHud() {
+  const hasFace = Boolean(state.activeFacialClipName);
+  el.hudFacialRow.classList.toggle('hidden', !hasFace);
+  el.btnClearFacial.classList.toggle('hidden', !hasFace);
+  if (hasFace) {
+    el.hudFacialName.textContent = `Face: ${state.activeFacialClipName}`;
+  }
+}
+
+function clearFacialOverlay() {
+  if (state.activeFacialAction) {
+    state.activeFacialAction.stop();
+    state.activeFacialAction = null;
+  }
+  resetFacialOnlyToBindPose();
+  state.activeFacialUuids.clear();
+  state.activeFacialClipName = null;
+  state.activeFacialRawBuffer = null;
+  updateFacialHud();
+  renderAnimationList();
+}
+
 function applyCameraPreset(preset) {
   const h = state.charHeight || 1.66;
   if (preset === 'face') {
-    controls.target.set(0, h * 0.87, 0);
-    camera.position.set(0.14, h * 0.89, h * 0.56);
+    let headY = h * 0.84;
+    if (state.headNode) {
+      const wp = new THREE.Vector3();
+      state.headNode.getWorldPosition(wp);
+      if (wp.y > 0.3) headY = wp.y + 0.065;
+    }
+    controls.target.set(0, headY, 0);
+    camera.position.set(0.08, headY + 0.02, Math.max(0.55, h * 0.42));
   } else if (preset === 'action') {
     controls.target.set(0, h * 0.54, 0);
     camera.position.set(1.15, h * 0.72, h * 2.25);
@@ -618,6 +675,12 @@ async function selectCharacter(charEntry) {
 
     state.animCtx = buildRigAnimationContext(modelRoot, animData.frames);
     state.modelRoot = modelRoot;
+    state.headNode = null;
+    modelRoot.traverse((o) => {
+      if (!state.headNode && (o.name === 'Bip001_Head' || o.name === 'Head')) {
+        state.headNode = o;
+      }
+    });
     scene.add(modelRoot);
 
     // Measure upright character height for smart camera framing
@@ -637,8 +700,13 @@ async function selectCharacter(charEntry) {
     state.mixer = new THREE.AnimationMixer(modelRoot);
     state.clips = animData.clips;
     state.activeAction = null;
+    state.activeFacialAction = null;
+    state.activeFacialUuids.clear();
     state.activeClipName = null;
     state.activeClipRawBuffer = null;
+    state.activeFacialClipName = null;
+    state.activeFacialRawBuffer = null;
+    updateFacialHud();
 
     const boneCount = charEntry.stats?.bones || animData.frameCount;
     el.statRigInfo.textContent = `${(vertCount / 1000).toFixed(1)}k V · ${boneCount} B · ${meshCount} M`;
@@ -663,9 +731,23 @@ async function selectCharacter(charEntry) {
 
 async function playAnimationClip(clipName) {
   if (!state.activeChar || !state.mixer || !state.animCtx) return;
-  state.activeClipName = clipName;
-  renderAnimationList();
-  el.hudClipName.textContent = `Loading ${clipName}...`;
+  const clipMeta = state.clips.find((c) => c.name === clipName);
+  const isFacial = Boolean(clipMeta?.isFacial || clipMeta?.category === 'facial' || clipName.startsWith('Facial_'));
+  const layerMode = isFacial && el.chkLayerFacial.checked && Boolean(state.activeAction);
+
+  if (layerMode) {
+    state.activeFacialClipName = clipName;
+    updateFacialHud();
+    renderAnimationList();
+  } else {
+    state.activeClipName = clipName;
+    if (!isFacial && !el.chkLayerFacial.checked) {
+      state.activeFacialClipName = null;
+      updateFacialHud();
+    }
+    renderAnimationList();
+    el.hudClipName.textContent = `Loading ${clipName}...`;
+  }
 
   try {
     const res = await fetch(
@@ -673,17 +755,54 @@ async function playAnimationClip(clipName) {
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const ab = await res.arrayBuffer();
-    if (state.activeClipName !== clipName) return;
 
-    state.activeClipRawBuffer = ab;
-    activateDecodedClip(clipName, ab);
+    if (layerMode) {
+      if (state.activeFacialClipName !== clipName) return;
+      state.activeFacialRawBuffer = ab;
+      activateFacialLayerClip(clipName, ab);
+    } else {
+      if (state.activeClipName !== clipName) return;
+      state.activeClipRawBuffer = ab;
+      activateDecodedClip(clipName, ab, isFacial);
+    }
   } catch (err) {
     console.error('[PlayClipError]', err);
     el.hudClipName.textContent = `Clip Error: ${err.message}`;
   }
 }
 
-function activateDecodedClip(clipName, ab) {
+function collectTrackTargetUuids(threeClip) {
+  const s = new Set();
+  for (const tr of threeClip.tracks) {
+    const dot = tr.name.indexOf('.');
+    if (dot > 0) s.add(tr.name.slice(0, dot));
+  }
+  return s;
+}
+
+function activateFacialLayerClip(clipName, ab) {
+  const { clip } = buildThreeClipFromEfc1(clipName, ab, state.animCtx, false);
+
+  if (state.activeFacialAction) {
+    state.activeFacialAction.stop();
+    state.activeFacialAction = null;
+  }
+  resetFacialOnlyToBindPose();
+  state.activeFacialUuids = collectTrackTargetUuids(clip);
+
+  const fAction = state.mixer.clipAction(clip);
+  fAction.setLoop(el.chkLoop.checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+  fAction.clampWhenFinished = !el.chkLoop.checked;
+  fAction.timeScale = Number(el.speedSelect.value) || 1.0;
+  fAction.reset().play();
+  fAction.paused = !state.isPlaying;
+
+  state.activeFacialAction = fAction;
+  updateFacialHud();
+  renderAnimationList();
+}
+
+function activateDecodedClip(clipName, ab, isStandaloneFacial = false) {
   const { clip, sampleRate, duration } = buildThreeClipFromEfc1(
     clipName,
     ab,
@@ -691,7 +810,13 @@ function activateDecodedClip(clipName, ab) {
     el.chkRootLock.checked
   );
 
+  const keepFacialBuf = (!isStandaloneFacial && el.chkLayerFacial.checked && state.activeFacialClipName && state.activeFacialRawBuffer)
+    ? { name: state.activeFacialClipName, ab: state.activeFacialRawBuffer }
+    : null;
+
   state.mixer.stopAllAction();
+  state.activeFacialAction = null;
+  state.activeFacialUuids.clear();
   resetRigToBindPose();
 
   const action = state.mixer.clipAction(clip);
@@ -707,6 +832,17 @@ function activateDecodedClip(clipName, ab) {
   el.hudClipName.textContent = clipName;
   el.lblDurTime.textContent = `${duration.toFixed(2)}s`;
   el.btnPlayPause.textContent = state.isPlaying ? '❚❚' : '▶';
+
+  if (isStandaloneFacial) {
+    state.activeFacialClipName = null;
+    state.activeFacialRawBuffer = null;
+    updateFacialHud();
+  } else if (keepFacialBuf) {
+    activateFacialLayerClip(keepFacialBuf.name, keepFacialBuf.ab);
+  } else {
+    updateFacialHud();
+  }
+  renderAnimationList();
 }
 
 // ---------------------------------------------------------------------------
@@ -760,9 +896,13 @@ function renderCharacterList() {
 function renderAnimationList() {
   const q = el.animSearch.value.trim().toLowerCase();
   const cat = state.activeCategory;
+  const fSub = state.activeFacialSubcategory;
+
+  el.facialSubFilter.classList.toggle('hidden', cat !== 'facial');
 
   const filtered = state.clips.filter((c) => {
     if (cat !== 'ALL' && c.category !== cat) return false;
+    if (cat === 'facial' && fSub !== 'ALL' && c.subcategory !== fSub) return false;
     if (!q) return true;
     return c.name.toLowerCase().includes(q);
   });
@@ -773,12 +913,15 @@ function renderAnimationList() {
   const frag = document.createDocumentFragment();
   for (const c of filtered) {
     const div = document.createElement('div');
-    div.className = `anim-item${state.activeClipName === c.name ? ' active' : ''}`;
+    const isPrimary = state.activeClipName === c.name;
+    const isFacialActive = state.activeFacialClipName === c.name;
+    div.className = `anim-item${isPrimary ? ' active' : ''}${isFacialActive ? ' active-facial' : ''}`;
     div.dataset.clipName = c.name;
+    const pillLabel = (c.category === 'facial' && c.subcategory) ? `facial · ${c.subcategory}` : c.category;
     div.innerHTML = `
       <div class="anim-title">${c.name}</div>
       <div class="anim-meta">
-        <span class="cat-pill cat-${c.category}">${c.category}</span>
+        <span class="cat-pill cat-${c.category}">${pillLabel}</span>
         <span>${c.duration.toFixed(2)}s · ${c.numFrames}f · ${c.sampleRate}fps</span>
       </div>
     `;
@@ -794,6 +937,12 @@ function renderAnimationList() {
 el.charSearch.addEventListener('input', renderCharacterList);
 el.bodyTypeFilter.addEventListener('change', renderCharacterList);
 el.animSearch.addEventListener('input', renderAnimationList);
+el.facialSubFilter.addEventListener('change', () => {
+  state.activeFacialSubcategory = el.facialSubFilter.value;
+  renderAnimationList();
+});
+el.btnClearFacial.addEventListener('click', clearFacialOverlay);
+el.btnClearFacialHud.addEventListener('click', clearFacialOverlay);
 
 el.catTabs.addEventListener('click', (e) => {
   const btn = e.target.closest('.cat-tab');
@@ -834,14 +983,20 @@ el.chkRootLock.addEventListener('change', () => {
 el.btnPlayPause.addEventListener('click', () => {
   state.isPlaying = !state.isPlaying;
   if (state.activeAction) state.activeAction.paused = !state.isPlaying;
+  if (state.activeFacialAction) state.activeFacialAction.paused = !state.isPlaying;
   el.btnPlayPause.textContent = state.isPlaying ? '❚❚' : '▶';
 });
 
 el.btnResetPose.addEventListener('click', () => {
   if (state.mixer) state.mixer.stopAllAction();
   state.activeAction = null;
+  state.activeFacialAction = null;
+  state.activeFacialUuids.clear();
   state.activeClipName = null;
+  state.activeFacialClipName = null;
+  state.activeFacialRawBuffer = null;
   resetRigToBindPose();
+  updateFacialHud();
   renderAnimationList();
   el.hudClipName.textContent = 'Bind Rest Pose (T-Pose)';
   el.lblCurTime.textContent = '0.00s';
@@ -850,15 +1005,16 @@ el.btnResetPose.addEventListener('click', () => {
 });
 
 el.speedSelect.addEventListener('change', () => {
-  if (state.activeAction) {
-    state.activeAction.timeScale = Number(el.speedSelect.value) || 1.0;
-  }
+  const sp = Number(el.speedSelect.value) || 1.0;
+  if (state.activeAction) state.activeAction.timeScale = sp;
+  if (state.activeFacialAction) state.activeFacialAction.timeScale = sp;
 });
 
 el.chkLoop.addEventListener('change', () => {
-  if (state.activeAction) {
-    state.activeAction.setLoop(el.chkLoop.checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
-    state.activeAction.clampWhenFinished = !el.chkLoop.checked;
+  for (const act of [state.activeAction, state.activeFacialAction]) {
+    if (!act) continue;
+    act.setLoop(el.chkLoop.checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+    act.clampWhenFinished = !el.chkLoop.checked;
   }
 });
 
@@ -867,10 +1023,16 @@ el.timelineScrubber.addEventListener('input', () => {
   state.isScrubbing = true;
   const t = Number(el.timelineScrubber.value) * state.activeDuration;
   state.activeAction.paused = false;
+  if (state.activeFacialAction) state.activeFacialAction.paused = false;
   state.mixer.setTime(0);
   state.activeAction.time = t;
+  if (state.activeFacialAction) {
+    const fDur = Math.max(0.001, state.activeFacialAction.getClip().duration);
+    state.activeFacialAction.time = t % fDur;
+  }
   state.mixer.update(0);
   state.activeAction.paused = !state.isPlaying;
+  if (state.activeFacialAction) state.activeFacialAction.paused = !state.isPlaying;
 });
 
 el.timelineScrubber.addEventListener('change', () => {

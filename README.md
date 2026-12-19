@@ -10,8 +10,8 @@ Git natively supports organizing multiple independent sub-projects inside a sing
 
 | Sub-Project | Path | Description |
 | :--- | :--- | :--- |
-| **1. Arknights: Endfield Resources** | [`./arknights-endfield-resources`](./arknights-endfield-resources) | All **37 playable operators'** rigged `LOD0` `.blend` & `.glb` models, **11,562 avatar animations** (`animations.efanim.gz`), and the custom **Blender 4.2+ Anime / Cel Shader & Add-on** (`blender-shader/`). |
-| **2. Interactive 3D Web Showcase** | [`./web-showcase`](./web-showcase) | Live **Node.js + Three.js (WebGL2)** web demonstration service showcasing all 37 character models and streaming all 11,562 animations at 60 FPS with real-time Anime Cel shading and ink outlines. |
+| **1. Arknights: Endfield Resources** | [`./arknights-endfield-resources`](./arknights-endfield-resources) | All **37 playable operators'** rigged `LOD0` `.blend` & `.glb` models, **18,570 total animations** (**11,562** body avatar motions in `animations.efanim.gz` + **7,008** FACS facial & ear morph animations in `facial_animations.efanim.gz`), and the custom **Blender 4.2+ Anime / Cel Shader & Add-on** (`blender-shader/`). |
+| **2. Interactive 3D Web Showcase** | [`./web-showcase`](./web-showcase) | Live **Node.js + Three.js (WebGL2)** web demonstration service showcasing all 37 character models and streaming all 18,570 body & facial animations at 60 FPS with real-time **Facial-over-Body Layering**, Anime Cel shading, and ink outlines. |
 
 *(Additional game resource sub-projects can be added alongside `arknights-endfield-resources/` as sibling folders.)*
 

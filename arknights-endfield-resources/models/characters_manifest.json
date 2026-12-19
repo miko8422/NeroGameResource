@@ -1,7 +1,7 @@
 {
   "game": "Arknights: Endfield",
   "characterCount": 37,
-  "totalAnimations": 11562,
+  "totalAnimations": 18570,
   "maxSingleFileMB": 66.71,
   "characters": [
     {
@@ -17,7 +17,9 @@
         "glb": "chr_0002_endminm.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 51.37,
@@ -28,13 +30,15 @@
         "meshes": 11,
         "vertices": 59053,
         "bones": 401,
-        "animations": 306,
+        "animations": 569,
         "categories": {
           "3c": 148,
           "battle": 62,
           "interact": 75,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 306,
+        "facialAnimations": 263
       }
     },
     {
@@ -50,7 +54,9 @@
         "glb": "chr_0003_endminf.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 31.81,
@@ -61,13 +67,15 @@
         "meshes": 11,
         "vertices": 51341,
         "bones": 419,
-        "animations": 326,
+        "animations": 586,
         "categories": {
           "3c": 158,
           "battle": 64,
           "interact": 83,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 326,
+        "facialAnimations": 260
       }
     },
     {
@@ -83,7 +91,9 @@
         "glb": "chr_0004_pelica.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 39.19,
@@ -94,13 +104,15 @@
         "meshes": 10,
         "vertices": 57023,
         "bones": 385,
-        "animations": 382,
+        "animations": 639,
         "categories": {
           "3c": 171,
           "battle": 67,
           "interact": 123,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 382,
+        "facialAnimations": 257
       }
     },
     {
@@ -116,7 +128,9 @@
         "glb": "chr_0005_chen.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 22.95,
@@ -127,13 +141,15 @@
         "meshes": 9,
         "vertices": 56454,
         "bones": 409,
-        "animations": 320,
+        "animations": 582,
         "categories": {
           "3c": 155,
           "battle": 64,
           "interact": 79,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 320,
+        "facialAnimations": 262
       }
     },
     {
@@ -149,7 +165,9 @@
         "glb": "chr_0006_wolfgd.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 57.81,
@@ -160,13 +178,15 @@
         "meshes": 14,
         "vertices": 66497,
         "bones": 323,
-        "animations": 300,
+        "animations": 525,
         "categories": {
           "3c": 148,
           "battle": 63,
           "interact": 67,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 300,
+        "facialAnimations": 225
       }
     },
     {
@@ -182,7 +202,9 @@
         "glb": "chr_0007_ikut.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 24.04,
@@ -193,13 +215,15 @@
         "meshes": 7,
         "vertices": 46511,
         "bones": 339,
-        "animations": 312,
+        "animations": 466,
         "categories": {
           "3c": 150,
           "battle": 66,
           "interact": 75,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 312,
+        "facialAnimations": 154
       }
     },
     {
@@ -215,7 +239,9 @@
         "glb": "chr_0009_azrila.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 37.91,
@@ -226,13 +252,15 @@
         "meshes": 10,
         "vertices": 56636,
         "bones": 372,
-        "animations": 297,
+        "animations": 449,
         "categories": {
           "3c": 143,
           "battle": 61,
           "interact": 72,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 297,
+        "facialAnimations": 152
       }
     },
     {
@@ -248,7 +276,9 @@
         "glb": "chr_0011_seraph.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 24.83,
@@ -259,13 +289,15 @@
         "meshes": 11,
         "vertices": 47159,
         "bones": 386,
-        "animations": 316,
+        "animations": 467,
         "categories": {
           "3c": 155,
           "battle": 64,
           "interact": 75,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 316,
+        "facialAnimations": 151
       }
     },
     {
@@ -281,7 +313,9 @@
         "glb": "chr_0012_avywen.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 21.56,
@@ -292,13 +326,15 @@
         "meshes": 6,
         "vertices": 62327,
         "bones": 369,
-        "animations": 309,
+        "animations": 473,
         "categories": {
           "3c": 149,
           "battle": 64,
           "interact": 75,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 309,
+        "facialAnimations": 164
       }
     },
     {
@@ -314,7 +350,9 @@
         "glb": "chr_0013_aglina.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 25.71,
@@ -325,13 +363,15 @@
         "meshes": 8,
         "vertices": 65051,
         "bones": 374,
-        "animations": 312,
+        "animations": 572,
         "categories": {
           "3c": 151,
           "battle": 64,
           "interact": 76,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 312,
+        "facialAnimations": 260
       }
     },
     {
@@ -347,7 +387,9 @@
         "glb": "chr_0014_aurora.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 31.88,
@@ -358,13 +400,15 @@
         "meshes": 11,
         "vertices": 66657,
         "bones": 321,
-        "animations": 299,
+        "animations": 453,
         "categories": {
           "3c": 143,
           "battle": 64,
           "interact": 70,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 299,
+        "facialAnimations": 154
       }
     },
     {
@@ -380,7 +424,9 @@
         "glb": "chr_0015_lifeng.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 40.18,
@@ -391,13 +437,15 @@
         "meshes": 9,
         "vertices": 73807,
         "bones": 333,
-        "animations": 298,
+        "animations": 533,
         "categories": {
           "3c": 147,
           "battle": 62,
           "interact": 67,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 298,
+        "facialAnimations": 235
       }
     },
     {
@@ -413,7 +461,9 @@
         "glb": "chr_0016_laevat.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 66.71,
@@ -424,13 +474,15 @@
         "meshes": 11,
         "vertices": 77538,
         "bones": 423,
-        "animations": 309,
+        "animations": 570,
         "categories": {
           "3c": 148,
           "battle": 69,
           "interact": 71,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 309,
+        "facialAnimations": 261
       }
     },
     {
@@ -446,7 +498,9 @@
         "glb": "chr_0017_yvonne.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 30.57,
@@ -457,13 +511,15 @@
         "meshes": 10,
         "vertices": 72024,
         "bones": 328,
-        "animations": 321,
+        "animations": 561,
         "categories": {
           "3c": 152,
           "battle": 71,
           "interact": 76,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 321,
+        "facialAnimations": 240
       }
     },
     {
@@ -479,7 +535,9 @@
         "glb": "chr_0018_dapan.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 37.67,
@@ -490,13 +548,15 @@
         "meshes": 9,
         "vertices": 159023,
         "bones": 289,
-        "animations": 293,
+        "animations": 494,
         "categories": {
           "3c": 143,
           "battle": 64,
           "interact": 65,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 293,
+        "facialAnimations": 201
       }
     },
     {
@@ -512,7 +572,9 @@
         "glb": "chr_0019_karin.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 25.04,
@@ -523,13 +585,15 @@
         "meshes": 8,
         "vertices": 62369,
         "bones": 294,
-        "animations": 310,
+        "animations": 437,
         "categories": {
           "3c": 152,
           "battle": 61,
           "interact": 75,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 310,
+        "facialAnimations": 127
       }
     },
     {
@@ -545,7 +609,9 @@
         "glb": "chr_0020_meurs.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 30.02,
@@ -556,13 +622,15 @@
         "meshes": 10,
         "vertices": 55018,
         "bones": 250,
-        "animations": 294,
+        "animations": 388,
         "categories": {
           "3c": 142,
           "battle": 63,
           "interact": 67,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 294,
+        "facialAnimations": 94
       }
     },
     {
@@ -578,7 +646,9 @@
         "glb": "chr_0021_whiten.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 21.68,
@@ -589,13 +659,15 @@
         "meshes": 8,
         "vertices": 55282,
         "bones": 268,
-        "animations": 312,
+        "animations": 402,
         "categories": {
           "3c": 124,
           "battle": 119,
           "interact": 69,
           "ui": 0
-        }
+        },
+        "bodyAnimations": 312,
+        "facialAnimations": 90
       }
     },
     {
@@ -611,7 +683,9 @@
         "glb": "chr_0022_bounda.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 31.21,
@@ -622,13 +696,15 @@
         "meshes": 9,
         "vertices": 53097,
         "bones": 274,
-        "animations": 307,
+        "animations": 440,
         "categories": {
           "3c": 149,
           "battle": 61,
           "interact": 75,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 307,
+        "facialAnimations": 133
       }
     },
     {
@@ -644,7 +720,9 @@
         "glb": "chr_0023_antal.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 50.94,
@@ -655,13 +733,15 @@
         "meshes": 7,
         "vertices": 39092,
         "bones": 154,
-        "animations": 291,
+        "animations": 372,
         "categories": {
           "3c": 142,
           "battle": 60,
           "interact": 67,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 291,
+        "facialAnimations": 81
       }
     },
     {
@@ -677,7 +757,9 @@
         "glb": "chr_0024_deepfin.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 27.56,
@@ -688,13 +770,15 @@
         "meshes": 8,
         "vertices": 54649,
         "bones": 319,
-        "animations": 295,
+        "animations": 386,
         "categories": {
           "3c": 142,
           "battle": 64,
           "interact": 67,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 295,
+        "facialAnimations": 91
       }
     },
     {
@@ -710,7 +794,9 @@
         "glb": "chr_0025_ardelia.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 57.9,
@@ -721,13 +807,15 @@
         "meshes": 13,
         "vertices": 74324,
         "bones": 439,
-        "animations": 312,
+        "animations": 485,
         "categories": {
           "3c": 145,
           "battle": 69,
           "interact": 76,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 312,
+        "facialAnimations": 173
       }
     },
     {
@@ -743,7 +831,9 @@
         "glb": "chr_0026_lastrite.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 27.96,
@@ -754,13 +844,15 @@
         "meshes": 12,
         "vertices": 85732,
         "bones": 383,
-        "animations": 328,
+        "animations": 462,
         "categories": {
           "3c": 147,
           "battle": 64,
           "interact": 99,
           "ui": 18
-        }
+        },
+        "bodyAnimations": 328,
+        "facialAnimations": 134
       }
     },
     {
@@ -776,7 +868,9 @@
         "glb": "chr_0027_tangtang.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 32.78,
@@ -787,13 +881,15 @@
         "meshes": 13,
         "vertices": 78101,
         "bones": 424,
-        "animations": 311,
+        "animations": 554,
         "categories": {
           "3c": 152,
           "battle": 63,
           "interact": 75,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 311,
+        "facialAnimations": 243
       }
     },
     {
@@ -809,7 +905,9 @@
         "glb": "chr_0028_wulfa.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 49.29,
@@ -820,13 +918,15 @@
         "meshes": 14,
         "vertices": 71213,
         "bones": 433,
-        "animations": 299,
+        "animations": 534,
         "categories": {
           "3c": 142,
           "battle": 66,
           "interact": 74,
           "ui": 17
-        }
+        },
+        "bodyAnimations": 299,
+        "facialAnimations": 235
       }
     },
     {
@@ -842,7 +942,9 @@
         "glb": "chr_0029_pograni.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 64.2,
@@ -853,13 +955,15 @@
         "meshes": 28,
         "vertices": 135067,
         "bones": 852,
-        "animations": 295,
+        "animations": 389,
         "categories": {
           "3c": 141,
           "battle": 64,
           "interact": 68,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 295,
+        "facialAnimations": 94
       }
     },
     {
@@ -875,7 +979,9 @@
         "glb": "chr_0030_zhuangfy.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 33.81,
@@ -886,13 +992,15 @@
         "meshes": 10,
         "vertices": 73825,
         "bones": 492,
-        "animations": 339,
+        "animations": 566,
         "categories": {
           "3c": 147,
           "battle": 99,
           "interact": 72,
           "ui": 21
-        }
+        },
+        "bodyAnimations": 339,
+        "facialAnimations": 227
       }
     },
     {
@@ -908,7 +1016,9 @@
         "glb": "chr_0031_mifu.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 45.96,
@@ -919,13 +1029,15 @@
         "meshes": 15,
         "vertices": 81834,
         "bones": 448,
-        "animations": 310,
+        "animations": 508,
         "categories": {
           "3c": 154,
           "battle": 63,
           "interact": 71,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 310,
+        "facialAnimations": 198
       }
     },
     {
@@ -941,7 +1053,9 @@
         "glb": "chr_0032_lizhiyan.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 46.36,
@@ -952,13 +1066,15 @@
         "meshes": 16,
         "vertices": 72820,
         "bones": 443,
-        "animations": 320,
+        "animations": 564,
         "categories": {
           "3c": 154,
           "battle": 68,
           "interact": 76,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 320,
+        "facialAnimations": 244
       }
     },
     {
@@ -974,7 +1090,9 @@
         "glb": "chr_0033_camille.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 39.94,
@@ -985,13 +1103,15 @@
         "meshes": 17,
         "vertices": 70986,
         "bones": 350,
-        "animations": 300,
+        "animations": 539,
         "categories": {
           "3c": 146,
           "battle": 61,
           "interact": 71,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 300,
+        "facialAnimations": 239
       }
     },
     {
@@ -1007,7 +1127,9 @@
         "glb": "chr_0034_typhoea.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 51.79,
@@ -1018,13 +1140,15 @@
         "meshes": 15,
         "vertices": 68671,
         "bones": 437,
-        "animations": 311,
+        "animations": 545,
         "categories": {
           "3c": 137,
           "battle": 74,
           "interact": 78,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 311,
+        "facialAnimations": 234
       }
     },
     {
@@ -1040,7 +1164,9 @@
         "glb": "chr_0035_liino.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 31.58,
@@ -1051,13 +1177,15 @@
         "meshes": 21,
         "vertices": 92209,
         "bones": 508,
-        "animations": 316,
+        "animations": 543,
         "categories": {
           "3c": 151,
           "battle": 67,
           "interact": 76,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 316,
+        "facialAnimations": 227
       }
     },
     {
@@ -1073,7 +1201,9 @@
         "glb": "chr_0036_jsspsi.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 31.87,
@@ -1084,13 +1214,15 @@
         "meshes": 21,
         "vertices": 70448,
         "bones": 533,
-        "animations": 329,
+        "animations": 553,
         "categories": {
           "3c": 151,
           "battle": 68,
           "interact": 88,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 329,
+        "facialAnimations": 224
       }
     },
     {
@@ -1106,7 +1238,9 @@
         "glb": "chr_0037_minghe.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 49.98,
@@ -1117,13 +1251,15 @@
         "meshes": 18,
         "vertices": 86079,
         "bones": 505,
-        "animations": 302,
+        "animations": 543,
         "categories": {
           "3c": 146,
           "battle": 63,
           "interact": 71,
           "ui": 22
-        }
+        },
+        "bodyAnimations": 302,
+        "facialAnimations": 241
       }
     },
     {
@@ -1139,7 +1275,9 @@
         "glb": "chr_0038_purrche.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 35.17,
@@ -1150,13 +1288,15 @@
         "meshes": 23,
         "vertices": 136877,
         "bones": 323,
-        "animations": 328,
+        "animations": 436,
         "categories": {
           "3c": 143,
           "battle": 72,
           "interact": 93,
           "ui": 20
-        }
+        },
+        "bodyAnimations": 328,
+        "facialAnimations": 108
       }
     },
     {
@@ -1172,7 +1312,9 @@
         "glb": "chr_0039_mimino.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 48.32,
@@ -1183,13 +1325,15 @@
         "meshes": 10,
         "vertices": 59017,
         "bones": 437,
-        "animations": 324,
+        "animations": 410,
         "categories": {
           "3c": 148,
           "battle": 64,
           "interact": 92,
           "ui": 20
-        }
+        },
+        "bodyAnimations": 324,
+        "facialAnimations": 86
       }
     },
     {
@@ -1205,7 +1349,9 @@
         "glb": "chr_0040_sweetpie.glb",
         "animations": "animations.efanim.gz",
         "animationsIndex": "animations_index.json",
-        "materials": "materials.json"
+        "materials": "materials.json",
+        "facialAnimations": "facial_animations.efanim.gz",
+        "facialAnimationsIndex": "facial_animations_index.json"
       },
       "sizesMB": {
         "blend": 49.0,
@@ -1216,14 +1362,18 @@
         "meshes": 15,
         "vertices": 77698,
         "bones": 503,
-        "animations": 329,
+        "animations": 575,
         "categories": {
           "3c": 154,
           "battle": 66,
           "interact": 86,
           "ui": 23
-        }
+        },
+        "bodyAnimations": 329,
+        "facialAnimations": 246
       }
     }
-  ]
+  ],
+  "totalBodyAnimations": 11562,
+  "totalFacialAnimations": 7008
 }
