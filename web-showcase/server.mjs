@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { buildSyncedPicoBundle } from './xr-glb-builder.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -485,8 +487,140 @@ function sendJson(res, status, obj) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-cache',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
   });
   res.end(body);
+}
+
+function readJsonBody(req, maxBytes = 2 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(new Error('Request body too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (chunks.length === 0) return resolve({});
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch (e) {
+        reject(e);
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function getLanUrls() {
+  const nets = os.networkInterfaces();
+  const urls = [];
+  for (const list of Object.values(nets)) {
+    for (const iface of list || []) {
+      if (iface.family === 'IPv4' && !iface.internal && !iface.address.startsWith('169.254.')) {
+        urls.push(`http://${iface.address}:${PORT}`);
+      }
+    }
+  }
+  return urls;
+}
+
+function findDefaultIdleClipName(clips) {
+  const pick =
+    clips.find((c) => !c.isFacial && c.name.toLowerCase().endsWith('_idle_loop') && !c.name.toLowerCase().includes('_girl_') && !c.name.toLowerCase().includes('_boy_')) ||
+    clips.find((c) => !c.isFacial && c.name.toLowerCase().includes('standidle')) ||
+    clips.find((c) => !c.isFacial && (c.name.toLowerCase().includes('idle_loop') || c.name.toLowerCase().includes('idle01'))) ||
+    clips.find((c) => !c.isFacial && c.name.toLowerCase().includes('idle')) ||
+    clips.find((c) => !c.isFacial) ||
+    clips[0];
+  return pick ? pick.name : null;
+}
+
+// ---------------------------------------------------------------------------
+// Live PICO OS 6 Shared-Space XR Companion Sync State
+// ---------------------------------------------------------------------------
+const xrSession = {
+  assetRevision: 1,
+  playbackRevision: 1,
+  remoteRevision: 0,
+  game: 'endfield',
+  gameTitle: GAMES.endfield.title,
+  charId: GAMES.endfield.defaultCharId,
+  charName: 'Perlica',
+  bodyClip: null,
+  facialClip: null,
+  shaderMode: 'cel',
+  lockRootXZ: false,
+  isPlaying: true,
+  loop: true,
+  speed: 1.0,
+  currentTime: 0.0,
+  scrubNonce: 0,
+  duration: 3.0,
+  turntable: false,
+  xrHeightCm: 55,
+  unscaledHeightMeters: 1.66,
+  updatedAtMs: Date.now(),
+  picoLastSeenMs: 0,
+  picoClientLabel: '',
+};
+
+// Bootstrap default idle clip for immediate standalone PICO headset startup
+try {
+  const initGame = GAMES.endfield;
+  const initManifest = loadCharactersList(initGame);
+  const initChar =
+    initManifest.characters.find((c) => c.charId === initGame.defaultCharId) ||
+    initManifest.characters[0];
+  if (initChar) {
+    xrSession.charId = initChar.charId;
+    xrSession.charName = initChar.cnName ? `${initChar.displayName} (${initChar.cnName})` : initChar.displayName;
+    const parsed = getParsedEfa2(initGame, initChar);
+    xrSession.bodyClip = findDefaultIdleClipName(parsed.clips);
+    const clipMeta = parsed.clips.find((c) => c.name === xrSession.bodyClip);
+    if (clipMeta?.duration) xrSession.duration = clipMeta.duration;
+  }
+} catch (err) {
+  console.warn('[XR Init Warning]', err.message);
+}
+
+function buildXrStatePayload() {
+  const now = Date.now();
+  const picoAgo = xrSession.picoLastSeenMs > 0 ? now - xrSession.picoLastSeenMs : -1;
+  return {
+    ok: true,
+    assetRevision: xrSession.assetRevision,
+    playbackRevision: xrSession.playbackRevision,
+    remoteRevision: xrSession.remoteRevision,
+    game: xrSession.game,
+    gameTitle: xrSession.gameTitle,
+    charId: xrSession.charId,
+    charName: xrSession.charName,
+    bodyClip: xrSession.bodyClip,
+    facialClip: xrSession.facialClip,
+    shaderMode: xrSession.shaderMode,
+    lockRootXZ: xrSession.lockRootXZ,
+    isPlaying: xrSession.isPlaying,
+    loop: xrSession.loop,
+    speed: xrSession.speed,
+    currentTime: xrSession.currentTime,
+    scrubNonce: xrSession.scrubNonce,
+    duration: xrSession.duration,
+    turntable: xrSession.turntable,
+    xrHeightCm: xrSession.xrHeightCm,
+    unscaledHeightMeters: xrSession.unscaledHeightMeters,
+    picoConnected: picoAgo >= 0 && picoAgo < 6000,
+    picoLastSeenMsAgo: picoAgo,
+    picoClientLabel: xrSession.picoClientLabel,
+    lanUrls: getLanUrls(),
+  };
 }
 
 function serveStaticFile(res, baseDir, relPath) {
@@ -507,11 +641,241 @@ function serveStaticFile(res, baseDir, relPath) {
   fs.createReadStream(safePath).pipe(res);
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   try {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+      });
+      return res.end();
+    }
+
     const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     const pathname = decodeURIComponent(url.pathname);
     const gameParam = url.searchParams.get('game');
+
+    // -----------------------------------------------------------------------
+    // PICO OS 6 Shared-Space Volumetric App Live Sync Endpoints (`/api/xr/*`)
+    // -----------------------------------------------------------------------
+    if (pathname === '/api/xr/state' && req.method === 'GET') {
+      if (url.searchParams.get('client') === 'pico') {
+        xrSession.picoLastSeenMs = Date.now();
+        xrSession.picoClientLabel = url.searchParams.get('device') || 'PICO Shared-Space Volume';
+      }
+      return sendJson(res, 200, buildXrStatePayload());
+    }
+
+    if (pathname === '/api/xr/sync' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const nextGame = body.game && GAMES[body.game] ? body.game : xrSession.game;
+      const gameCfg = GAMES[nextGame];
+      const nextCharId = typeof body.charId === 'string' && body.charId ? body.charId : xrSession.charId;
+      const nextBodyClip = body.bodyClip !== undefined ? (body.bodyClip || null) : xrSession.bodyClip;
+      const nextFacialClip = body.facialClip !== undefined ? (body.facialClip || null) : xrSession.facialClip;
+      const nextShader = body.shaderMode === 'pbr' ? 'pbr' : (body.shaderMode === 'cel' ? 'cel' : xrSession.shaderMode);
+      const nextLockRoot = typeof body.lockRootXZ === 'boolean' ? body.lockRootXZ : xrSession.lockRootXZ;
+
+      const assetChanged =
+        nextGame !== xrSession.game ||
+        nextCharId !== xrSession.charId ||
+        nextBodyClip !== xrSession.bodyClip ||
+        nextFacialClip !== xrSession.facialClip ||
+        nextShader !== xrSession.shaderMode ||
+        nextLockRoot !== xrSession.lockRootXZ;
+
+      xrSession.game = nextGame;
+      xrSession.gameTitle = gameCfg.title;
+      xrSession.charId = nextCharId;
+      if (typeof body.charName === 'string' && body.charName) {
+        xrSession.charName = body.charName;
+      }
+      xrSession.bodyClip = nextBodyClip;
+      xrSession.facialClip = nextFacialClip;
+      xrSession.shaderMode = nextShader;
+      xrSession.lockRootXZ = nextLockRoot;
+
+      let playbackChanged = false;
+      if (typeof body.isPlaying === 'boolean' && body.isPlaying !== xrSession.isPlaying) {
+        xrSession.isPlaying = body.isPlaying;
+        playbackChanged = true;
+      }
+      if (typeof body.loop === 'boolean' && body.loop !== xrSession.loop) {
+        xrSession.loop = body.loop;
+        playbackChanged = true;
+      }
+      if (typeof body.speed === 'number' && Number.isFinite(body.speed) && Math.abs(body.speed - xrSession.speed) > 1e-4) {
+        xrSession.speed = Math.max(0.1, Math.min(4.0, body.speed));
+        playbackChanged = true;
+      }
+      if (typeof body.turntable === 'boolean' && body.turntable !== xrSession.turntable) {
+        xrSession.turntable = body.turntable;
+        playbackChanged = true;
+      }
+      if (typeof body.xrHeightCm === 'number' && Number.isFinite(body.xrHeightCm)) {
+        const clampedH = Math.round(Math.max(15, Math.min(200, body.xrHeightCm)));
+        if (clampedH !== xrSession.xrHeightCm) {
+          xrSession.xrHeightCm = clampedH;
+          playbackChanged = true;
+        }
+      }
+      if (typeof body.duration === 'number' && body.duration > 0) {
+        xrSession.duration = body.duration;
+      }
+      if (typeof body.currentTime === 'number' && Number.isFinite(body.currentTime)) {
+        xrSession.currentTime = Math.max(0, body.currentTime);
+        if (body.isScrub === true) {
+          xrSession.scrubNonce++;
+          playbackChanged = true;
+        }
+      }
+
+      if (assetChanged) {
+        xrSession.assetRevision++;
+        xrSession.playbackRevision++;
+      } else if (playbackChanged) {
+        xrSession.playbackRevision++;
+      }
+      xrSession.updatedAtMs = Date.now();
+      return sendJson(res, 200, buildXrStatePayload());
+    }
+
+    if (pathname === '/api/xr/command' && req.method === 'POST') {
+      const cmd = await readJsonBody(req);
+      const action = String(cmd.action || '').toLowerCase();
+      const gameCfg = resolveGameConfig(xrSession.game, xrSession.charId);
+      const manifest = loadCharactersList(gameCfg);
+      const chars = manifest.characters || [];
+      let curCharIdx = Math.max(0, chars.findIndex((c) => c.charId === xrSession.charId));
+      let assetChanged = false;
+      let playbackChanged = false;
+
+      if ((action === 'next_char' || action === 'prev_char') && chars.length > 0) {
+        const step = action === 'next_char' ? 1 : -1;
+        curCharIdx = (curCharIdx + step + chars.length) % chars.length;
+        const targetChar = chars[curCharIdx];
+        xrSession.charId = targetChar.charId;
+        xrSession.charName = targetChar.cnName
+          ? `${targetChar.displayName} (${targetChar.cnName})`
+          : targetChar.displayName;
+        const parsed = getParsedEfa2(gameCfg, targetChar);
+        xrSession.bodyClip = findDefaultIdleClipName(parsed.clips);
+        xrSession.facialClip = null;
+        xrSession.currentTime = 0;
+        const meta = parsed.clips.find((c) => c.name === xrSession.bodyClip);
+        if (meta?.duration) xrSession.duration = meta.duration;
+        assetChanged = true;
+      } else if (action === 'switch_game') {
+        const nextG = xrSession.game === 'endfield' ? 'silver-palace' : 'endfield';
+        const gCfg = GAMES[nextG];
+        const gMan = loadCharactersList(gCfg);
+        const defChar = gMan.characters.find((c) => c.charId === gCfg.defaultCharId) || gMan.characters[0];
+        if (defChar) {
+          xrSession.game = nextG;
+          xrSession.gameTitle = gCfg.title;
+          xrSession.charId = defChar.charId;
+          xrSession.charName = defChar.cnName ? `${defChar.displayName} (${defChar.cnName})` : defChar.displayName;
+          const parsed = getParsedEfa2(gCfg, defChar);
+          xrSession.bodyClip = findDefaultIdleClipName(parsed.clips);
+          xrSession.facialClip = null;
+          xrSession.currentTime = 0;
+          const meta = parsed.clips.find((c) => c.name === xrSession.bodyClip);
+          if (meta?.duration) xrSession.duration = meta.duration;
+          assetChanged = true;
+        }
+      } else if ((action === 'next_clip' || action === 'prev_clip') && chars[curCharIdx]) {
+        const parsed = getParsedEfa2(gameCfg, chars[curCharIdx]);
+        const bodyClips = parsed.clips.filter((c) => !c.isFacial);
+        if (bodyClips.length > 0) {
+          const curClipIdx = Math.max(0, bodyClips.findIndex((c) => c.name === xrSession.bodyClip));
+          const step = action === 'next_clip' ? 1 : -1;
+          const targetClip = bodyClips[(curClipIdx + step + bodyClips.length) % bodyClips.length];
+          xrSession.bodyClip = targetClip.name;
+          xrSession.duration = targetClip.duration || 1.0;
+          xrSession.currentTime = 0;
+          assetChanged = true;
+        }
+      } else if (action === 'toggle_play') {
+        xrSession.isPlaying = !xrSession.isPlaying;
+        playbackChanged = true;
+      } else if (action === 'toggle_turntable') {
+        xrSession.turntable = !xrSession.turntable;
+        playbackChanged = true;
+      } else if (action === 'set_height_cm' && typeof cmd.heightCm === 'number') {
+        xrSession.xrHeightCm = Math.round(Math.max(15, Math.min(200, cmd.heightCm)));
+        playbackChanged = true;
+      } else if (action === 'clear_facial') {
+        if (xrSession.facialClip) {
+          xrSession.facialClip = null;
+          assetChanged = true;
+        }
+      }
+
+      if (assetChanged) {
+        xrSession.assetRevision++;
+        xrSession.playbackRevision++;
+        xrSession.remoteRevision++;
+      } else if (playbackChanged) {
+        xrSession.playbackRevision++;
+        xrSession.remoteRevision++;
+      }
+      xrSession.updatedAtMs = Date.now();
+      return sendJson(res, 200, buildXrStatePayload());
+    }
+
+    if (pathname === '/api/xr/synced-avatar.glb' || pathname === '/api/xr/morph-timeline') {
+      const reqGame = url.searchParams.get('game') || xrSession.game;
+      const reqCharId = url.searchParams.get('charId') || xrSession.charId;
+      const reqBody = url.searchParams.has('bodyClip') ? (url.searchParams.get('bodyClip') || null) : xrSession.bodyClip;
+      const reqFacial = url.searchParams.has('facialClip') ? (url.searchParams.get('facialClip') || null) : xrSession.facialClip;
+      const reqShader = url.searchParams.get('shaderMode') || xrSession.shaderMode;
+      const reqLockRoot = url.searchParams.has('lockRootXZ')
+        ? url.searchParams.get('lockRootXZ') === '1'
+        : xrSession.lockRootXZ;
+
+      const gameCfg = resolveGameConfig(reqGame, reqCharId);
+      const manifest = loadCharactersList(gameCfg);
+      const charEntry = manifest.characters.find((c) => c.charId === reqCharId) || manifest.characters[0];
+      if (!charEntry) {
+        return sendJson(res, 404, { error: `XR character not found: ${reqCharId}` });
+      }
+      const parsed = getParsedEfa2(gameCfg, charEntry);
+      const bundle = await buildSyncedPicoBundle({
+        webShowcaseDir: __dirname,
+        gameCfg,
+        charEntry,
+        parsedEfa2: parsed,
+        decodeClipToBinaryEfc1,
+        bodyClipName: reqBody,
+        facialClipName: reqFacial,
+        shaderMode: reqShader,
+        lockRootXZ: reqLockRoot,
+      });
+
+      xrSession.unscaledHeightMeters = bundle.unscaledHeightMeters;
+      if (bundle.duration > 0) xrSession.duration = bundle.duration;
+
+      if (pathname === '/api/xr/morph-timeline') {
+        return sendJson(res, 200, {
+          ok: true,
+          assetRevision: xrSession.assetRevision,
+          charId: charEntry.charId,
+          unscaledHeightMeters: bundle.unscaledHeightMeters,
+          ...bundle.morphTimeline,
+        });
+      }
+
+      res.writeHead(200, {
+        'Content-Type': 'model/gltf-binary',
+        'Content-Length': bundle.glbBuffer.length,
+        'Cache-Control': 'no-cache',
+        'Access-Control-Allow-Origin': '*',
+        'X-XR-Asset-Revision': String(xrSession.assetRevision),
+        'X-XR-Unscaled-Height': String(bundle.unscaledHeightMeters),
+      });
+      return res.end(bundle.glbBuffer);
+    }
 
     if (pathname === '/api/games') {
       const gamesList = Object.values(GAMES).map((g) => {
@@ -598,8 +962,11 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`[NeroGameResource Multi-Game Web Showcase] Running at http://localhost:${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`[NeroGameResource Multi-Game Web & PICO XR Showcase] Running at http://localhost:${PORT}`);
+  for (const lan of getLanUrls()) {
+    console.log(`  [PICO XR LAN Endpoint] ${lan}`);
+  }
   for (const g of Object.values(GAMES)) {
     console.log(`  [${g.id}] ${g.modelsRoot}`);
   }

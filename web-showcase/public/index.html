@@ -36,6 +36,11 @@
         <div class="stat-pill"><span class="stat-label">MOTIONS</span><span class="stat-val" id="statTotalAnims">--</span></div>
         <div class="stat-pill"><span class="stat-label">ACTIVE RIG</span><span class="stat-val" id="statRigInfo">--</span></div>
         <div class="stat-pill"><span class="stat-label">FPS</span><span class="stat-val" id="statFps">60</span></div>
+        <div class="stat-pill xr-pill" id="picoXrPill" title="PICO OS 6 Shared-Space Volumetric Companion Sync">
+          <span class="xr-dot" id="picoXrDot"></span>
+          <span class="stat-label">PICO XR</span>
+          <span class="stat-val" id="statPicoXr">READY</span>
+        </div>
       </div>
     </header>
 
@@ -110,6 +115,27 @@
             <label><input type="checkbox" id="chkTurntable" /> Turntable</label>
             <label><input type="checkbox" id="chkSkeleton" /> Bones</label>
             <label><input type="checkbox" id="chkRootLock" /> Lock Root XZ</label>
+          </div>
+
+          <div class="control-group xr-control-box">
+            <div class="ctrl-row">
+              <span class="ctrl-label xr-title">🥽 PICO XR COMPANION</span>
+              <label class="xr-autosync" title="Automatically mirror selected character, animation &amp; timeline to PICO Shared-Space Volume">
+                <input type="checkbox" id="chkXrAutoSync" checked />
+                <span>Live</span>
+              </label>
+            </div>
+            <div class="xr-endpoint" id="lblXrEndpoint">LAN: localhost:3000</div>
+            <div class="ctrl-row">
+              <span>3D Size</span>
+              <span id="lblXrHeight">55 cm</span>
+            </div>
+            <div class="seg-btns">
+              <button class="seg-btn" data-xrsize="35">35cm</button>
+              <button class="seg-btn active" data-xrsize="55">55cm</button>
+              <button class="seg-btn" data-xrsize="100">1.0m</button>
+              <button class="seg-btn" data-xrsize="165">1.65m</button>
+            </div>
           </div>
         </div>
 

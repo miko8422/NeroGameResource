@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- LAN & adb-reverse access to PC NeroGameResource web-showcase (:3000) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <application
+        android:name=".MainApplication"
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.PicoSpatialShowcase">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="screenLayout|screenSize|smallestScreenSize|orientation|density|uiMode|keyboardHidden|navigation|keyboard">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+                PICO OS 6 Shared-Space Volumetric WindowContainer (style = 2):
+                Runs side-by-side alongside PICO Connect / Virtual Desktop PC Streaming,
+                PICO Browser, and any other Shared-Space apps without hiding other windows!
+                1.20m (W) x 1.80m (H) x 1.20m (D), gravity-aligned, transparent background.
+            -->
+            <meta-data
+                android:name="pico.spatial.windowcontainer.id"
+                android:value="NeroAvatarShowcaseVolume" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.style"
+                android:value="2" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.defaultsize"
+                android:value="1.2x1.8x1.2" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.defaultsize.unit"
+                android:value="meters" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.resizetype"
+                android:value="0" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.volumealignment"
+                android:value="0" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.volumebasepanel"
+                android:value="0" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.captionbar"
+                android:value="1" />
+            <meta-data
+                android:name="pico.spatial.windowcontainer.materialbackground"
+                android:value="0" />
+        </activity>
+    </application>
+
+</manifest>

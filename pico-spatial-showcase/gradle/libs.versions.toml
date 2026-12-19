@@ -1,0 +1,31 @@
+[versions]
+spatialBom = "6.3.4"
+agp = "8.9.1"
+kotlin = "2.0.21"
+coreKtx = "1.15.0"
+androidxLifecycle = "2.8.7"
+activityCompose = "1.9.3"
+coroutines = "1.9.0"
+okhttp = "4.12.0"
+
+[libraries]
+spatial-bom = { module = "com.pico.spatial:bom", version.ref = "spatialBom" }
+spatial-core = { group = "com.pico.spatial.core", name = "core" }
+spatial-foundation = { group = "com.pico.spatial.foundation", name = "foundation" }
+spatial-sense = { group = "com.pico.spatial.sense", name = "sense" }
+spatial-tracking = { group = "com.pico.spatial.tracking", name = "tracking" }
+spatial-ui-platform = { group = "com.pico.spatial.ui", name = "platform" }
+spatial-ui-foundation = { group = "com.pico.spatial.ui", name = "foundation" }
+spatial-ui-design = { group = "com.pico.spatial.ui", name = "design" }
+
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "androidxLifecycle" }
+lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose-android", version.ref = "androidxLifecycle" }
+activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

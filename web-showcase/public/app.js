@@ -53,6 +53,11 @@ const el = {
   lblFrameInfo: document.getElementById('lblFrameInfo'),
   speedSelect: document.getElementById('speedSelect'),
   chkLoop: document.getElementById('chkLoop'),
+  picoXrPill: document.getElementById('picoXrPill'),
+  statPicoXr: document.getElementById('statPicoXr'),
+  chkXrAutoSync: document.getElementById('chkXrAutoSync'),
+  lblXrEndpoint: document.getElementById('lblXrEndpoint'),
+  lblXrHeight: document.getElementById('lblXrHeight'),
 };
 
 // ---------------------------------------------------------------------------
@@ -267,9 +272,122 @@ const state = {
   isPlaying: true,
   isScrubbing: false,
   charHeight: 1.66,
+  xrHeightCm: 55,
+  lastRemoteRevision: -1,
+  applyingRemoteSync: false,
   animCtx: null, // { frames, adapters, restPose, meshesByLeaf, clipCache }
   loadToken: 0,
 };
+
+let xrSyncTimer = null;
+function pushXrSync(isScrub = false) {
+  if (!el.chkXrAutoSync?.checked || state.applyingRemoteSync || !state.activeChar) return;
+  if (xrSyncTimer) {
+    clearTimeout(xrSyncTimer);
+    xrSyncTimer = null;
+  }
+  const curTime = state.activeAction ? (state.activeAction.time % Math.max(0.0001, state.activeDuration)) : 0;
+  const payload = {
+    game: state.activeGame,
+    charId: state.activeChar.charId,
+    charName: state.activeChar.cnName
+      ? `${state.activeChar.displayName} (${state.activeChar.cnName})`
+      : state.activeChar.displayName,
+    bodyClip: state.activeClipName,
+    facialClip: state.activeFacialClipName,
+    shaderMode: state.shaderMode,
+    lockRootXZ: Boolean(el.chkRootLock.checked),
+    isPlaying: state.isPlaying,
+    loop: Boolean(el.chkLoop.checked),
+    speed: Number(el.speedSelect.value) || 1.0,
+    currentTime: curTime,
+    duration: state.activeDuration || 1.0,
+    isScrub,
+    turntable: Boolean(el.chkTurntable.checked),
+    xrHeightCm: state.xrHeightCm,
+  };
+  fetch('/api/xr/sync', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((xr) => {
+      if (xr) updateXrHeaderBadge(xr);
+    })
+    .catch(() => {});
+}
+
+function scheduleXrScrubSync() {
+  if (!el.chkXrAutoSync?.checked || state.applyingRemoteSync) return;
+  if (xrSyncTimer) return;
+  xrSyncTimer = setTimeout(() => {
+    xrSyncTimer = null;
+    pushXrSync(true);
+  }, 45);
+}
+
+function updateXrHeaderBadge(xr) {
+  if (!xr) return;
+  if (typeof xr.remoteRevision === 'number' && state.lastRemoteRevision < 0) {
+    state.lastRemoteRevision = xr.remoteRevision;
+  }
+  const connected = Boolean(xr.picoConnected);
+  if (el.picoXrPill) el.picoXrPill.classList.toggle('connected', connected);
+  if (el.statPicoXr) el.statPicoXr.textContent = connected ? 'LIVE' : 'READY';
+  if (el.lblXrEndpoint && Array.isArray(xr.lanUrls) && xr.lanUrls.length > 0) {
+    el.lblXrEndpoint.textContent = `LAN: ${xr.lanUrls[0].replace('http://', '')}`;
+  }
+  if (typeof xr.xrHeightCm === 'number' && xr.xrHeightCm !== state.xrHeightCm) {
+    state.xrHeightCm = xr.xrHeightCm;
+    if (el.lblXrHeight) el.lblXrHeight.textContent = `${xr.xrHeightCm} cm`;
+    document.querySelectorAll('[data-xrsize]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.xrsize) === xr.xrHeightCm);
+    });
+  }
+}
+
+async function pollXrStatusAndRemoteCommands() {
+  try {
+    const res = await fetch('/api/xr/state');
+    if (!res.ok) return;
+    const xr = await res.json();
+    const prevRem = state.lastRemoteRevision;
+    updateXrHeaderBadge(xr);
+
+    // Apply remote commands triggered directly inside the PICO Shared-Space HUD
+    if (prevRem >= 0 && typeof xr.remoteRevision === 'number' && xr.remoteRevision > prevRem) {
+      state.lastRemoteRevision = xr.remoteRevision;
+      state.applyingRemoteSync = true;
+      try {
+        if (xr.game && xr.game !== state.activeGame) {
+          await loadGameArchive(xr.game);
+        }
+        if (xr.charId && state.activeChar?.charId !== xr.charId) {
+          const targetC = state.characters.find((c) => c.charId === xr.charId);
+          if (targetC) await selectCharacter(targetC);
+        }
+        if (xr.bodyClip && xr.bodyClip !== state.activeClipName) {
+          await playAnimationClip(xr.bodyClip);
+        }
+        if (typeof xr.isPlaying === 'boolean' && xr.isPlaying !== state.isPlaying) {
+          state.isPlaying = xr.isPlaying;
+          if (state.activeAction) state.activeAction.paused = !state.isPlaying;
+          if (state.activeFacialAction) state.activeFacialAction.paused = !state.isPlaying;
+          el.btnPlayPause.textContent = state.isPlaying ? '❚❚' : '▶';
+        }
+        if (typeof xr.turntable === 'boolean') {
+          el.chkTurntable.checked = xr.turntable;
+        }
+      } finally {
+        state.applyingRemoteSync = false;
+      }
+    }
+  } catch {
+    // ignore transient poll errors
+  }
+}
+setInterval(pollXrStatusAndRemoteCommands, 1200);
 
 function setLoading(visible, msg = '') {
   if (msg) el.loadingText.textContent = msg;
@@ -609,6 +727,7 @@ function clearFacialOverlay() {
   state.activeFacialRawBuffer = null;
   updateFacialHud();
   renderAnimationList();
+  pushXrSync(false);
 }
 
 function applyCameraPreset(preset) {
@@ -841,6 +960,7 @@ function activateFacialLayerClip(clipName, ab) {
   state.activeFacialAction = fAction;
   updateFacialHud();
   renderAnimationList();
+  pushXrSync(false);
 }
 
 function activateDecodedClip(clipName, ab, isStandaloneFacial = false) {
@@ -884,6 +1004,7 @@ function activateDecodedClip(clipName, ab, isStandaloneFacial = false) {
     updateFacialHud();
   }
   renderAnimationList();
+  pushXrSync(false);
 }
 
 // ---------------------------------------------------------------------------
@@ -996,11 +1117,13 @@ el.catTabs.addEventListener('click', (e) => {
 el.btnShaderCel.addEventListener('click', () => {
   state.shaderMode = 'cel';
   applyShaderModeToCurrentModel();
+  pushXrSync(false);
 });
 
 el.btnShaderPbr.addEventListener('click', () => {
   state.shaderMode = 'pbr';
   applyShaderModeToCurrentModel();
+  pushXrSync(false);
 });
 
 el.chkOutlines.addEventListener('change', applyShaderModeToCurrentModel);
@@ -1010,6 +1133,24 @@ el.rngSunAngle.addEventListener('input', () => updateSunAzimuth(Number(el.rngSun
 document.querySelectorAll('[data-cam]').forEach((btn) => {
   btn.addEventListener('click', () => applyCameraPreset(btn.dataset.cam));
 });
+
+el.chkTurntable.addEventListener('change', () => pushXrSync(false));
+
+document.querySelectorAll('[data-xrsize]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const cm = Number(btn.dataset.xrsize) || 55;
+    state.xrHeightCm = cm;
+    if (el.lblXrHeight) el.lblXrHeight.textContent = `${cm} cm`;
+    document.querySelectorAll('[data-xrsize]').forEach((b) => b.classList.toggle('active', b === btn));
+    pushXrSync(false);
+  });
+});
+
+if (el.chkXrAutoSync) {
+  el.chkXrAutoSync.addEventListener('change', () => {
+    if (el.chkXrAutoSync.checked) pushXrSync(false);
+  });
+}
 
 el.chkSkeleton.addEventListener('change', () => {
   if (state.skeletonHelper) state.skeletonHelper.visible = el.chkSkeleton.checked;
@@ -1026,6 +1167,7 @@ el.btnPlayPause.addEventListener('click', () => {
   if (state.activeAction) state.activeAction.paused = !state.isPlaying;
   if (state.activeFacialAction) state.activeFacialAction.paused = !state.isPlaying;
   el.btnPlayPause.textContent = state.isPlaying ? '❚❚' : '▶';
+  pushXrSync(false);
 });
 
 el.btnResetPose.addEventListener('click', () => {
@@ -1043,12 +1185,14 @@ el.btnResetPose.addEventListener('click', () => {
   el.lblCurTime.textContent = '0.00s';
   el.lblDurTime.textContent = '0.00s';
   el.lblFrameInfo.textContent = '(Rest Pose)';
+  pushXrSync(false);
 });
 
 el.speedSelect.addEventListener('change', () => {
   const sp = Number(el.speedSelect.value) || 1.0;
   if (state.activeAction) state.activeAction.timeScale = sp;
   if (state.activeFacialAction) state.activeFacialAction.timeScale = sp;
+  pushXrSync(false);
 });
 
 el.chkLoop.addEventListener('change', () => {
@@ -1057,6 +1201,7 @@ el.chkLoop.addEventListener('change', () => {
     act.setLoop(el.chkLoop.checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
     act.clampWhenFinished = !el.chkLoop.checked;
   }
+  pushXrSync(false);
 });
 
 el.timelineScrubber.addEventListener('input', () => {
@@ -1074,10 +1219,12 @@ el.timelineScrubber.addEventListener('input', () => {
   state.mixer.update(0);
   state.activeAction.paused = !state.isPlaying;
   if (state.activeFacialAction) state.activeFacialAction.paused = !state.isPlaying;
+  scheduleXrScrubSync();
 });
 
 el.timelineScrubber.addEventListener('change', () => {
   state.isScrubbing = false;
+  pushXrSync(true);
 });
 
 window.addEventListener('keydown', (e) => {
