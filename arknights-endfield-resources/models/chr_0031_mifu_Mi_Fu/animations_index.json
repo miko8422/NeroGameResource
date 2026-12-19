@@ -1,0 +1,2796 @@
+{
+  "charId": "chr_0031_mifu",
+  "clipCount": 310,
+  "clips": [
+    {
+      "name": "A_actor_lady_battle_dead",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.2667,
+      "numFrames": 137,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_dodge_f_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.1333,
+      "numFrames": 69,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_dodge_f_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.1333,
+      "numFrames": 69,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_hit_b",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.6,
+      "numFrames": 37,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_hit_f",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.75,
+      "numFrames": 46,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_hit_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.5833,
+      "numFrames": 36,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_hit_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.6,
+      "numFrames": 37,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_step_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.8333,
+      "numFrames": 111,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_step_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.8333,
+      "numFrames": 111,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_stun_end",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_stun_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_tie",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_b",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_bf",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_bl",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_br",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_f",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_fb",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_fl",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_fr",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_loop_insuti",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_retreat",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_bl_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9333,
+      "numFrames": 237,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_bl_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.1667,
+      "numFrames": 251,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_br_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.1667,
+      "numFrames": 251,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_br_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9333,
+      "numFrames": 237,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_fl_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.6333,
+      "numFrames": 219,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_fl_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9667,
+      "numFrames": 239,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_fr_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.9667,
+      "numFrames": 239,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_battle_walk_switch_fr_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.6333,
+      "numFrames": 219,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_avoid_b",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_avoid_f",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_avoid_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_avoid_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_bump_heavy_b",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_bump_heavy_f",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_bump_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_bump_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_jump_land_block_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.05,
+      "numFrames": 244,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_jump_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_jump_start_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_turn_l_0",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_turn_l_180",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_turn_l_90",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_turn_r_0",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_turn_r_180",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_idle_turn_r_90",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bomb_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.2833,
+      "numFrames": 138,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bomb_pose",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.0167,
+      "numFrames": 2,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bomb_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_aim_pose_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 112,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_attack",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_end_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.8,
+      "numFrames": 109,
+      "boneTracks": 112,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_pose_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.0,
+      "numFrames": 1,
+      "boneTracks": 112,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_start_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.2833,
+      "numFrames": 78,
+      "boneTracks": 112,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_switch_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.7333,
+      "numFrames": 45,
+      "boneTracks": 112,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_to_aim_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 112,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_bow_to_hold_meshspace",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 112,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_call",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 8.3333,
+      "numFrames": 501,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_call_02",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 8.4833,
+      "numFrames": 510,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_call_03",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 7.8333,
+      "numFrames": 471,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_call_05",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.6667,
+      "numFrames": 401,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_call_07",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 10.8333,
+      "numFrames": 651,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_call_09",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 9.5,
+      "numFrames": 571,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_check_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_check_end_dislike",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.8333,
+      "numFrames": 171,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_check_end_like",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_check_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.8333,
+      "numFrames": 411,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_check_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.1667,
+      "numFrames": 131,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_collect_l",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_collect_r",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_cooking",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.1833,
+      "numFrames": 372,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_drown",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.8333,
+      "numFrames": 231,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_exert_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_exert_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.0,
+      "numFrames": 241,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_exert_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.4333,
+      "numFrames": 87,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_nefarp2_grab",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.8333,
+      "numFrames": 171,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_operate_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.8333,
+      "numFrames": 111,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_operate_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_operate_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_pickup_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_pickup_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.9167,
+      "numFrames": 116,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_pickup_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.4167,
+      "numFrames": 86,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_rope_d_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.2833,
+      "numFrames": 138,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_rope_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.7333,
+      "numFrames": 165,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_rope_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_rope_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.2667,
+      "numFrames": 317,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_sit_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.8333,
+      "numFrames": 231,
+      "boneTracks": 123,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_sit_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.5,
+      "numFrames": 271,
+      "boneTracks": 123,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_sit_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 123,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_talkrighthandship",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.7333,
+      "numFrames": 345,
+      "boneTracks": 80,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_tap",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_thinkship_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.9833,
+      "numFrames": 120,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_thinkship_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.9167,
+      "numFrames": 296,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_thinkship_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_throw_l",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_throw_r",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 2.6667,
+      "numFrames": 161,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_touch_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_touch_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_touch_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_watch_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_watch_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.4167,
+      "numFrames": 86,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_watch_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 0.75,
+      "numFrames": 46,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_sp_01",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.0,
+      "numFrames": 361,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_sp_02",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 6.0,
+      "numFrames": 361,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.1667,
+      "numFrames": 71,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_startup_b",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_startup_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_startup_f",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_startup_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.0,
+      "numFrames": 181,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_interact_zipline_stop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_bump_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_bump_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_jump_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_jump_start_l_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_jump_start_r_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_loop_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_loop_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_loop_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_loop_wading",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_stepon_d_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_stepon_d_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_stepon_u_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_stepon_u_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_stop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_stop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_to_walk_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5333,
+      "numFrames": 93,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_run_to_walk_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5333,
+      "numFrames": 93,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_bump_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8333,
+      "numFrames": 51,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_bump_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8333,
+      "numFrames": 51,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_dash_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_dash_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_dash_sp_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_dash_sp_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6833,
+      "numFrames": 42,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_jump_start_l_02",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_loop_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_loop_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_loop_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.7667,
+      "numFrames": 47,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_start_lb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9667,
+      "numFrames": 59,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_start_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.7667,
+      "numFrames": 47,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_start_rb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9667,
+      "numFrames": 59,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_stepon_d_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_stepon_d_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_stepon_u_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_stepon_u_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.8,
+      "numFrames": 49,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_to_run_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_sprint_to_run_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0,
+      "numFrames": 61,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_bump_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5667,
+      "numFrames": 95,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_bump_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5667,
+      "numFrames": 95,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_jump_land_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_jump_land_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.3667,
+      "numFrames": 83,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_loop_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_loop_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_loop_wading",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_pivot_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_pivot_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_quickstop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_quickstop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_start_l_0_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_start_l_180_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_start_l_90_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_start_r_0_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_start_r_180_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_start_r_90_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 124,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stepon_d_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stepon_d_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stepon_u_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stepon_u_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6,
+      "numFrames": 97,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stop_strafe_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_walk_stop_strafe_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.6667,
+      "numFrames": 101,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_lady_wind_loop_additive_body",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 110,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_air_atk_end",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 6.8667,
+      "numFrames": 413,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_air_atk_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.9833,
+      "numFrames": 60,
+      "boneTracks": 414,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_air_atk_start",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_attack_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 6.5333,
+      "numFrames": 393,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_attack_02",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 7.2333,
+      "numFrames": 435,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_attack_03",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 14.15,
+      "numFrames": 850,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_attack_04",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 9.3333,
+      "numFrames": 561,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_blown_end",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.2167,
+      "numFrames": 254,
+      "boneTracks": 414,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_blown_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 1.3333,
+      "numFrames": 81,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_blown_start",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 0.8667,
+      "numFrames": 53,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_combo_skill",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 7.0333,
+      "numFrames": 423,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_dead",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.0667,
+      "numFrames": 185,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_dodge_b_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.9333,
+      "numFrames": 177,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_dodge_b_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.9333,
+      "numFrames": 177,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_hit_heavy",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.2667,
+      "numFrames": 137,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_hit_whack_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.0167,
+      "numFrames": 122,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_hit_whack_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.7,
+      "numFrames": 163,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_loop",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.6667,
+      "numFrames": 281,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_normal_dodge_b_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.8,
+      "numFrames": 169,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_normal_dodge_b_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.8,
+      "numFrames": 169,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_normal_skill_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.5,
+      "numFrames": 211,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_normal_skill_01_2",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.8333,
+      "numFrames": 231,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_normal_skill_02",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 4.8333,
+      "numFrames": 291,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_normal_skill_03",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 8.0333,
+      "numFrames": 483,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_power_attack",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 9.3833,
+      "numFrames": 564,
+      "boneTracks": 414,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_skill_ult",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 8.2833,
+      "numFrames": 498,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_to_idle",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.3167,
+      "numFrames": 200,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_walk_stop_l",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.5833,
+      "numFrames": 156,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_battle_walk_stop_r",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_correct",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.0833,
+      "numFrames": 6,
+      "boneTracks": 196,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_ik_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 197,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_ik_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 197,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_leanopenclose",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 196,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_openclose",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 196,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_tilt_fb1",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 52,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_tilt_fb2",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 52,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_cloth_tilt_rl",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 52,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_customized_state_angry_end",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.9333,
+      "numFrames": 117,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_customized_state_angry_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 7.1167,
+      "numFrames": 428,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_customized_state_angry_start",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 6.0833,
+      "numFrames": 366,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_customized_state_leanonrailing_end",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.3833,
+      "numFrames": 144,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_customized_state_leanonrailing_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 3.75,
+      "numFrames": 226,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_customized_state_leanonrailing_start",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_fall_loop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_fall_loop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.5,
+      "numFrames": 91,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_gacha",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 9.6,
+      "numFrames": 577,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_hair_roll",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 62,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_hair_yaw_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 62,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_hair_yaw_m",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 62,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_hair_yaw_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 62,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_jump_land_block_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.05,
+      "numFrames": 244,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_jump_land_block_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.05,
+      "numFrames": 244,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_jump_land_heavy_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_jump_land_heavy_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.3333,
+      "numFrames": 141,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_loop_additive_Cloth",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.0,
+      "numFrames": 121,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_to_battle",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 5.2167,
+      "numFrames": 314,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_idle_to_relax",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.0,
+      "numFrames": 241,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_interact_camera_01",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 1.9833,
+      "numFrames": 120,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_interact_receive_gift",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 7.3333,
+      "numFrames": 441,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_interact_sit_end",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.4167,
+      "numFrames": 266,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_interact_sit_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.3333,
+      "numFrames": 201,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_interact_sit_playcard_loop",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 4.5,
+      "numFrames": 271,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_interact_sit_sp",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 5.0,
+      "numFrames": 301,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_interact_sit_start",
+      "category": "interact",
+      "sampleRate": 60.0,
+      "duration": 3.5,
+      "numFrames": 211,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_lookat_body_d",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 294,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_lookat_body_m",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 294,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_lookat_body_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.1667,
+      "numFrames": 11,
+      "boneTracks": 294,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_relax_loop",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.9167,
+      "numFrames": 176,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_relax_react",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 10.0167,
+      "numFrames": 602,
+      "boneTracks": 415,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_relax_sp_01",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 15.0667,
+      "numFrames": 905,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_relax_sp_02",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 29.1667,
+      "numFrames": 1751,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_run_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.6667,
+      "numFrames": 41,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_run_start_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0167,
+      "numFrames": 62,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_run_start_lb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_run_start_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0167,
+      "numFrames": 62,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_run_start_rb",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_dash_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_dash_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_jump_start_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.4,
+      "numFrames": 85,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_pivot_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_pivot_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.9,
+      "numFrames": 55,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_stop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.2833,
+      "numFrames": 258,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_sprint_stop_r",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 4.2833,
+      "numFrames": 258,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_uiteam_idle_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_uiteam_idle_02",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_uiteam_idle_03",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_uiteam_idle_04",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.4833,
+      "numFrames": 150,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_equip_to_overview_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 8.7667,
+      "numFrames": 527,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_idle_to_relax",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 4.0,
+      "numFrames": 241,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_equip_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.4833,
+      "numFrames": 150,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_skill_loop_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_start_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 12.7,
+      "numFrames": 763,
+      "boneTracks": 418,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_to_equip_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 3.1667,
+      "numFrames": 191,
+      "boneTracks": 418,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_to_skill_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 3.1667,
+      "numFrames": 191,
+      "boneTracks": 418,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_to_upgrade_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 3.6833,
+      "numFrames": 222,
+      "boneTracks": 418,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_to_weapon_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 5.0,
+      "numFrames": 301,
+      "boneTracks": 418,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_upgrade_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 1.9833,
+      "numFrames": 120,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_overview_weapon_loop_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.5,
+      "numFrames": 151,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_relax_loop",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 2.9167,
+      "numFrames": 176,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_relax_react",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 10.0167,
+      "numFrames": 602,
+      "boneTracks": 417,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_relax_sp_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 15.0667,
+      "numFrames": 905,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_relax_sp_02",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 29.1667,
+      "numFrames": 1751,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_skill_to_overview_01",
+      "category": "battle",
+      "sampleRate": 60.0,
+      "duration": 6.6667,
+      "numFrames": 401,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_upgrade_to_overview_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 5.9333,
+      "numFrames": 357,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_weapon_to_equip_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 3.5667,
+      "numFrames": 215,
+      "boneTracks": 402,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_ui_weapon_to_overview_01",
+      "category": "ui",
+      "sampleRate": 60.0,
+      "duration": 8.5833,
+      "numFrames": 516,
+      "boneTracks": 412,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_walk_loop_additive",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_walk_loop_u",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 1.0667,
+      "numFrames": 65,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_walk_quickstop_l",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 2.5667,
+      "numFrames": 155,
+      "boneTracks": 400,
+      "morphTracks": 0
+    },
+    {
+      "name": "A_actor_mifu_wind_loop_additive_cloth",
+      "category": "3c",
+      "sampleRate": 60.0,
+      "duration": 0.5333,
+      "numFrames": 33,
+      "boneTracks": 400,
+      "morphTracks": 0
+    }
+  ]
+}
