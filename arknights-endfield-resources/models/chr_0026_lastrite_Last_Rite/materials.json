@@ -1,0 +1,5032 @@
+[
+  {
+    "Name": "M_actor_lastrite_body_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_body_01_D",
+        "TextureFile": "T_actor_lastrite_body_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_BumpMap",
+        "TextureName": "T_actor_lastrite_body_01_N",
+        "TextureFile": "T_actor_lastrite_body_01_N.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_body_01_RD",
+        "TextureFile": "T_actor_common_body_01_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_ShadowLutTex",
+        "TextureName": "T_actor_common_femaleskincolor01_lut_D",
+        "TextureFile": "T_actor_common_femaleskincolor01_lut_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 1.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 0.0,
+      "_BumpScale": 1.0,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 0.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DstBlend": 0.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 1.0,
+      "_EmotionBlend": 1.0,
+      "_EmotionIndex": 0.0,
+      "_EnableAlphaTest": 0.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableOutline": 1.0,
+      "_EnableOutlineMask": 0.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_FaceDecalBrightnessMask": 0.0,
+      "_FaceDecalCenterX": 0.0,
+      "_FaceDecalCenterY": 0.0,
+      "_FaceDecalInvertX": 0.0,
+      "_FaceDecalInvertY": 0.0,
+      "_FaceDecalMirrorMode": 0.0,
+      "_FaceDecalMirrorSplit": 0.5,
+      "_FaceDecalRotation": 0.0,
+      "_FaceDecalSize": 0.2,
+      "_FaceHighlightMap": 0.0,
+      "_FaceRimOffScale": 1.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_Metallic": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 1.0,
+      "_OutlineColorBrightness": 0.3,
+      "_OutlineColorSaturation": 2.0,
+      "_OutlineOffsetZ": 0.01,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.5,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_PuppetMaskLocationDown": 0.1,
+      "_PuppetMaskLocationTop": 0.5,
+      "_PuppetMaskSmooth": 0.1,
+      "_PuppetMetallic": 0.0,
+      "_PuppetPDCurveDistortPeriodSpeed": 0.5,
+      "_PuppetPDCurveDistortSpeed": 0.5,
+      "_PuppetPDCurveEdgeLocation": 0.3,
+      "_PuppetPatternMapUseRGB": 0.0,
+      "_PuppetPatternTintEdgeLocation": 1.0,
+      "_PuppetProceduralDCurveEnable": 0.0,
+      "_PuppetRoughness": 1.0,
+      "_PuppetUV2AreaMask": 0.0,
+      "_QueueOffset": 0.0,
+      "_RainEffectIntensity": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.55,
+      "_ShadowColorInput": 1.0,
+      "_ShadowColorSaturation": 1.4,
+      "_SkinRimOff": 1.0,
+      "_SkinRimOffScale": 0.4,
+      "_Smoothness": 0.258,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 0.454,
+      "_SrcBlend": 1.0,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedUVSet": 0.0,
+      "_SurfaceType": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 0.0,
+      "_UseEmotionMap": 0.0,
+      "_UsePuppet": 0.0,
+      "_UseSDFLightmap": 0.0,
+      "_UseShadowLutTex": 1.0,
+      "_UseSpecRampMap": 0.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.0,
+      "_VFXFresnelFlip": 0.001,
+      "_VFXFresnelPower": 1.0,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_WetEffectIntensity": 0.0,
+      "_WetEffectWorldSpaceHeight": -1000.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_FaceDecalTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_HighlightMapVector": [
+        0.0,
+        -0.05,
+        0.0,
+        0.0
+      ],
+      "_PuppetBaseColor": [
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "_PuppetPDCurveBaseColor": [
+        0.38999996,
+        0.58,
+        0.7,
+        1.0
+      ],
+      "_PuppetPDCurveEdgeColor": [
+        0.45,
+        0.37999994,
+        0.73,
+        0.5
+      ],
+      "_PuppetPDCurveLightColor": [
+        0.56999993,
+        0.29999998,
+        0.83,
+        0.5
+      ],
+      "_PuppetPDCurveUVScaleSpeed": [
+        120.0,
+        12.0,
+        0.0,
+        -0.06
+      ],
+      "_PuppetPatternSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetPatternTintColor": [
+        0.4,
+        0.2,
+        0.94,
+        1.0
+      ],
+      "_PuppetPatternTintEdgeColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SDFRimColor": [
+        0.69803923,
+        0.5137255,
+        0.49411765,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_brow_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_face_01_D",
+        "TextureFile": "T_actor_lastrite_face_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_body_01_RD",
+        "TextureFile": "T_actor_common_body_01_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_ShadowLutTex",
+        "TextureName": "T_actor_common_femaleskincolor03_lut_D",
+        "TextureFile": "T_actor_common_femaleskincolor03_lut_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 1.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 0.0,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DstBlend": 0.0,
+      "_EmissionBrightness": 1.0,
+      "_EnableAlphaTest": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_EyeHighLight": 0.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_MatcapNormalScale": 1.0,
+      "_Metallic": 0.0,
+      "_NPRInput": 0.0,
+      "_PBRInput": 0.0,
+      "_ParallaxScale": 0.5,
+      "_PreZStencilRefOption": 52.0,
+      "_QueueOffset": 0.0,
+      "_RainEffectIntensity": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.8,
+      "_ShadowColorInput": 1.0,
+      "_ShadowColorSaturation": 1.0,
+      "_Smoothness": 0.0,
+      "_Specular": 0.0,
+      "_SrcBlend": 1.0,
+      "_SurfaceType": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 0.0,
+      "_UseMatcap": 0.0,
+      "_UseShadowLutTex": 1.0,
+      "_UseVATMap": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_WetEffectIntensity": 0.0,
+      "_WetEffectWorldSpaceHeight": -1000.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_EyeHighLightColor": [
+        2.0,
+        2.0,
+        2.0,
+        1.0
+      ],
+      "_EyeScatteringColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EyeTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MatcapColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_cloth_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_cloth_01_D",
+        "TextureFile": "T_actor_lastrite_cloth_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_BumpMap",
+        "TextureName": "T_actor_lastrite_cloth_01_N",
+        "TextureFile": "T_actor_lastrite_cloth_01_N.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_cloth_04_RD",
+        "TextureFile": "T_actor_common_cloth_04_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_EmissionMap",
+        "TextureName": "T_actor_lastrite_cloth_01_E",
+        "TextureFile": "T_actor_lastrite_cloth_01_E.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MetallicGlossMap",
+        "TextureName": "T_actor_lastrite_cloth_01_P",
+        "TextureFile": "T_actor_lastrite_cloth_01_P.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_ParallaxTex",
+        "TextureName": "T_fx_flow_131_M",
+        "TextureFile": "T_fx_flow_131_M.png",
+        "Scale": [
+          4.0,
+          4.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SpecRampMap",
+        "TextureName": "T_actor_common_cloth_04_RS",
+        "TextureFile": "T_actor_common_cloth_04_RS.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 1.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AnisotropyDirectionAdditional": 0.0,
+      "_AnisotropyDirectionMain": 0.0,
+      "_AnisotropyIntensityMultiplier": 1.0,
+      "_AnisotropyOffsetAdditional": 0.0,
+      "_AnisotropyUseGeometryTangent": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 4.0,
+      "_BumpScale": 1.0,
+      "_ClearCoat": 0.0,
+      "_ClearCoatMetallic": 0.0,
+      "_ClearCoatNormalMode": 0.0,
+      "_ClearCoatSmoothness": 0.95,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DisableSelfShadow": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DitherSphereRadius": 0.05,
+      "_DitherSphereSmoothness": 0.2,
+      "_DstBlend": 0.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 20.0,
+      "_EnableAlphaTest": 1.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableDitherSphere": 0.0,
+      "_EnableEnemyHitFlash": 0.0,
+      "_EnableOIT": 0.0,
+      "_EnableOutline": 1.0,
+      "_EnableOutlineMask": 0.0,
+      "_EnablePlanarReflection": 0.0,
+      "_EnableRealisticLighting": 0.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_EnemyHitFlashBrightColorAdjust": 1.0,
+      "_EnemyHitFlashFresnelAffectOpacity": 1.0,
+      "_EnemyHitFlashFresnelBias": 0.0,
+      "_EnemyHitFlashFresnelColorAdjust": 1.0,
+      "_EnemyHitFlashInnerRadius": 0.0,
+      "_EnemyHitFlashNormalScale": 1.0,
+      "_EnemyHitFlashOuterRadius": 2.0,
+      "_ErosionBaseRootColorLocation": 0.1,
+      "_ErosionBaseRootColorSmooth": 0.1,
+      "_ErosionBaseTopColorLocation": 0.7,
+      "_ErosionBaseTopColorSmooth": 0.1,
+      "_ErosionMetallic": 0.5,
+      "_ErosionNormalScale": 1.0,
+      "_ErosionSmoothnessBias": 0.0,
+      "_ErosionUV2Tint": 0.0,
+      "_FurAO": 1.0,
+      "_FurColorEnable": 0.0,
+      "_FurCutoffEnd": 1.0,
+      "_FurCutoffStart": 0.0,
+      "_FurDirMapEnable": 0.0,
+      "_FurDyeEnable": 0.0,
+      "_FurDyeIntensity": 1.0,
+      "_FurEdgeFade": 0.0,
+      "_FurFlowBaseStrength": 0.005,
+      "_FurGravityStrength": 0.0,
+      "_FurLengthIntensity": 1.0,
+      "_FurNoise": 0.0,
+      "_FurSharpen": 0.0,
+      "_FurTTIntensity": 0.5,
+      "_IsChildMaterial": 0.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_Metallic": 0.0,
+      "_NPRInput": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 1.0,
+      "_OutlineColorBrightness": 0.35,
+      "_OutlineColorSaturation": 1.5,
+      "_OutlineOffsetZ": 0.02,
+      "_OutlineTintEnable": 0.0,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.6,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_Pantyhose": 0.0,
+      "_PantyhoseAnisotropyDirection": 0.0,
+      "_PantyhoseSpecularInt": 0.0,
+      "_PantyhoseSpecularValue": 0.0,
+      "_ParallaxMarchNum": 3.0,
+      "_ParallaxScale": 0.676,
+      "_ParallaxUseNormal": 0.0,
+      "_PreZStencilRefOption": 36.0,
+      "_PuppetMaskLocationDown": 0.1,
+      "_PuppetMaskLocationTop": 0.5,
+      "_PuppetMaskSmooth": 0.1,
+      "_PuppetMetallic": 0.0,
+      "_PuppetPDCurveDistortPeriodSpeed": 0.5,
+      "_PuppetPDCurveDistortSpeed": 0.5,
+      "_PuppetPDCurveEdgeLocation": 0.3,
+      "_PuppetPatternMapUseRGB": 0.0,
+      "_PuppetPatternTintEdgeLocation": 1.0,
+      "_PuppetProceduralDCurveEnable": 0.0,
+      "_PuppetRoughness": 1.0,
+      "_PuppetUV2AreaMask": 0.0,
+      "_QueueOffset": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.5,
+      "_ShadowColorInput": 0.0,
+      "_ShadowColorSaturation": 1.0,
+      "_SilkStockings": 0.0,
+      "_SilkStockingsAdvance": 0.0,
+      "_SilkStockingsAlbedoAffectType": 0.5,
+      "_SilkStockingsAnisoDirection": 0.0,
+      "_SilkStockingsMaxAffect": 0.9,
+      "_SilkStockingsMinAffect": 0.05,
+      "_SilkStockingsRainWetMaskScale": 0.7,
+      "_SilkStockingsSpecularFalloff": 0.8,
+      "_SilkStockingsSpecularInt": 5.0,
+      "_SilkStockingsSpecularMinAtMinWetness": 0.0,
+      "_SilkStockingsSpecularValue": 2.0,
+      "_Smoothness": 0.5,
+      "_SpecRampIridescentMode": 1.0,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 1.0,
+      "_SrcBlend": 1.0,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedUVSet": 0.0,
+      "_SurfaceType": 0.0,
+      "_TransparentChildMaterialSync": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseAnisotropy": 0.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCharacterErosion": 0.0,
+      "_UseCharacterFur": 0.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 1.0,
+      "_UseMatcap": 0.0,
+      "_UseMetallicGlossMap": 1.0,
+      "_UseParallax": 0.0,
+      "_UsePuppet": 0.0,
+      "_UseShadowLutTex": 0.0,
+      "_UseSpecRampMap": 1.0,
+      "_UseUV2Color": 0.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.0,
+      "_VFXFresnelFlip": 0.001,
+      "_VFXFresnelPower": 1.0,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_VertexAnimationEnable": 0.0,
+      "_VertexAnimationExpandOnly": 0.0,
+      "_VertexAnimationFalloff": 1.0,
+      "_VertexAnimationFrequency": 0.5,
+      "_VertexAnimationIntensity": 0.1,
+      "_VertexAnimationNoiseFrequency": 0.2,
+      "_VertexAnimationNoiseIntensity": 0.5,
+      "_VertexAnimationNoiseTiling": 1.0,
+      "_VertexAnimationWaveLength": 0.0,
+      "_ViewFade": 0.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_AnisotropyColorAdditional": [
+        0.19999996,
+        0.19999996,
+        0.19999996,
+        1.0
+      ],
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_ClearCoatColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeAddTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.8352941,
+        0.4392157,
+        0.48441976,
+        1.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightCenter": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EnemyHitFlashFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ErosionBaseColor": [
+        0.03,
+        0.29999998,
+        0.39999998,
+        1.0
+      ],
+      "_ErosionBaseRootColor": [
+        0.09999997,
+        0.09999997,
+        0.09999997,
+        1.0
+      ],
+      "_ErosionBaseTopColor": [
+        0.75,
+        0.75,
+        0.75,
+        1.0
+      ],
+      "_ErosionPatternTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraDepthTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraRootTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_FurColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MatcapColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_OutlineTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_PantyhoseColor": [
+        1.0,
+        1.0,
+        1.0,
+        0.5
+      ],
+      "_ParallaxColor": [
+        0.70072216,
+        0.33750796,
+        0.86415094,
+        1.0
+      ],
+      "_PuppetBaseColor": [
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "_PuppetPDCurveBaseColor": [
+        0.38999996,
+        0.58,
+        0.7,
+        1.0
+      ],
+      "_PuppetPDCurveEdgeColor": [
+        0.45,
+        0.37999994,
+        0.73,
+        0.5
+      ],
+      "_PuppetPDCurveLightColor": [
+        0.56999993,
+        0.29999998,
+        0.83,
+        0.5
+      ],
+      "_PuppetPDCurveUVScaleSpeed": [
+        120.0,
+        12.0,
+        0.0,
+        -0.06
+      ],
+      "_PuppetPatternSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetPatternTintColor": [
+        0.4,
+        0.2,
+        0.94,
+        1.0
+      ],
+      "_PuppetPatternTintEdgeColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SilkStockingsColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_SilkStockingsDryColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_SilkStockingsWetColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VertexAnimationDirection": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_cloth_02",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_cloth_01_D",
+        "TextureFile": "T_actor_lastrite_cloth_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_BumpMap",
+        "TextureName": "T_actor_lastrite_cloth_01_N",
+        "TextureFile": "T_actor_lastrite_cloth_01_N.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_cloth_04_RD",
+        "TextureFile": "T_actor_common_cloth_04_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_EmissionMap",
+        "TextureName": "T_actor_chen_cloth_01_E",
+        "TextureFile": "T_actor_chen_cloth_01_E.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MetallicGlossMap",
+        "TextureName": "T_actor_lastrite_cloth_01_P",
+        "TextureFile": "T_actor_lastrite_cloth_01_P.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_OutlineMask",
+        "TextureName": "T_actor_chen_cloth_01_ST",
+        "TextureFile": "T_actor_chen_cloth_01_ST.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_ShadowLutTex",
+        "TextureName": "T_actor_common_cloth_lut_01_D",
+        "TextureFile": "T_actor_common_cloth_lut_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SpecRampMap",
+        "TextureName": "T_actor_lastrite_cloth_01_RS",
+        "TextureFile": "T_actor_lastrite_cloth_01_RS.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 0.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.177,
+      "_AlphaDstBlend": 10.0,
+      "_AlphaPremultiply": 1.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AnisotropyDirectionAdditional": 0.0,
+      "_AnisotropyDirectionMain": 0.0,
+      "_AnisotropyIntensityMultiplier": 1.0,
+      "_AnisotropyOffsetAdditional": 0.0,
+      "_AnisotropyUseGeometryTangent": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 4.0,
+      "_BumpScale": 1.0,
+      "_ClearCoat": 1.0,
+      "_ClearCoatMetallic": 0.47,
+      "_ClearCoatNormalMode": 1.0,
+      "_ClearCoatSmoothness": 0.943,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DisableSelfShadow": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DitherSphereRadius": 0.05,
+      "_DitherSphereSmoothness": 0.2,
+      "_DstBlend": 10.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 1.0,
+      "_EnableAlphaTest": 0.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableDitherSphere": 0.0,
+      "_EnableEnemyHitFlash": 0.0,
+      "_EnableOIT": 0.0,
+      "_EnableOutline": 0.0,
+      "_EnableOutlineMask": 0.0,
+      "_EnablePlanarReflection": 0.0,
+      "_EnableRealisticLighting": 0.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_EnemyHitFlashBrightColorAdjust": 1.0,
+      "_EnemyHitFlashFresnelAffectOpacity": 1.0,
+      "_EnemyHitFlashFresnelBias": 0.0,
+      "_EnemyHitFlashFresnelColorAdjust": 1.0,
+      "_EnemyHitFlashInnerRadius": 0.0,
+      "_EnemyHitFlashNormalScale": 1.0,
+      "_EnemyHitFlashOuterRadius": 2.0,
+      "_ErosionBaseRootColorLocation": 0.1,
+      "_ErosionBaseRootColorSmooth": 0.1,
+      "_ErosionBaseTopColorLocation": 0.7,
+      "_ErosionBaseTopColorSmooth": 0.1,
+      "_ErosionMetallic": 0.5,
+      "_ErosionNormalScale": 1.0,
+      "_ErosionSmoothnessBias": 0.0,
+      "_ErosionUV2Tint": 0.0,
+      "_FurAO": 1.0,
+      "_FurColorEnable": 0.0,
+      "_FurCutoffEnd": 1.0,
+      "_FurCutoffStart": 0.0,
+      "_FurDirMapEnable": 0.0,
+      "_FurDyeEnable": 0.0,
+      "_FurDyeIntensity": 1.0,
+      "_FurEdgeFade": 0.0,
+      "_FurFlowBaseStrength": 0.005,
+      "_FurGravityStrength": 0.0,
+      "_FurLengthIntensity": 1.0,
+      "_FurNoise": 0.0,
+      "_FurSharpen": 0.0,
+      "_FurTTIntensity": 0.5,
+      "_IsChildMaterial": 0.0,
+      "_MVDstBlend": 6.0,
+      "_MVSrcBlend": 3.0,
+      "_Metallic": 0.536,
+      "_NPRInput": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 0.0,
+      "_OutlineColorBrightness": 0.5,
+      "_OutlineColorSaturation": 1.5,
+      "_OutlineOffsetZ": 0.0,
+      "_OutlineTintEnable": 0.0,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.5,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_Pantyhose": 0.0,
+      "_PantyhoseAnisotropyDirection": 0.0,
+      "_PantyhoseSpecularInt": 0.0,
+      "_PantyhoseSpecularValue": 0.0,
+      "_ParallaxMarchNum": 3.0,
+      "_ParallaxScale": 0.5,
+      "_ParallaxUseNormal": 0.0,
+      "_PreZStencilRefOption": 36.0,
+      "_PuppetMaskLocationDown": 0.1,
+      "_PuppetMaskLocationTop": 0.5,
+      "_PuppetMaskSmooth": 0.1,
+      "_PuppetMetallic": 0.0,
+      "_PuppetPDCurveDistortPeriodSpeed": 0.5,
+      "_PuppetPDCurveDistortSpeed": 0.5,
+      "_PuppetPDCurveEdgeLocation": 0.3,
+      "_PuppetPatternMapUseRGB": 0.0,
+      "_PuppetPatternTintEdgeLocation": 1.0,
+      "_PuppetProceduralDCurveEnable": 0.0,
+      "_PuppetRoughness": 1.0,
+      "_PuppetUV2AreaMask": 0.0,
+      "_QueueOffset": 0.0,
+      "_RainEffectIntensity": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.5,
+      "_ShadowColorInput": 1.0,
+      "_ShadowColorSaturation": 1.0,
+      "_SilkStockings": 0.0,
+      "_SilkStockingsAdvance": 0.0,
+      "_SilkStockingsAlbedoAffectType": 0.5,
+      "_SilkStockingsAnisoDirection": 0.0,
+      "_SilkStockingsMaxAffect": 0.9,
+      "_SilkStockingsMinAffect": 0.05,
+      "_SilkStockingsRainWetMaskScale": 0.7,
+      "_SilkStockingsSpecularFalloff": 0.8,
+      "_SilkStockingsSpecularInt": 5.0,
+      "_SilkStockingsSpecularMinAtMinWetness": 0.0,
+      "_SilkStockingsSpecularValue": 2.0,
+      "_Smoothness": 0.5,
+      "_SpecRampIridescentMode": 1.0,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 1.0,
+      "_SrcBlend": 1.0,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedUVSet": 0.0,
+      "_SurfaceType": 1.0,
+      "_TransparentChildMaterialSync": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseAnisotropy": 0.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCharacterErosion": 0.0,
+      "_UseCharacterFur": 0.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 0.0,
+      "_UseMatcap": 0.0,
+      "_UseMetallicGlossMap": 1.0,
+      "_UseParallax": 0.0,
+      "_UsePuppet": 0.0,
+      "_UseShadowLutTex": 1.0,
+      "_UseSpecRampMap": 1.0,
+      "_UseUV2Color": 0.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.0,
+      "_VFXFresnelFlip": 0.001,
+      "_VFXFresnelPower": 1.0,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_VertexAnimationEnable": 0.0,
+      "_VertexAnimationExpandOnly": 0.0,
+      "_VertexAnimationFalloff": 1.0,
+      "_VertexAnimationFrequency": 0.5,
+      "_VertexAnimationIntensity": 0.1,
+      "_VertexAnimationNoiseFrequency": 0.2,
+      "_VertexAnimationNoiseIntensity": 0.5,
+      "_VertexAnimationNoiseTiling": 1.0,
+      "_VertexAnimationWaveLength": 0.0,
+      "_ViewFade": 0.0,
+      "_WetEffectIntensity": 0.0,
+      "_WetEffectWorldSpaceHeight": -1000.0,
+      "_ZTest": 4.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_AnisotropyColorAdditional": [
+        0.19999996,
+        0.19999996,
+        0.19999996,
+        1.0
+      ],
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_ClearCoatColor": [
+        0.6627451,
+        0.8444607,
+        0.9764706,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeAddTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.5661445,
+        0.810069,
+        0.8773585,
+        1.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightCenter": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EnemyHitFlashFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ErosionBaseColor": [
+        0.03,
+        0.29999998,
+        0.39999998,
+        1.0
+      ],
+      "_ErosionBaseRootColor": [
+        0.09999997,
+        0.09999997,
+        0.09999997,
+        1.0
+      ],
+      "_ErosionBaseTopColor": [
+        0.75,
+        0.75,
+        0.75,
+        1.0
+      ],
+      "_ErosionPatternTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraDepthTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraRootTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_FurColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MatcapColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_OutlineTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_PantyhoseColor": [
+        0.36,
+        0.17,
+        0.16,
+        0.5
+      ],
+      "_ParallaxColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_PuppetBaseColor": [
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "_PuppetPDCurveBaseColor": [
+        0.38999996,
+        0.58,
+        0.7,
+        1.0
+      ],
+      "_PuppetPDCurveEdgeColor": [
+        0.45,
+        0.37999994,
+        0.73,
+        0.5
+      ],
+      "_PuppetPDCurveLightColor": [
+        0.56999993,
+        0.29999998,
+        0.83,
+        0.5
+      ],
+      "_PuppetPDCurveUVScaleSpeed": [
+        120.0,
+        12.0,
+        0.0,
+        -0.06
+      ],
+      "_PuppetPatternSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetPatternTintColor": [
+        0.4,
+        0.2,
+        0.94,
+        1.0
+      ],
+      "_PuppetPatternTintEdgeColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SilkStockingsColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_SilkStockingsDryColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_SilkStockingsWetColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VertexAnimationDirection": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_cloth_03",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_body_01_D",
+        "TextureFile": "T_actor_lastrite_body_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_BumpMap",
+        "TextureName": "T_actor_lastrite_body_01_N",
+        "TextureFile": "T_actor_lastrite_body_01_N.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_lastrite_cloth_03_RD",
+        "TextureFile": "T_actor_lastrite_cloth_03_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_EmissionMap",
+        "TextureName": "T_actor_pelica_cloth_01_E",
+        "TextureFile": "T_actor_pelica_cloth_01_E.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MetallicGlossMap",
+        "TextureName": "T_actor_lastrite_body_01_P",
+        "TextureFile": "T_actor_lastrite_body_01_P.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SpecRampMap",
+        "TextureName": "T_actor_common_cloth_04_RS",
+        "TextureFile": "T_actor_common_cloth_04_RS.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AOUseMGMap": 0.0,
+      "_AdditionalLightIntensity": 1.0,
+      "_Additional_Lights": 1.0,
+      "_AdvancedOption": 0.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_Anisotropy": 0.0,
+      "_AnisotropyDirection": 0.0,
+      "_AnisotropyDirectionAdditional": 0.0,
+      "_AnisotropyDirectionMain": 0.0,
+      "_AnisotropyIntensityMultiplier": 1.0,
+      "_AnisotropyOffsetAdditional": 0.0,
+      "_AnisotropyRange2": 0.0,
+      "_AnisotropyReflections": 0.0,
+      "_AnisotropyUseGeometryTangent": 1.0,
+      "_AnisotropyValue": 0.0,
+      "_AnisotropyValue2": 0.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_Blend": 0.0,
+      "_BlendMode": 0.0,
+      "_BumpScale": 1.0,
+      "_CastNoSelfShadow": 0.0,
+      "_CharDitherFade": 1.0,
+      "_CharacterHeavyShadow": 1.0,
+      "_CharacterHeavyShadowBackFaceFade": 1.0,
+      "_CharacterHeavyShadowBackFaceFadeRange": 0.2,
+      "_CharacterHeavyShadowInt": 0.52,
+      "_CharacterNprMask": 0.0,
+      "_CharacterShadowMask": 1.0,
+      "_CharacterStylizedFeature": 0.0,
+      "_ClearCoat": 0.0,
+      "_ClearCoatCustomCubemap": 0.0,
+      "_ClearCoatMask": 0.0,
+      "_ClearCoatMetallic": 0.0,
+      "_ClearCoatNormalMode": 0.0,
+      "_ClearCoatSmoothness": 0.95,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 0.0,
+      "_CustomVertexSkinningOption": 0.0,
+      "_CutOffPosY": 0.0,
+      "_Cutoff": 0.5,
+      "_DebugVATFrameIndex": 0.0,
+      "_DepthFade": 0.0,
+      "_DepthFadeSection": 0.0,
+      "_Detail": 0.0,
+      "_DetailAlbedoMapScale": 1.0,
+      "_DetailNormalMapScale": 1.0,
+      "_DiffRampAddictive": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DisableSelfShadow": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DitherScale": 1.0,
+      "_DitherSphereRadius": 0.05,
+      "_DitherSphereSmoothness": 0.2,
+      "_DitherType": 0.0,
+      "_DstBlend": 0.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 30.0,
+      "_EnableAlphaTest": 0.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableDitherSphere": 0.0,
+      "_EnableEnemyHitFlash": 0.0,
+      "_EnableOIT": 0.0,
+      "_EnableOutline": 1.0,
+      "_EnableOutlineMask": 0.0,
+      "_EnablePlanarReflection": 0.0,
+      "_EnableRealisticLighting": 0.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_EnemyFillLightOn": 0.0,
+      "_EnemyHitFlashBrightColorAdjust": 1.0,
+      "_EnemyHitFlashFresnelAffectOpacity": 1.0,
+      "_EnemyHitFlashFresnelBias": 0.0,
+      "_EnemyHitFlashFresnelColorAdjust": 1.0,
+      "_EnemyHitFlashInnerRadius": 0.0,
+      "_EnemyHitFlashNormalScale": 1.0,
+      "_EnemyHitFlashOuterRadius": 2.0,
+      "_EnvironmentReflections": 1.0,
+      "_ErosionBaseNormalInfluence": 0.1,
+      "_ErosionBaseRootColorLocation": 0.1,
+      "_ErosionBaseRootColorSmooth": 0.1,
+      "_ErosionBaseTopColorLocation": 0.7,
+      "_ErosionBaseTopColorSmooth": 0.1,
+      "_ErosionEmissiveStrength": 0.5,
+      "_ErosionMetallic": 0.5,
+      "_ErosionNormalScale": 1.0,
+      "_ErosionPatternMapTilling": 2.0,
+      "_ErosionSmoothnessBias": 0.0,
+      "_ErosionUV2Tint": 0.0,
+      "_ErosionViewBasedNoiseSpeed": 0.2,
+      "_EyeHighLight": 0.0,
+      "_EyeHighLightAngleRange": 0.01,
+      "_FBThreshold": 0.1,
+      "_FaceHighlightMap": 0.0,
+      "_FakeFresnel": 1.0,
+      "_FakeFresnelFade": 0.482,
+      "_FakeFresnelIntensity": 2.42,
+      "_FakeFresnelRange": 0.486,
+      "_FakeFresnelSection": 1.0,
+      "_FakeFresnelWithAlbedo": 0.0,
+      "_FillLightOn": 1.0,
+      "_FillLightSection": 1.0,
+      "_Flatten": 0.0,
+      "_FlattenAmbient": 0.0,
+      "_FlattenAmbientDirection": 1.0,
+      "_FlattenLightDirection": 1.0,
+      "_FogDensity": 1.0,
+      "_FurAO": 1.0,
+      "_FurColorEnable": 0.0,
+      "_FurCutoffEnd": 1.0,
+      "_FurCutoffStart": 0.0,
+      "_FurDirMapEnable": 0.0,
+      "_FurDyeEnable": 0.0,
+      "_FurDyeIntensity": 1.0,
+      "_FurEdgeFade": 0.0,
+      "_FurFlowBaseStrength": 0.005,
+      "_FurGravityStrength": 0.0,
+      "_FurLengthIntensity": 1.0,
+      "_FurNoise": 0.0,
+      "_FurSharpen": 0.0,
+      "_FurTTIntensity": 0.5,
+      "_GlossMapScale": 0.0,
+      "_Glossiness": 0.0,
+      "_GlossyReflections": 0.0,
+      "_InnerLine": 0.0,
+      "_IsChildMaterial": 0.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_Metallic": 0.0,
+      "_NPRInput": 0.0,
+      "_NoSelfShadow": 0.0,
+      "_NotSkinned": 0.0,
+      "_OcclusionStrength": 1.0,
+      "_OcclusionUV2Map": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 0.0,
+      "_OutlineColorBrightness": 0.6,
+      "_OutlineColorSaturation": 2.0,
+      "_OutlineMaxWidth": 3.0,
+      "_OutlineMinWidth": 0.196,
+      "_OutlineOffsetZ": 0.0,
+      "_OutlineTintEnable": 0.0,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.5,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_Pantyhose": 0.0,
+      "_PantyhoseAnisotropyDirection": 0.39,
+      "_PantyhoseRainWetMaskScale": 0.7,
+      "_PantyhoseSparkle": 0.0,
+      "_PantyhoseSparkleNum": 0.2,
+      "_PantyhoseSparklePow": 1.0,
+      "_PantyhoseSparkleSize": 1.0,
+      "_PantyhoseSpecularInt": 0.439,
+      "_PantyhoseSpecularValue": 0.22,
+      "_Parallax": 0.005,
+      "_ParallaxMarchNum": 3.0,
+      "_ParallaxScale": 0.5,
+      "_ParallaxUseNormal": 0.0,
+      "_PreZStencilRefOption": 36.0,
+      "_PuppetMaskLocationDown": 0.1,
+      "_PuppetMaskLocationTop": 0.5,
+      "_PuppetMaskSmooth": 0.1,
+      "_PuppetMetallic": 0.0,
+      "_PuppetPDCurveDistortPeriodSpeed": 0.5,
+      "_PuppetPDCurveDistortSpeed": 0.5,
+      "_PuppetPDCurveEdgeLocation": 0.3,
+      "_PuppetPatternMapUseRGB": 0.0,
+      "_PuppetPatternTintEdgeLocation": 1.0,
+      "_PuppetProceduralDCurveEnable": 0.0,
+      "_PuppetRoughness": 1.0,
+      "_PuppetUV2AreaMask": 0.0,
+      "_QueueOffset": 0.0,
+      "_RainEffectIntensity": 0.0,
+      "_RampCurveOffset": 1.0,
+      "_ReceiveHairShadow": 0.0,
+      "_ReceiveShadows": 1.0,
+      "_ResponsiveTransparency": 0.0,
+      "_RimLightIntensity": 1.0,
+      "_SDFLightmapSmooth": 0.01,
+      "_SDFLightmapSmoothDeadzone": 0.05,
+      "_SDFRimFalloff": 0.0,
+      "_SDFRimOffset": 0.0,
+      "_SDFRimPower": 1.0,
+      "_SDFRimScale": 1.0,
+      "_SDFSpecularOffset": 0.0,
+      "_SDFSpecularScale": 0.0,
+      "_SDFSpecularSideOffset": 0.0,
+      "_ShadowColorBrightness": 0.5,
+      "_ShadowColorInput": 0.0,
+      "_ShadowColorSaturation": 1.0,
+      "_SilkStockings": 1.0,
+      "_SilkStockingsAdvance": 0.0,
+      "_SilkStockingsAlbedoAffectType": 0.5,
+      "_SilkStockingsAnisoDirection": 0.39,
+      "_SilkStockingsMaxAffect": 0.9,
+      "_SilkStockingsMinAffect": 0.0,
+      "_SilkStockingsRainWetMaskScale": 0.0,
+      "_SilkStockingsSpecularFalloff": 0.0,
+      "_SilkStockingsSpecularInt": 0.1756,
+      "_SilkStockingsSpecularMinAtMinWetness": 1.0,
+      "_SilkStockingsSpecularValue": 0.22,
+      "_SkinnedMesh": 0.0,
+      "_Smoothness": 0.4,
+      "_SmoothnessTextureChannel": 0.0,
+      "_SpecRampIridescentMode": 0.0,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 1.0,
+      "_SpecularHighlights": 1.0,
+      "_SrcBlend": 1.0,
+      "_StencilComp": 0.0,
+      "_StencilOp": 0.0,
+      "_StencilRef": 0.0,
+      "_StencilRefOption": 4.0,
+      "_StrokeScale": 1.0,
+      "_StylisedAmbientOn": 0.0,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedPatternAlpha": 1.0,
+      "_StylizedPatternSplit": 0.5,
+      "_StylizedStrokeAlpha": 1.0,
+      "_StylizedStrokeRange": 0.65,
+      "_StylizedStrokeWidth": 0.377,
+      "_StylizedUVSet": 0.0,
+      "_Subsurface": 0.0,
+      "_SubsurfaceAmount": 1.0,
+      "_Surface": 0.0,
+      "_SurfaceType": 0.0,
+      "_TransparentChildMaterialSync": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseAnisotropy": 0.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCharacterErosion": 0.0,
+      "_UseCharacterFur": 0.0,
+      "_UseCluseterdLighting": 1.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 0.0,
+      "_UseMatcap": 0.0,
+      "_UseMetallicGlossMap": 1.0,
+      "_UseOcclusionMap": 1.0,
+      "_UseParallax": 0.0,
+      "_UsePuppet": 0.0,
+      "_UseShadowLutTex": 0.0,
+      "_UseShadowTex": 0.0,
+      "_UseSpecRampMap": 0.0,
+      "_UseUV2Color": 0.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.24,
+      "_VFXFresnelFlip": 0.0,
+      "_VFXFresnelPower": 6.5,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_VertexAnimationEnable": 0.0,
+      "_VertexAnimationExpandOnly": 0.0,
+      "_VertexAnimationFalloff": 1.0,
+      "_VertexAnimationFrequency": 0.5,
+      "_VertexAnimationIntensity": 0.0,
+      "_VertexAnimationNoiseFrequency": 0.2,
+      "_VertexAnimationNoiseIntensity": 0.5,
+      "_VertexAnimationNoiseTiling": 1.0,
+      "_VertexAnimationWaveLength": 0.0,
+      "_ViewFade": 0.0,
+      "_WetEffectIntensity": 0.0,
+      "_WetEffectWorldSpaceHeight": -1000.0,
+      "_WorkflowMode": 1.0,
+      "_ZBias": 0.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_AnisotropyColor2": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_AnisotropyColorAdditional": [
+        0.19999996,
+        0.19999996,
+        0.19999996,
+        1.0
+      ],
+      "_BaseColor": [
+        1.0,
+        0.86215687,
+        0.81,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_CharacterHeavyShadowColor": [
+        0.6033731,
+        0.6921096,
+        0.8584906,
+        1.0
+      ],
+      "_ClearCoatColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_Color": [
+        0.12156863,
+        0.13333334,
+        0.18039216,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeAddTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DepthFadeColor": [
+        0.3607843,
+        0.40392154,
+        0.4235294,
+        1.0
+      ],
+      "_DepthFadeStartPosition": [
+        0.0,
+        1.25,
+        0.0,
+        0.58
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        1.0,
+        0.7197635,
+        0.0,
+        1.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightCenter": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EnemyHitFlashFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ErosionBaseColor": [
+        0.03,
+        0.29999998,
+        0.39999998,
+        1.0
+      ],
+      "_ErosionBaseRootColor": [
+        0.09999997,
+        0.09999997,
+        0.09999997,
+        1.0
+      ],
+      "_ErosionBaseTopColor": [
+        0.75,
+        0.75,
+        0.75,
+        1.0
+      ],
+      "_ErosionPatternTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraDepthTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraRootTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_FakeFresnelColor": [
+        0.55375576,
+        0.6171334,
+        0.6415094,
+        1.0
+      ],
+      "_FurColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_HighlightMapVector": [
+        0.0,
+        -0.05,
+        0.0,
+        0.0
+      ],
+      "_MatcapColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MinColor": [
+        0.14117648,
+        0.14117648,
+        0.14117648,
+        1.0
+      ],
+      "_OutlineTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_PantyhoseColor": [
+        0.71,
+        0.67689115,
+        0.6879274,
+        1.0
+      ],
+      "_PantyhoseSparkleColor": [
+        0.75,
+        0.75,
+        0.75,
+        1.0
+      ],
+      "_ParallaxColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_PerObjectDebugData": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetBaseColor": [
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "_PuppetPDCurveBaseColor": [
+        0.38999996,
+        0.58,
+        0.7,
+        1.0
+      ],
+      "_PuppetPDCurveEdgeColor": [
+        0.45,
+        0.37999994,
+        0.73,
+        0.5
+      ],
+      "_PuppetPDCurveLightColor": [
+        0.56999993,
+        0.29999998,
+        0.83,
+        0.5
+      ],
+      "_PuppetPDCurveUVScaleSpeed": [
+        120.0,
+        12.0,
+        0.0,
+        -0.06
+      ],
+      "_PuppetPatternSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetPatternTintColor": [
+        0.4,
+        0.2,
+        0.94,
+        1.0
+      ],
+      "_PuppetPatternTintEdgeColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SDFRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_SilkStockingsColor": [
+        0.71,
+        0.67689115,
+        0.6879274,
+        1.0
+      ],
+      "_SilkStockingsDryColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_SilkStockingsWetColor": [
+        0.8886792,
+        0.9860849,
+        1.0,
+        1.0
+      ],
+      "_SpecColor": [
+        0.19999996,
+        0.19999996,
+        0.19999996,
+        1.0
+      ],
+      "_StrokeColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_StrokeNormalScaleOffset": [
+        139.0,
+        -0.46,
+        0.0,
+        1.06
+      ],
+      "_StrokeParam": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SubsurfaceColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VertexAnimationDirection": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "_VirtualLight": [
+        0.0,
+        0.707,
+        0.707,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_cloth_04",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_cloth_01_D",
+        "TextureFile": "T_actor_lastrite_cloth_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_BumpMap",
+        "TextureName": "T_actor_lastrite_cloth_01_N",
+        "TextureFile": "T_actor_lastrite_cloth_01_N.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_cloth_04_RD",
+        "TextureFile": "T_actor_common_cloth_04_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_EmissionMap",
+        "TextureName": "T_actor_lastrite_cloth_01_E",
+        "TextureFile": "T_actor_lastrite_cloth_01_E.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MetallicGlossMap",
+        "TextureName": "T_actor_lastrite_cloth_01_P",
+        "TextureFile": "T_actor_lastrite_cloth_01_P.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SpecRampMap",
+        "TextureName": "T_actor_lastrite_cloth_01_RS",
+        "TextureFile": "T_actor_lastrite_cloth_01_RS.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 1.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AnisotropyDirectionAdditional": 0.0,
+      "_AnisotropyDirectionMain": 0.0,
+      "_AnisotropyIntensityMultiplier": 1.0,
+      "_AnisotropyOffsetAdditional": 0.0,
+      "_AnisotropyUseGeometryTangent": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 4.0,
+      "_BumpScale": 1.0,
+      "_ClearCoat": 0.0,
+      "_ClearCoatMetallic": 0.0,
+      "_ClearCoatNormalMode": 0.0,
+      "_ClearCoatSmoothness": 0.95,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 0.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DisableSelfShadow": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DitherSphereRadius": 0.05,
+      "_DitherSphereSmoothness": 0.2,
+      "_DstBlend": 0.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 20.0,
+      "_EnableAlphaTest": 1.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableDitherSphere": 0.0,
+      "_EnableEnemyHitFlash": 0.0,
+      "_EnableOIT": 0.0,
+      "_EnableOutline": 1.0,
+      "_EnableOutlineMask": 0.0,
+      "_EnablePlanarReflection": 0.0,
+      "_EnableRealisticLighting": 0.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_EnemyHitFlashBrightColorAdjust": 1.0,
+      "_EnemyHitFlashFresnelAffectOpacity": 1.0,
+      "_EnemyHitFlashFresnelBias": 0.0,
+      "_EnemyHitFlashFresnelColorAdjust": 1.0,
+      "_EnemyHitFlashInnerRadius": 0.0,
+      "_EnemyHitFlashNormalScale": 1.0,
+      "_EnemyHitFlashOuterRadius": 2.0,
+      "_ErosionBaseRootColorLocation": 0.1,
+      "_ErosionBaseRootColorSmooth": 0.1,
+      "_ErosionBaseTopColorLocation": 0.7,
+      "_ErosionBaseTopColorSmooth": 0.1,
+      "_ErosionMetallic": 0.5,
+      "_ErosionNormalScale": 1.0,
+      "_ErosionSmoothnessBias": 0.0,
+      "_ErosionUV2Tint": 0.0,
+      "_FurAO": 1.0,
+      "_FurColorEnable": 0.0,
+      "_FurCutoffEnd": 1.0,
+      "_FurCutoffStart": 0.0,
+      "_FurDirMapEnable": 0.0,
+      "_FurDyeEnable": 0.0,
+      "_FurDyeIntensity": 1.0,
+      "_FurEdgeFade": 0.0,
+      "_FurFlowBaseStrength": 0.005,
+      "_FurGravityStrength": 0.0,
+      "_FurLengthIntensity": 1.0,
+      "_FurNoise": 0.0,
+      "_FurSharpen": 0.0,
+      "_FurTTIntensity": 0.5,
+      "_IsChildMaterial": 0.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_Metallic": 0.0,
+      "_NPRInput": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 1.0,
+      "_OutlineColorBrightness": 0.35,
+      "_OutlineColorSaturation": 1.5,
+      "_OutlineOffsetZ": 0.02,
+      "_OutlineTintEnable": 0.0,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.6,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_Pantyhose": 0.0,
+      "_PantyhoseAnisotropyDirection": 0.0,
+      "_PantyhoseSpecularInt": 0.0,
+      "_PantyhoseSpecularValue": 0.0,
+      "_ParallaxMarchNum": 3.0,
+      "_ParallaxScale": 0.5,
+      "_ParallaxUseNormal": 0.0,
+      "_PreZStencilRefOption": 36.0,
+      "_PuppetMaskLocationDown": 0.1,
+      "_PuppetMaskLocationTop": 0.5,
+      "_PuppetMaskSmooth": 0.1,
+      "_PuppetMetallic": 0.0,
+      "_PuppetPDCurveDistortPeriodSpeed": 0.5,
+      "_PuppetPDCurveDistortSpeed": 0.5,
+      "_PuppetPDCurveEdgeLocation": 0.3,
+      "_PuppetPatternMapUseRGB": 0.0,
+      "_PuppetPatternTintEdgeLocation": 1.0,
+      "_PuppetProceduralDCurveEnable": 0.0,
+      "_PuppetRoughness": 1.0,
+      "_PuppetUV2AreaMask": 0.0,
+      "_QueueOffset": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.5,
+      "_ShadowColorInput": 0.0,
+      "_ShadowColorSaturation": 1.0,
+      "_SilkStockings": 0.0,
+      "_SilkStockingsAdvance": 0.0,
+      "_SilkStockingsAlbedoAffectType": 0.5,
+      "_SilkStockingsAnisoDirection": 0.0,
+      "_SilkStockingsMaxAffect": 0.9,
+      "_SilkStockingsMinAffect": 0.05,
+      "_SilkStockingsRainWetMaskScale": 0.7,
+      "_SilkStockingsSpecularFalloff": 0.8,
+      "_SilkStockingsSpecularInt": 5.0,
+      "_SilkStockingsSpecularMinAtMinWetness": 0.0,
+      "_SilkStockingsSpecularValue": 2.0,
+      "_Smoothness": 0.5,
+      "_SpecRampIridescentMode": 0.0,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 1.0,
+      "_SrcBlend": 1.0,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedUVSet": 0.0,
+      "_SurfaceType": 0.0,
+      "_TransparentChildMaterialSync": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseAnisotropy": 0.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCharacterErosion": 0.0,
+      "_UseCharacterFur": 0.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 1.0,
+      "_UseMatcap": 0.0,
+      "_UseMetallicGlossMap": 1.0,
+      "_UseParallax": 0.0,
+      "_UsePuppet": 0.0,
+      "_UseShadowLutTex": 0.0,
+      "_UseSpecRampMap": 1.0,
+      "_UseUV2Color": 0.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.0,
+      "_VFXFresnelFlip": 0.001,
+      "_VFXFresnelPower": 1.0,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_VertexAnimationEnable": 0.0,
+      "_VertexAnimationExpandOnly": 0.0,
+      "_VertexAnimationFalloff": 1.0,
+      "_VertexAnimationFrequency": 0.5,
+      "_VertexAnimationIntensity": 0.1,
+      "_VertexAnimationNoiseFrequency": 0.2,
+      "_VertexAnimationNoiseIntensity": 0.5,
+      "_VertexAnimationNoiseTiling": 1.0,
+      "_VertexAnimationWaveLength": 0.0,
+      "_ViewFade": 0.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_AnisotropyColorAdditional": [
+        0.19999996,
+        0.19999996,
+        0.19999996,
+        1.0
+      ],
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_ClearCoatColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeAddTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.8352941,
+        0.4392157,
+        0.48441976,
+        1.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightCenter": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EnemyHitFlashFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ErosionBaseColor": [
+        0.03,
+        0.29999998,
+        0.39999998,
+        1.0
+      ],
+      "_ErosionBaseRootColor": [
+        0.09999997,
+        0.09999997,
+        0.09999997,
+        1.0
+      ],
+      "_ErosionBaseTopColor": [
+        0.75,
+        0.75,
+        0.75,
+        1.0
+      ],
+      "_ErosionPatternTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraDepthTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraRootTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_FurColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MatcapColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_OutlineTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_PantyhoseColor": [
+        1.0,
+        1.0,
+        1.0,
+        0.5
+      ],
+      "_ParallaxColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_PuppetBaseColor": [
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "_PuppetPDCurveBaseColor": [
+        0.38999996,
+        0.58,
+        0.7,
+        1.0
+      ],
+      "_PuppetPDCurveEdgeColor": [
+        0.45,
+        0.37999994,
+        0.73,
+        0.5
+      ],
+      "_PuppetPDCurveLightColor": [
+        0.56999993,
+        0.29999998,
+        0.83,
+        0.5
+      ],
+      "_PuppetPDCurveUVScaleSpeed": [
+        120.0,
+        12.0,
+        0.0,
+        -0.06
+      ],
+      "_PuppetPatternSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetPatternTintColor": [
+        0.4,
+        0.2,
+        0.94,
+        1.0
+      ],
+      "_PuppetPatternTintEdgeColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SilkStockingsColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_SilkStockingsDryColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_SilkStockingsWetColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VertexAnimationDirection": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_cloth_05",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_cloth_01_D",
+        "TextureFile": "T_actor_lastrite_cloth_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_BumpMap",
+        "TextureName": "T_actor_lastrite_cloth_01_N",
+        "TextureFile": "T_actor_lastrite_cloth_01_N.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_ClearCoatMask",
+        "TextureName": "T_wpn_misc_0011_01_M",
+        "TextureFile": "T_wpn_misc_0011_01_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_EmissionMap",
+        "TextureName": "T_actor_lastrite_cloth_01_E",
+        "TextureFile": "T_actor_lastrite_cloth_01_E.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MetallicGlossMap",
+        "TextureName": "T_actor_lastrite_cloth_01_P",
+        "TextureFile": "T_actor_lastrite_cloth_01_P.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_ParallaxTex",
+        "TextureName": "T_fx_flow_156_M",
+        "TextureFile": "T_fx_flow_156_M.png",
+        "Scale": [
+          4.0,
+          4.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 1.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AnisotropyDirectionAdditional": 0.0,
+      "_AnisotropyDirectionMain": 0.0,
+      "_AnisotropyIntensityMultiplier": 1.0,
+      "_AnisotropyOffsetAdditional": 0.0,
+      "_AnisotropyUseGeometryTangent": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 0.0,
+      "_BumpScale": 1.0,
+      "_ClearCoat": 0.0,
+      "_ClearCoatMetallic": 0.0,
+      "_ClearCoatNormalMode": 0.0,
+      "_ClearCoatSmoothness": 0.95,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DisableSelfShadow": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DitherSphereRadius": 0.05,
+      "_DitherSphereSmoothness": 0.2,
+      "_DstBlend": 0.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 1.7,
+      "_EnableAlphaTest": 0.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableDitherSphere": 0.0,
+      "_EnableEnemyHitFlash": 0.0,
+      "_EnableOIT": 0.0,
+      "_EnableOutline": 0.0,
+      "_EnableOutlineMask": 0.0,
+      "_EnablePlanarReflection": 0.0,
+      "_EnableRealisticLighting": 0.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_EnemyHitFlashBrightColorAdjust": 1.0,
+      "_EnemyHitFlashFresnelAffectOpacity": 1.0,
+      "_EnemyHitFlashFresnelBias": 0.0,
+      "_EnemyHitFlashFresnelColorAdjust": 1.0,
+      "_EnemyHitFlashInnerRadius": 0.0,
+      "_EnemyHitFlashNormalScale": 1.0,
+      "_EnemyHitFlashOuterRadius": 2.0,
+      "_ErosionBaseRootColorLocation": 0.1,
+      "_ErosionBaseRootColorSmooth": 0.1,
+      "_ErosionBaseTopColorLocation": 0.7,
+      "_ErosionBaseTopColorSmooth": 0.1,
+      "_ErosionMetallic": 0.5,
+      "_ErosionNormalScale": 1.0,
+      "_ErosionSmoothnessBias": 0.0,
+      "_ErosionUV2Tint": 0.0,
+      "_FurAO": 1.0,
+      "_FurColorEnable": 0.0,
+      "_FurCutoffEnd": 1.0,
+      "_FurCutoffStart": 0.0,
+      "_FurDirMapEnable": 0.0,
+      "_FurDyeEnable": 0.0,
+      "_FurDyeIntensity": 1.0,
+      "_FurEdgeFade": 0.0,
+      "_FurFlowBaseStrength": 0.005,
+      "_FurGravityStrength": 0.0,
+      "_FurLengthIntensity": 1.0,
+      "_FurNoise": 0.0,
+      "_FurSharpen": 0.0,
+      "_FurTTIntensity": 0.5,
+      "_IsChildMaterial": 0.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_Metallic": 0.0,
+      "_NPRInput": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 1.0,
+      "_OutlineColorBrightness": 0.5,
+      "_OutlineColorSaturation": 1.5,
+      "_OutlineOffsetZ": 0.0,
+      "_OutlineTintEnable": 0.0,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.5,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_Pantyhose": 0.0,
+      "_PantyhoseAnisotropyDirection": 0.0,
+      "_PantyhoseSpecularInt": 0.0,
+      "_PantyhoseSpecularValue": 0.0,
+      "_ParallaxMarchNum": 2.0,
+      "_ParallaxScale": 0.29,
+      "_ParallaxUseNormal": 0.0,
+      "_PreZStencilRefOption": 36.0,
+      "_PuppetMaskLocationDown": 0.1,
+      "_PuppetMaskLocationTop": 0.5,
+      "_PuppetMaskSmooth": 0.1,
+      "_PuppetMetallic": 0.0,
+      "_PuppetPDCurveDistortPeriodSpeed": 0.5,
+      "_PuppetPDCurveDistortSpeed": 0.5,
+      "_PuppetPDCurveEdgeLocation": 0.3,
+      "_PuppetPatternMapUseRGB": 0.0,
+      "_PuppetPatternTintEdgeLocation": 1.0,
+      "_PuppetProceduralDCurveEnable": 0.0,
+      "_PuppetRoughness": 1.0,
+      "_PuppetUV2AreaMask": 0.0,
+      "_QueueOffset": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.5,
+      "_ShadowColorInput": 0.0,
+      "_ShadowColorSaturation": 1.0,
+      "_SilkStockings": 0.0,
+      "_SilkStockingsAdvance": 0.0,
+      "_SilkStockingsAlbedoAffectType": 0.5,
+      "_SilkStockingsAnisoDirection": 0.0,
+      "_SilkStockingsMaxAffect": 0.9,
+      "_SilkStockingsMinAffect": 0.05,
+      "_SilkStockingsRainWetMaskScale": 0.7,
+      "_SilkStockingsSpecularFalloff": 0.8,
+      "_SilkStockingsSpecularInt": 5.0,
+      "_SilkStockingsSpecularMinAtMinWetness": 0.0,
+      "_SilkStockingsSpecularValue": 2.0,
+      "_Smoothness": 0.5,
+      "_SpecRampIridescentMode": 0.0,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 1.0,
+      "_SrcBlend": 1.0,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedUVSet": 0.0,
+      "_SurfaceType": 0.0,
+      "_TransparentChildMaterialSync": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseAnisotropy": 0.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCharacterErosion": 0.0,
+      "_UseCharacterFur": 0.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 0.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 1.0,
+      "_UseMatcap": 0.0,
+      "_UseMetallicGlossMap": 1.0,
+      "_UseParallax": 1.0,
+      "_UsePuppet": 0.0,
+      "_UseShadowLutTex": 0.0,
+      "_UseSpecRampMap": 0.0,
+      "_UseUV2Color": 0.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.0,
+      "_VFXFresnelFlip": 0.001,
+      "_VFXFresnelPower": 1.0,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_VertexAnimationEnable": 0.0,
+      "_VertexAnimationExpandOnly": 0.0,
+      "_VertexAnimationFalloff": 1.0,
+      "_VertexAnimationFrequency": 0.5,
+      "_VertexAnimationIntensity": 0.1,
+      "_VertexAnimationNoiseFrequency": 0.2,
+      "_VertexAnimationNoiseIntensity": 0.5,
+      "_VertexAnimationNoiseTiling": 1.0,
+      "_VertexAnimationWaveLength": 0.0,
+      "_ViewFade": 0.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_AnisotropyColorAdditional": [
+        0.19999996,
+        0.19999996,
+        0.19999996,
+        1.0
+      ],
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_ClearCoatColor": [
+        0.3947312,
+        0.4707725,
+        0.5943396,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeAddTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CustomizeBaseTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.9254902,
+        0.7372549,
+        0.8890603,
+        0.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightCenter": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EnemyHitFlashBrightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EnemyHitFlashFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ErosionBaseColor": [
+        0.03,
+        0.29999998,
+        0.39999998,
+        1.0
+      ],
+      "_ErosionBaseRootColor": [
+        0.09999997,
+        0.09999997,
+        0.09999997,
+        1.0
+      ],
+      "_ErosionBaseTopColor": [
+        0.75,
+        0.75,
+        0.75,
+        1.0
+      ],
+      "_ErosionPatternTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraDepthTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ExtraRootTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_FurColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MatcapColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_OutlineTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_PantyhoseColor": [
+        0.35999998,
+        0.16999996,
+        0.15999997,
+        0.5
+      ],
+      "_ParallaxColor": [
+        1.7777234,
+        1.4439417,
+        2.180311,
+        1.0
+      ],
+      "_PuppetBaseColor": [
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "_PuppetPDCurveBaseColor": [
+        0.38999996,
+        0.58,
+        0.7,
+        1.0
+      ],
+      "_PuppetPDCurveEdgeColor": [
+        0.45,
+        0.37999994,
+        0.73,
+        0.5
+      ],
+      "_PuppetPDCurveLightColor": [
+        0.56999993,
+        0.29999998,
+        0.83,
+        0.5
+      ],
+      "_PuppetPDCurveUVScaleSpeed": [
+        120.0,
+        12.0,
+        0.0,
+        -0.06
+      ],
+      "_PuppetPatternSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetPatternTintColor": [
+        0.4,
+        0.2,
+        0.94,
+        1.0
+      ],
+      "_PuppetPatternTintEdgeColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SilkStockingsColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_SilkStockingsDryColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_SilkStockingsWetColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VertexAnimationDirection": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_face_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_face_01_D",
+        "TextureFile": "T_actor_lastrite_face_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_BumpMap",
+        "TextureName": "T_actor_lastrite_face_01_N",
+        "TextureFile": "T_actor_lastrite_face_01_N.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_face_01_RD",
+        "TextureFile": "T_actor_common_face_01_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_EmissionMap",
+        "TextureName": "common_deco_white",
+        "TextureFile": "common_deco_white.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_EmotionMap",
+        "TextureName": "T_actor_common_female_emotion_atlas_01_D",
+        "TextureFile": "T_actor_common_female_emotion_atlas_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_HighlightMap",
+        "TextureName": "T_actor_common_face_02_hl_M",
+        "TextureFile": "T_actor_common_face_02_hl_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_OutlineMask",
+        "TextureName": "T_actor_common_female_face_01_ST",
+        "TextureFile": "T_actor_common_female_face_01_ST.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SDFLightmap",
+        "TextureName": "T_actor_common_female_face_01_SDF",
+        "TextureFile": "T_actor_common_female_face_01_SDF.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SDFMask",
+        "TextureName": "T_actor_common_female_face_01_cm_M",
+        "TextureFile": "T_actor_common_female_face_01_cm_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_ShadowLutTex",
+        "TextureName": "T_actor_common_femaleskincolor01_lut_D",
+        "TextureFile": "T_actor_common_femaleskincolor01_lut_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 0.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 0.0,
+      "_BumpScale": 1.0,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DstBlend": 0.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 1.0,
+      "_EmotionBlend": 0.0,
+      "_EmotionIndex": 0.0,
+      "_EnableAlphaTest": 0.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableOutline": 1.0,
+      "_EnableOutlineMask": 1.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_FaceDecalBrightnessMask": 0.0,
+      "_FaceDecalCenterX": 0.0,
+      "_FaceDecalCenterY": 0.0,
+      "_FaceDecalInvertX": 0.0,
+      "_FaceDecalInvertY": 0.0,
+      "_FaceDecalMirrorMode": 0.0,
+      "_FaceDecalMirrorSplit": 0.5,
+      "_FaceDecalRotation": 0.0,
+      "_FaceDecalSize": 0.2,
+      "_FaceHighlightMap": 1.0,
+      "_FaceRimOffScale": 1.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_Metallic": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 1.0,
+      "_OutlineColorBrightness": 0.3,
+      "_OutlineColorSaturation": 2.0,
+      "_OutlineOffsetZ": 0.3,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.5,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_PuppetMaskLocationDown": 0.1,
+      "_PuppetMaskLocationTop": 0.5,
+      "_PuppetMaskSmooth": 0.1,
+      "_PuppetMetallic": 0.0,
+      "_PuppetPDCurveDistortPeriodSpeed": 0.5,
+      "_PuppetPDCurveDistortSpeed": 0.5,
+      "_PuppetPDCurveEdgeLocation": 0.3,
+      "_PuppetPatternMapUseRGB": 0.0,
+      "_PuppetPatternTintEdgeLocation": 1.0,
+      "_PuppetProceduralDCurveEnable": 0.0,
+      "_PuppetRoughness": 1.0,
+      "_PuppetUV2AreaMask": 0.0,
+      "_QueueOffset": 0.0,
+      "_RainEffectIntensity": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.55,
+      "_ShadowColorInput": 1.0,
+      "_ShadowColorSaturation": 1.4,
+      "_SkinRimOff": 1.0,
+      "_SkinRimOffScale": 0.4,
+      "_Smoothness": 1.0,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 0.0,
+      "_SrcBlend": 1.0,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedUVSet": 0.0,
+      "_SurfaceType": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 0.0,
+      "_UseEmotionMap": 1.0,
+      "_UsePuppet": 0.0,
+      "_UseSDFLightmap": 1.0,
+      "_UseShadowLutTex": 1.0,
+      "_UseSpecRampMap": 0.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.0,
+      "_VFXFresnelFlip": 0.001,
+      "_VFXFresnelPower": 1.0,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_WetEffectIntensity": 0.0,
+      "_WetEffectWorldSpaceHeight": -1000.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_FaceDecalTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_HighlightMapVector": [
+        0.015,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetBaseColor": [
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ],
+      "_PuppetPDCurveBaseColor": [
+        0.38999996,
+        0.58,
+        0.7,
+        1.0
+      ],
+      "_PuppetPDCurveEdgeColor": [
+        0.45,
+        0.37999994,
+        0.73,
+        0.5
+      ],
+      "_PuppetPDCurveLightColor": [
+        0.56999993,
+        0.29999998,
+        0.83,
+        0.5
+      ],
+      "_PuppetPDCurveUVScaleSpeed": [
+        120.0,
+        12.0,
+        0.0,
+        -0.06
+      ],
+      "_PuppetPatternSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_PuppetPatternTintColor": [
+        0.4,
+        0.2,
+        0.94,
+        1.0
+      ],
+      "_PuppetPatternTintEdgeColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_SDFRimColor": [
+        0.69803923,
+        0.51318944,
+        0.49411765,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_hair_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_hair_01_D",
+        "TextureFile": "T_actor_lastrite_hair_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_hair_01_RD",
+        "TextureFile": "T_actor_common_hair_01_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_HairBrowMask",
+        "TextureName": "T_actor_lastrite_hair_01_sw_M",
+        "TextureFile": "T_actor_lastrite_hair_01_sw_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_LineMap",
+        "TextureName": "T_actor_common_hairline_03_M",
+        "TextureFile": "T_actor_common_hairline_03_M.png",
+        "Scale": [
+          13.0,
+          1.0
+        ],
+        "Offset": [
+          -0.4,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MetallicGlossMap",
+        "TextureName": "T_actor_lastrite_hair_01_P",
+        "TextureFile": "T_actor_lastrite_hair_01_P.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_OutlineMask",
+        "TextureName": "T_actor_lastrite_hair_01_ST",
+        "TextureFile": "T_actor_lastrite_hair_01_ST.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SpecRampMap",
+        "TextureName": "T_actor_lastrite_hair_01_RS",
+        "TextureFile": "T_actor_lastrite_hair_01_RS.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_SplitNormalMap",
+        "TextureName": "T_actor_lastrite_hair_01_HN",
+        "TextureFile": "T_actor_lastrite_hair_01_HN.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_StrokeMap",
+        "TextureName": "T_actor_common_hairst_01_ST",
+        "TextureFile": "T_actor_common_hairst_01_ST.png",
+        "Scale": [
+          9.21,
+          0.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 1.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_Anisotropy": 1.0,
+      "_AnisotropyDirX": 0.0,
+      "_AnisotropyEdgeFade": 5.0,
+      "_AnisotropyIntensity": 1.7,
+      "_AnisotropyRange2": -1.0,
+      "_AnisotropyValue": 0.54,
+      "_AnisotropyValue2": 0.759,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 0.0,
+      "_BumpScale": 1.0,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DisableRainEffectOnMaterial": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DrawUnderBrow": 1.0,
+      "_DstBlend": 0.0,
+      "_EmissionAlphaBrightBreath": 0.0,
+      "_EmissionAlphaBrightBreathScaleMax": 1.0,
+      "_EmissionAlphaBrightBreathScaleMin": 0.5,
+      "_EmissionAlphaBrightBreathSpeed": 1.0,
+      "_EmissionBrightness": 1.0,
+      "_EnableAlphaTest": 0.0,
+      "_EnableCharacterVFX": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableOutline": 1.0,
+      "_EnableOutlineMask": 1.0,
+      "_EnableStylizedFresnel": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_HairBrowMaskThreshold": 0.5,
+      "_HairStencilRef": 36.0,
+      "_IsChildMaterial": 0.0,
+      "_LineAmount": 300.0,
+      "_LineIntensity": 0.23,
+      "_LineRange": 0.8,
+      "_LineSaturation": 1.5,
+      "_LineValue": 0.548,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_Metallic": 0.0,
+      "_Outline": 0.0,
+      "_OutlineAverageNormal": 1.0,
+      "_OutlineColorBrightness": 0.4,
+      "_OutlineColorSaturation": 2.0,
+      "_OutlineOffsetZ": 0.0,
+      "_OutlineTransparent": 0.0,
+      "_OutlineWidth": 0.5,
+      "_OutlineZTest": 4.0,
+      "_PBRInput": 0.0,
+      "_QueueOffset": 15.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.55,
+      "_ShadowColorInput": 1.0,
+      "_ShadowColorSaturation": 1.1,
+      "_Smoothness": 1.0,
+      "_SpecBumpScale": 1.0,
+      "_SpecialDissolveScheduleOffset": 0.0,
+      "_Specular": 1.0,
+      "_SpecularLine": 1.0,
+      "_SrcBlend": 1.0,
+      "_StrokeOn": 0.0,
+      "_StrokeScale": 0.2,
+      "_StylizedFresnelAmount": 2.0,
+      "_StylizedFresnelBias": 0.0,
+      "_StylizedFresnelHardness": 0.0,
+      "_StylizedFresnelInvert": 0.0,
+      "_StylizedFresnelNoiseSpeed": 0.0,
+      "_StylizedFresnelNoiseUseColor": 0.0,
+      "_StylizedFresnelPow": 2.0,
+      "_StylizedFresnelShadow": 1.0,
+      "_StylizedFresnelUseNormalMap": 0.0,
+      "_StylizedNoiseBiasScale": 0.0,
+      "_StylizedNoiseContrast": 1.0,
+      "_StylizedUVSet": 0.0,
+      "_SurfaceType": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 15.0,
+      "_UseBlendUVSet": 0.0,
+      "_UseBumpMap": 1.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 0.0,
+      "_UseLineMap": 1.0,
+      "_UseMatcap": 0.0,
+      "_UseMetallicGlossMap": 1.0,
+      "_UseShadowLutTex": 0.0,
+      "_UseSpecBumpMap": 1.0,
+      "_UseSpecRampMap": 1.0,
+      "_UseVATMap": 0.0,
+      "_UseVFXMainTexAsAlpha": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_VFXAlphaAffectTotalMat": 0.0,
+      "_VFXBlendUVSet": 0.0,
+      "_VFXColorAlpha": 1.0,
+      "_VFXColorIntensity": 1.0,
+      "_VFXFresnelAffectOpacity": 1.0,
+      "_VFXFresnelBias": 0.0,
+      "_VFXFresnelFlip": 0.001,
+      "_VFXFresnelPower": 1.0,
+      "_VFXFresnelUseNormalMap": 0.0,
+      "_VFXMainUVSet": 0.0,
+      "_VFXScreenUVUseDepth": 1.0,
+      "_VFXSpecialBlendTexRForDisturb": 1.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_AnisotropyColor2": [
+        0.0,
+        0.26315042,
+        0.472,
+        1.0
+      ],
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_BaseMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_EmissionMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_HairAddTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_HairBaseTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MatcapColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_StylizedFresnelColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_VFXBlendTint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXFresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_VFXSpecialParam": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_actor_lastrite_iris_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_lastrite_iris_01_D",
+        "TextureFile": "T_actor_lastrite_iris_01_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DiffRampMap",
+        "TextureName": "T_actor_common_body_01_RD",
+        "TextureFile": "T_actor_common_body_01_RD.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MatcapTex",
+        "TextureName": "T_actor_common_matcap_09_D",
+        "TextureFile": "T_actor_common_matcap_09_D.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_AdvancedOption": 0.0,
+      "_Albedo": 0.0,
+      "_AlphaClip": 0.0,
+      "_AlphaClipThreshold": 0.5,
+      "_AlphaDstBlend": 0.0,
+      "_AlphaPremultiply": 0.0,
+      "_AlphaSrcBlend": 1.0,
+      "_AvatarCustomizeEnable": 0.0,
+      "_BackFaceNormalFlip": 0.0,
+      "_BlendMode": 0.0,
+      "_ColorAdjustmentBrightness": 1.0,
+      "_ColorAdjustmentContrast": 1.0,
+      "_ColorAdjustmentRimIntensity": 4.0,
+      "_ColorAdjustmentRimWidth": 0.35,
+      "_ColorAdjustmentSaturation": 1.0,
+      "_Cull": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DebugVATFrameIndex": 0.0,
+      "_DissolveEdgeSharp": 0.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DstBlend": 0.0,
+      "_EmissionBrightness": 1.0,
+      "_EnableAlphaTest": 0.0,
+      "_EnableDither": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_EyeHighLight": 1.0,
+      "_MVDstBlend": 0.0,
+      "_MVSrcBlend": 1.0,
+      "_MatcapNormalScale": 1.0,
+      "_Metallic": 0.0,
+      "_NPRInput": 0.0,
+      "_PBRInput": 0.0,
+      "_ParallaxScale": 0.1,
+      "_PreZStencilRefOption": 52.0,
+      "_QueueOffset": 0.0,
+      "_ResponsiveTransparency": 0.0,
+      "_ShadowColorBrightness": 0.55,
+      "_ShadowColorInput": 1.0,
+      "_ShadowColorSaturation": 1.0,
+      "_Smoothness": 0.0,
+      "_Specular": 0.0,
+      "_SrcBlend": 1.0,
+      "_SurfaceType": 0.0,
+      "_TransparentDepthWrite": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseCutOff": 0.0,
+      "_UseDiffRampMap": 1.0,
+      "_UseDissolve": 0.0,
+      "_UseEmission": 0.0,
+      "_UseMatcap": 1.0,
+      "_UseShadowLutTex": 0.0,
+      "_UseVATMap": 0.0,
+      "_VATFrameIndex": 0.0,
+      "_ZTest": 3.0,
+      "_ZWrite": 1.0,
+      "_characterRenderQueue": 2000.0
+    },
+    "Colors": {
+      "_BaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "_ColorAdjustmentRimColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EmissionColor": [
+        0.0,
+        0.03773582,
+        0.03142619,
+        1.0
+      ],
+      "_EyeHighLightColor": [
+        1.7207954,
+        1.7207954,
+        1.7207954,
+        1.0
+      ],
+      "_EyeScatteringColor": [
+        2.9960785,
+        2.2222059,
+        0.9098039,
+        1.0
+      ],
+      "_EyeTintColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_MatcapColor": [
+        0.0,
+        0.89411765,
+        2.9960785,
+        0.9490196
+      ]
+    }
+  },
+  {
+    "Name": "M_eyewhiteshadow_common_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_common_eyeshadow_01_M",
+        "TextureFile": "T_actor_common_eyeshadow_01_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_DisableDrawUnderHair": 1.0,
+      "_EnableDither": 0.0,
+      "_EnablePreDepthPass": 0.0,
+      "_EnableSceneDepthClip": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_SceneDepthClipThreshold": 0.12,
+      "_ShadowAngleRange": 0.0,
+      "_ShadowOverIris": 4.0,
+      "_UseGrayAsAlpha": 1.0
+    },
+    "Colors": {
+      "_BaseColor": [
+        0.35,
+        0.33016667,
+        0.32025,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_fx_lastrite_toppotential_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BlendTex",
+        "TextureName": "T_fx_flow_306_M",
+        "TextureFile": "T_fx_flow_306_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_DisturbTex1",
+        "TextureName": "T_fx_flow_01_M",
+        "TextureFile": "T_fx_flow_01_M.png",
+        "Scale": [
+          2.0,
+          2.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MainTex",
+        "TextureName": "T_fx_flow_408_2_M",
+        "TextureFile": "T_fx_flow_408_2_M.png",
+        "Scale": [
+          4.0,
+          1.5
+        ],
+        "Offset": [
+          0.48,
+          0.0
+        ]
+      },
+      {
+        "Property": "_MaskTex",
+        "TextureName": "T_fx_mask_118_c_M",
+        "TextureFile": "T_fx_mask_118_c_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          -0.36
+        ]
+      }
+    ],
+    "Floats": {
+      "_AlphaDstBlend": 10.0,
+      "_AlphaSrcBlend": 1.0,
+      "_BaseProperties": 0.0,
+      "_Bi_Disturb": 0.0,
+      "_Bi_Offset": 0.0,
+      "_BlendMode": 0.0,
+      "_BlendTexMipmapBias": 0.0,
+      "_BlendTexUVRotate": 0.0,
+      "_BlendTexUseDisturb": 1.0,
+      "_BlendUVSet": 0.0,
+      "_ColorMask": 15.0,
+      "_CullMode": 2.0,
+      "_CutOffPosY": 0.0,
+      "_DisableParticleInstanceColor": 1.0,
+      "_DisableVertColor": 1.0,
+      "_DisableZTest": 0.0,
+      "_DissolveEdgeSharp": 1.0,
+      "_DissolveEmissiveEdge": 0.0,
+      "_DissolveScheduleOffset": 0.0,
+      "_DissolveUVSet": 0.0,
+      "_DissolveUseViewUV": 0.0,
+      "_DisturbTex1Normal": 0.0,
+      "_DisturbUIntensity1": 0.5,
+      "_DisturbUVRotate1": 0.0,
+      "_DisturbUVSet1": 0.0,
+      "_DisturbVIntensity1": -0.17,
+      "_DstBlend": 10.0,
+      "_EdgeColorMode": 0.0,
+      "_EdgeDistance": 0.001,
+      "_EdgeDistanceOffset": 0.001,
+      "_EnableNormalMap": 0.0,
+      "_EnableTransparentMV": 0.0,
+      "_ExpIntensity": 36.0,
+      "_ExpThreshold": 0.0,
+      "_FresnelAffectOpacity": 1.0,
+      "_FresnelBias": 0.0,
+      "_FresnelFlip": 0.001,
+      "_FresnelPower": 1.0,
+      "_HeightColorGradientAffectAlpha": 0.0,
+      "_HeightColorGradientAffectAlpha2": 0.0,
+      "_HeightColorGradientAffectColor": 1.0,
+      "_HeightColorGradientAffectColor2": 0.0,
+      "_HeightColorGradientInvert": 0.0,
+      "_HeightColorGradientInvert2": 0.0,
+      "_HeightColorGradientLocationDown": 1.42,
+      "_HeightColorGradientLocationDown2": -10.0,
+      "_HeightColorGradientLocationTop": 100.0,
+      "_HeightColorGradientLocationTop2": 0.3,
+      "_HeightColorGradientSmooth": 0.78,
+      "_HeightColorGradientSmooth2": 0.3,
+      "_IgnorePostExposure": 0.0,
+      "_InParticle": 0.0,
+      "_LocalPivortSpace": 0.0,
+      "_LocalPosUseBindPosePosition": 0.0,
+      "_MVDstColorBlend": 6.0,
+      "_MVSrcColorBlend": 3.0,
+      "_MainTexProperties": 0.0,
+      "_MainTexUVRotate": 0.0,
+      "_MainTexUseDisturb": 0.0,
+      "_MainTexUseFlowmap": 0.0,
+      "_MainUVSet": 0.0,
+      "_MaskTexUVRotate": 180.0,
+      "_MaskTexUseDisturb": 0.0,
+      "_MaskUVSet": 0.0,
+      "_NearCameraFadeDistanceEnd": 10.0,
+      "_NearCameraFadeDistanceEnd2": 100.0,
+      "_NearCameraFadeDistanceStart": 0.001,
+      "_NearCameraFadeDistanceStart2": 120.0,
+      "_NormalMapUVRotate": 0.0,
+      "_NormalMapUVSet": 0.0,
+      "_NormalScale": 1.0,
+      "_OffsetIntensity": 0.0,
+      "_OffsetMaskPower": 0.0,
+      "_OffsetSwitchDir": 0.0,
+      "_OffsetUVSet": 0.0,
+      "_ProcedureAlpha": 1.0,
+      "_RenderTransparentAfterDOF": 0.0,
+      "_Responsive": 1.0,
+      "_ScreenUVUseDepth": 1.0,
+      "_SoftBias": 0.0,
+      "_SoftDistance": 0.001,
+      "_SrcBlend": 1.0,
+      "_StencilRef": 32.0,
+      "_SurfaceType": 1.0,
+      "_TintColorAlpha": 1.0,
+      "_TintColorIntensity": 18.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseBlend": 1.0,
+      "_UseCutOff": 0.0,
+      "_UseDissolve": 0.0,
+      "_UseDisturb": 1.0,
+      "_UseEdgeColor": 0.0,
+      "_UseEmission": 0.0,
+      "_UseFog": 0.0,
+      "_UseFresnel": 0.0,
+      "_UseHeightColorGradient": 0.0,
+      "_UseMainTexAsAlpha": 1.0,
+      "_UseMask": 1.0,
+      "_UseMaskTexAsAlpha": 1.0,
+      "_UseNearCameraFade": 0.0,
+      "_UsePosYAsScreenV": 0.0,
+      "_UseScreenUV": 0.0,
+      "_UseSoftBlend": 0.0,
+      "_UseVertexOffset": 0.0,
+      "_UseVertexOffsetMask": 0.0,
+      "_VertCameraOffset": 0.0,
+      "_ZTest": 4.0,
+      "_ZWrite": 0.0,
+      "_ZWriteAlphaThreshold": 0.5,
+      "_ZWriteWithAlphaTest": 0.0
+    },
+    "Colors": {
+      "_BaseColorMap_TexelSize": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_BlendTexUVRotateMat": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_BlendTexUVSpeed": [
+        0.0,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "_BlendTexUVWeights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_BlendTint": [
+        1.3505688,
+        4.102671,
+        4.867144,
+        1.0
+      ],
+      "_CutOffDirection": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveEmissiveColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_DissolveUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_DisturbUVRotateMat1": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_DisturbUVSpeed1": [
+        0.02,
+        0.02,
+        0.0,
+        0.0
+      ],
+      "_DisturbUVWeights1": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_EdgeColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_EmissionColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_FresnelColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "_HeightColorGradientColor": [
+        1.8500001,
+        1.8500001,
+        1.8500001,
+        1.0
+      ],
+      "_HeightColorGradientColor2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_MainTexUVRotateMat": [
+        1.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "_MainTexUVSpeed": [
+        0.0,
+        0.12,
+        0.0,
+        0.0
+      ],
+      "_MainTexUVWeights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_MaskTexUVRotateMat": [
+        -1.0,
+        8.742278E-08,
+        -8.742278E-08,
+        -1.0
+      ],
+      "_MaskTexUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_MaskTexUVWeights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_NormalMapUVRotateMat": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "_NormalMapUVSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_NormalMapUVWeights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_OffsetDir": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_OffsetMaskSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_OffsetSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_TintColor": [
+        0.109803915,
+        0.93136734,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "Name": "M_fx_lastrite_ztc_060",
+    "ShaderName": "",
+    "Textures": [],
+    "Floats": {
+      "_AlphaDstBlend": 10.0,
+      "_AlphaSrcBlend": 1.0,
+      "_B_UNLOAD_ROT_TEX": 0.0,
+      "_B_autoPlayback": 0.0,
+      "_B_surfaceNormals": 0.0,
+      "_B_uvFromRG": 0.0,
+      "_BaseProperties": 0.0,
+      "_Bi_Offset": 0.0,
+      "_CullMode": 2.0,
+      "_DisableVertColor": 0.0,
+      "_DisableZTest": 0.0,
+      "_DstBlend": 10.0,
+      "_EnableDepthOnlyDither": 0.0,
+      "_EnableHoudiniVAT": 0.0,
+      "_HoudiniVATType": 0.0,
+      "_InParticle": 1.0,
+      "_MVDstColorBlend": 6.0,
+      "_MVSrcColorBlend": 3.0,
+      "_OffsetIntensity": 0.0,
+      "_OffsetMaskPower": 0.0,
+      "_OffsetSwitchDir": 0.0,
+      "_OffsetUVSet": 0.0,
+      "_SrcBlend": 1.0,
+      "_StencilRef": 32.0,
+      "_SurfaceType": 1.0,
+      "_TextureFormat": 1.0,
+      "_TransparentSortPriority": 0.0,
+      "_UseVATColorTex": 0.0,
+      "_UseVertexOffset": 0.0,
+      "_UseVertexOffsetMask": 0.0,
+      "_ZTest": 4.0,
+      "_ZWrite": 0.0,
+      "_boundMaxX": 0.0,
+      "_boundMaxY": 0.0,
+      "_boundMaxZ": 0.0,
+      "_boundMinX": 0.0,
+      "_boundMinY": 0.0,
+      "_boundMinZ": 0.0,
+      "_displayFrame": 0.0,
+      "_frameCount": 0.0,
+      "_gameTimeAtFirstFrame": 0.0,
+      "_houdiniFPS": 0.0,
+      "_playbackSpeed": 0.0
+    },
+    "Colors": {
+      "_BaseColorMap_TexelSize": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_OffsetDir": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_OffsetMaskSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_OffsetSpeed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "Name": "M_hairshadow_common_01",
+    "ShaderName": "",
+    "Textures": [
+      {
+        "Property": "_BaseMap",
+        "TextureName": "T_actor_common_hairshadow_01_M",
+        "TextureFile": "T_actor_common_hairshadow_01_M.png",
+        "Scale": [
+          1.0,
+          1.0
+        ],
+        "Offset": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "Floats": {
+      "_DisableDrawUnderHair": 0.0,
+      "_EnableDither": 0.0,
+      "_EnablePreDepthPass": 0.0,
+      "_EnableSceneDepthClip": 0.0,
+      "_EnableVFXColorAdjustment": 0.0,
+      "_SceneDepthClipThreshold": 0.12,
+      "_ShadowAngleRange": 0.0,
+      "_ShadowOverIris": 4.0,
+      "_UseGrayAsAlpha": 1.0
+    },
+    "Colors": {
+      "_BaseColor": [
+        0.8235294,
+        0.7432353,
+        0.7164706,
+        1.0
+      ],
+      "_ColorAdjustmentColorBlend": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  }
+]
