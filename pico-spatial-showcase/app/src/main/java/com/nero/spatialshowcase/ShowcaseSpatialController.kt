@@ -6,7 +6,6 @@ import com.pico.spatial.core.ecs.BlendShapeControllerComponent
 import com.pico.spatial.core.ecs.CollisionComponent
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.GroundShadowComponent
-import com.pico.spatial.core.ecs.HoverEffectComponent
 import com.pico.spatial.core.ecs.InteractableComponent
 import com.pico.spatial.core.ecs.ModelEntity
 import com.pico.spatial.core.ecs.TransformComponent
@@ -27,7 +26,7 @@ import com.pico.spatial.core.math.Quat
 import com.pico.spatial.core.math.Vector3
 import java.io.File
 import kotlin.math.PI
-import kotlin.math.atan2
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
@@ -43,27 +42,27 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
- * 90 FPS Shared-Space Volumetric Avatar & Free 3D Placement Controller (`ShowcaseSpatialController.kt`)
- * -----------------------------------------------------------------------------------------------------
- * Renders all 58 playable characters and 34,520 animations from Arknights: Endfield & Silver Palace
- * inside a transparent `1.80m x 1.80m x 1.40m` PICO OS 6 Shared-Space Volumetric `WindowContainer`
- * right beside the user's streamed Windows PC desktop screen.
- *
- * Supports independent bare-hand / controller 3D pinch-dragging & persistent placement of BOTH:
- *   1. The 3D Avatar Model & Base Pedestal (`modelPosX`, `modelPosY`, `modelPosZ` + `Yaw` rotation)
- *   2. The Floating XR Control Panel (`hudPosX`, `hudPosY`, `hudPosZ` + comfort inward yaw tilt)
+ * Bare-Hand Native Shared-Space Volumetric Avatar Controller (`ShowcaseSpatialController.kt`)
+ * -------------------------------------------------------------------------------------------
+ * Engineered specifically for **bare-hand (controller-free)** PICO OS 6 interaction:
+ *   1. **Native OS-Level Bare-Hand Room Placement**:
+ *      - The 3D Avatar runs in its own clean `Form.Volumetric` `WindowContainer` (`CaptionBarType.Default`),
+ *        giving it PICO OS 6's native C++ Gaze+Pinch bottom grab bar right beneath the pedestal!
+ *      - The Control Panel runs in its own independent `Form.Planar` `WindowContainer`
+ *        (`NeroControlPanelWindow`), giving it its own native PICO OS 6 bare-hand grab bar so
+ *        both the 3D Model and the Control Panel can be placed anywhere in your physical room
+ *        with zero jitter and zero invisible box boundaries!
+ *   2. **Zero-Jitter Bare-Hand 360° Avatar Rotation & Fine Trim**:
+ *      - Uses a stationary `ModelEntity` hit cylinder on `rootEntity` (no `HoverEffectComponent`
+ *        nullptr spam and zero moving-surface ray feedback loops!) + physical bare-hand pinch
+ *        `inputDevicePose.rawPosition` tracking so pinching & sliding your hand left/right spins
+ *        the 3D character effortlessly at 90 FPS!
  */
 class ShowcaseSpatialController(private val context: Context) {
 
-    enum class AvatarDragMode {
-        MOVE_3D,
-        ROTATE_YAW,
-    }
-
-    private enum class ActiveDragTarget {
-        NONE,
-        MODEL,
-        PANEL,
+    enum class BodyPinchMode {
+        SPIN_360,
+        FINE_MOVE,
     }
 
     data class UiSnapshot(
@@ -84,11 +83,11 @@ class ShowcaseSpatialController(private val context: Context) {
         val speed: Float = 1.0f,
         val turntable: Boolean = false,
         val heightCm: Int = 55,
+        val stageTrimCm: Int = 0,
         val showPedestal: Boolean = true,
-        val showHud: Boolean = true,
-        val avatarDragMode: AvatarDragMode = AvatarDragMode.MOVE_3D,
-        val isDraggingModel: Boolean = false,
-        val isDraggingPanel: Boolean = false,
+        val controlPanelOpen: Boolean = false,
+        val bodyPinchMode: BodyPinchMode = BodyPinchMode.SPIN_360,
+        val isPinchingAvatar: Boolean = false,
     )
 
     private data class BoundMorphBinding(
@@ -98,19 +97,13 @@ class ShowcaseSpatialController(private val context: Context) {
 
     companion object {
         private const val TAG = "ShowcaseSpatialCtrl"
-        private const val LAYOUT_PREFS = "nero_spatial_layout_v2"
-
-        private const val DEFAULT_MODEL_X = -0.20f
-        private const val DEFAULT_MODEL_Y = -0.36f
-        private const val DEFAULT_MODEL_Z = 0.00f
-
-        private const val DEFAULT_HUD_X = 0.42f
-        private const val DEFAULT_HUD_Y = -0.04f
-        private const val DEFAULT_HUD_Z = 0.14f
+        private const val LAYOUT_PREFS = "nero_barehand_layout_v3"
+        // Place pedestal cleanly right above PICO OS 6's bottom Volumetric Window grab bar!
+        private const val VOLUME_BASE_FLOOR_Y = -0.82f
     }
 
     val syncClient = XrSyncClient(context)
-    private val layoutPrefs = context.getSharedPreferences(LAYOUT_PREFS, Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(LAYOUT_PREFS, Context.MODE_PRIVATE)
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val _uiState = MutableStateFlow(
@@ -121,15 +114,12 @@ class ShowcaseSpatialController(private val context: Context) {
     val rootEntity = Entity().apply { setName("NeroShowcaseRoot") }
     val pedestalGroup = Entity().apply { setName("HolographicStagePedestal") }
     val avatarAnchor = Entity().apply { setName("AvatarStageAnchor") }
-    val hudAnchor = Entity().apply { setName("FloatingXrHudAnchor") }
+    val recallPillAnchor = Entity().apply { setName("PanelRecallPillAnchor") }
 
     private var activeModelEntity: Entity? = null
-    private var hitCapsuleEntity: Entity? = null
-    private var pedestalGrabEntity: ModelEntity? = null
-    private var hudGrabBarEntity: ModelEntity? = null
-
+    // Stationary transparent ModelEntity cylinder attached to rootEntity -> ZERO ray feedback oscillation!
+    private var stationaryTouchCylinder: ModelEntity? = null
     private var pedestalOuterMat: UnlitMaterial? = null
-    private var hudGrabMat: UnlitMaterial? = null
 
     private var animHostEntity: Entity? = null
     private var activeAnimResource: AnimationResource? = null
@@ -139,25 +129,24 @@ class ShowcaseSpatialController(private val context: Context) {
     private var activeMorphTimeline: XrSyncClient.MorphTimeline? = null
 
     private var unscaledHeightMeters: Float = 1.66f
-    private var heightCm: Int = 55
+    private var heightCm: Int = prefs.getInt("height_cm", 55)
     private var showPedestal: Boolean = true
-    private var showHud: Boolean = true
 
-    // Persisted independent 3D placements inside the 1.80m x 1.80m x 1.40m volume
-    private var modelPosX: Float = layoutPrefs.getFloat("model_x", DEFAULT_MODEL_X)
-    private var modelPosY: Float = layoutPrefs.getFloat("model_y", DEFAULT_MODEL_Y)
-    private var modelPosZ: Float = layoutPrefs.getFloat("model_z", DEFAULT_MODEL_Z)
+    // Fine internal offset inside the 1.0m x 1.75m x 1.0m Volumetric stage
+    private var fineOffsetX: Float = prefs.getFloat("fine_x", 0f)
+    private var fineOffsetY: Float = prefs.getFloat("fine_y", 0f)
+    private var fineOffsetZ: Float = prefs.getFloat("fine_z", 0f)
 
-    private var hudPosX: Float = layoutPrefs.getFloat("hud_x", DEFAULT_HUD_X)
-    private var hudPosY: Float = layoutPrefs.getFloat("hud_y", DEFAULT_HUD_Y)
-    private var hudPosZ: Float = layoutPrefs.getFloat("hud_z", DEFAULT_HUD_Z)
-
-    private var currentYawRad: Float = layoutPrefs.getFloat("model_yaw", 0f)
+    private var currentYawRad: Float = prefs.getFloat("yaw_rad", 0f)
     private var targetYawRad: Float = currentYawRad
     private var yawVelRad: Float = 0f
 
-    private var avatarDragMode: AvatarDragMode = AvatarDragMode.MOVE_3D
-    private var activeDragTarget: ActiveDragTarget = ActiveDragTarget.NONE
+    private var bodyPinchMode: BodyPinchMode = BodyPinchMode.SPIN_360
+    private var isPinchingAvatar: Boolean = false
+    private var hasPrevRawHandPos: Boolean = false
+    private var prevRawHandX: Float = 0f
+    private var prevRawHandY: Float = 0f
+    private var prevRawHandZ: Float = 0f
 
     private var isPlaying: Boolean = true
     private var loopClip: Boolean = true
@@ -165,6 +154,7 @@ class ShowcaseSpatialController(private val context: Context) {
     private var turntableEnabled: Boolean = false
     private var clipDurationSec: Float = 1.0f
     private var fallbackClockSec: Float = 0f
+    private var syncLoopStarted: Boolean = false
 
     private var loadedAssetRevision: Int = -1
     private var loadingAssetRevision: Int = -1
@@ -175,34 +165,44 @@ class ShowcaseSpatialController(private val context: Context) {
     init {
         rootEntity.addChild(pedestalGroup)
         rootEntity.addChild(avatarAnchor)
-        rootEntity.addChild(hudAnchor)
+        rootEntity.addChild(recallPillAnchor)
 
         buildHolographicStagePedestal()
-        buildPanel3DGrabHandle()
+        buildStationaryBareHandCylinder()
         updateSpatialTransforms()
     }
 
-    private fun saveLayoutToPrefs() {
-        layoutPrefs.edit()
-            .putFloat("model_x", modelPosX)
-            .putFloat("model_y", modelPosY)
-            .putFloat("model_z", modelPosZ)
-            .putFloat("model_yaw", targetYawRad)
-            .putFloat("hud_x", hudPosX)
-            .putFloat("hud_y", hudPosY)
-            .putFloat("hud_z", hudPosZ)
+    fun ensureSyncLoopRunning() {
+        if (syncLoopStarted) return
+        syncLoopStarted = true
+        ioScope.launch {
+            runLiveSyncLoop()
+        }
+    }
+
+    fun setControlPanelOpenState(open: Boolean) {
+        _uiState.update { it.copy(controlPanelOpen = open) }
+    }
+
+    private fun savePrefs() {
+        prefs.edit()
+            .putInt("height_cm", heightCm)
+            .putFloat("fine_x", fineOffsetX)
+            .putFloat("fine_y", fineOffsetY)
+            .putFloat("fine_z", fineOffsetZ)
+            .putFloat("yaw_rad", targetYawRad)
             .apply()
     }
 
     /**
-     * Clamps vertical model position so even if the user switches to `1.65m` Life-Size,
-     * the avatar fits inside the `1.80m` volume without clipping off the top, while
-     * preserving their custom dragged `modelPosY` for desk/companion sizes!
+     * Positions the pedestal right above PICO OS 6's always-visible bottom window grab bar
+     * (`VOLUME_BASE_FLOOR_Y = -0.82f`), so grabbing the PICO bottom bar feels directly attached
+     * to the character's feet!
      */
-    private fun effectiveModelFloorY(): Float {
-        val figHeightM = heightCm * 0.01f
-        val maxAllowedFloorY = (0.86f - figHeightM).coerceAtLeast(-0.86f)
-        return modelPosY.coerceIn(-0.86f, maxAllowedFloorY.coerceAtLeast(0.15f))
+    private fun effectiveFloorY(): Float {
+        val figH = heightCm * 0.01f
+        val maxY = (0.85f - figH).coerceAtLeast(VOLUME_BASE_FLOOR_Y)
+        return (VOLUME_BASE_FLOOR_Y + fineOffsetY).coerceIn(-0.86f, maxY)
     }
 
     private fun modelScale(): Float {
@@ -235,39 +235,23 @@ class ShowcaseSpatialController(private val context: Context) {
         runCatching {
             val outerMat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
                 setBaseColor(Color4(0.94f, 0.77f, 0.24f, 1.0f))
-                setOpacity(0.36f)
+                setOpacity(0.38f)
                 setDepthWrite(false)
             }
             pedestalOuterMat = outerMat
 
             val innerCyanMat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
                 setBaseColor(Color4(0.28f, 0.79f, 0.91f, 1.0f))
-                setOpacity(0.25f)
+                setOpacity(0.26f)
                 setDepthWrite(false)
             }
 
-            // Make the outer pedestal disc grabbable in 3D like a figurine base!
-            val outerDisc = ModelEntity(MeshResource.createCylinder(0.26f, 0.006f), outerMat).apply {
-                setName("PedestalGrabDisc")
-                val shape = ShapeResource.createBox(Vector3(0.52f, 0.035f, 0.52f))
-                components.set(
-                    CollisionComponent(
-                        listOf(shape),
-                        PhysicsMaterialResource(0.5f, 0.5f, 0.0f),
-                        CollisionResponseMode.TRIGGER_LITE,
-                        CollisionFilter.COLLISION_FILTER_DEFAULT,
-                        CollisionInfoDetailLevel.BRIEF,
-                    )
-                )
-                components.set(InteractableComponent())
-                components.set(HoverEffectComponent())
-            }
-            setEntityTransform(outerDisc, Vector3(0f, 0.003f, 0f))
-            pedestalGrabEntity = outerDisc
+            val outerDisc = ModelEntity(MeshResource.createCylinder(0.26f, 0.005f), outerMat)
+            setEntityTransform(outerDisc, Vector3(0f, 0.0025f, 0f))
             pedestalGroup.addChild(outerDisc)
 
-            val innerDisc = ModelEntity(MeshResource.createCylinder(0.18f, 0.005f), innerCyanMat)
-            setEntityTransform(innerDisc, Vector3(0f, 0.004f, 0f))
+            val innerDisc = ModelEntity(MeshResource.createCylinder(0.18f, 0.004f), innerCyanMat)
+            setEntityTransform(innerDisc, Vector3(0f, 0.0035f, 0f))
             pedestalGroup.addChild(innerDisc)
         }.onFailure {
             Log.w(TAG, "Pedestal init warning: ${it.message}")
@@ -275,25 +259,23 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     /**
-     * Physical 3D glowing grab bar attached directly above the Floating XR HUD Panel so the user
-     * can pinch-drag the panel freely across all 3 axes (X, Y, AND Z depth!) with bare hands or
-     * controller ray in Shared Space!
+     * Stationary, invisible `ModelEntity` cylinder attached directly to `rootEntity`:
+     * - Has a real `MeshResource` surface (eliminating `SPR-HoverEffectAgent: nullptr` spam!).
+     * - Never moves or rotates when `avatarAnchor` spins or shifts -> ZERO gaze-ray feedback jitter!
      */
-    private fun buildPanel3DGrabHandle() {
+    private fun buildStationaryBareHandCylinder() {
         runCatching {
-            val mat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
-                setBaseColor(Color4(0.28f, 0.82f, 0.96f, 1.0f))
-                setOpacity(0.72f)
+            val ghostMat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
+                setBaseColor(Color4(1f, 1f, 1f, 0.002f))
+                setOpacity(0.002f)
                 setDepthWrite(false)
             }
-            hudGrabMat = mat
-
-            val grabBar = ModelEntity(
-                MeshResource.createBox(Vector3(0.24f, 0.026f, 0.022f), 0.010f),
-                mat,
+            val cyl = ModelEntity(
+                MeshResource.createCylinder(0.36f, 1.66f),
+                ghostMat,
             ).apply {
-                setName("Hud3DGrabHandleBar")
-                val shape = ShapeResource.createBox(Vector3(0.32f, 0.055f, 0.065f))
+                setName("StationaryBareHandCylinder")
+                val shape = ShapeResource.createBox(Vector3(0.72f, 1.66f, 0.72f))
                 components.set(
                     CollisionComponent(
                         listOf(shape),
@@ -304,81 +286,70 @@ class ShowcaseSpatialController(private val context: Context) {
                     )
                 )
                 components.set(InteractableComponent())
-                components.set(HoverEffectComponent())
             }
-            hudGrabBarEntity = grabBar
-            hudAnchor.addChild(grabBar)
+            setEntityTransform(cyl, Vector3(0f, 0.0f, 0f))
+            stationaryTouchCylinder = cyl
+            rootEntity.addChild(cyl)
         }.onFailure {
-            Log.w(TAG, "HUD 3D grab handle warning: ${it.message}")
+            Log.w(TAG, "Stationary bare-hand cylinder warning: ${it.message}")
         }
     }
 
-    private fun refreshDragHighlightColors() {
+    private fun refreshPinchFeedbackColor() {
         runCatching {
-            if (activeDragTarget == ActiveDragTarget.MODEL) {
+            if (isPinchingAvatar) {
                 pedestalOuterMat?.setBaseColor(Color4(0.20f, 0.95f, 0.65f, 1.0f))
-                pedestalOuterMat?.setOpacity(0.72f)
+                pedestalOuterMat?.setOpacity(0.76f)
             } else {
                 pedestalOuterMat?.setBaseColor(Color4(0.94f, 0.77f, 0.24f, 1.0f))
-                pedestalOuterMat?.setOpacity(0.36f)
-            }
-
-            if (activeDragTarget == ActiveDragTarget.PANEL) {
-                hudGrabMat?.setBaseColor(Color4(0.20f, 0.95f, 0.65f, 1.0f))
-                hudGrabMat?.setOpacity(0.92f)
-            } else {
-                hudGrabMat?.setBaseColor(Color4(0.28f, 0.82f, 0.96f, 1.0f))
-                hudGrabMat?.setOpacity(0.72f)
+                pedestalOuterMat?.setOpacity(0.38f)
             }
         }
     }
 
     private fun updateSpatialTransforms() {
-        val stageY = effectiveModelFloorY()
+        val floorY = effectiveFloorY()
         val s = modelScale()
-        val pedestalScale = (heightCm / 55f).coerceIn(0.45f, 1.85f)
+        val pedestalScale = (heightCm / 55f).coerceIn(0.45f, 1.75f)
+        val figH = (heightCm * 0.01f).coerceIn(0.25f, 1.70f)
 
         setEntityTransform(
             avatarAnchor,
-            Vector3(modelPosX, stageY, modelPosZ),
+            Vector3(fineOffsetX, floorY, fineOffsetZ),
             quatFromYaw(currentYawRad),
             Vector3(s, s, s),
         )
 
-        pedestalGroup.enabled = showPedestal || activeDragTarget == ActiveDragTarget.MODEL
+        pedestalGroup.enabled = showPedestal || isPinchingAvatar
         setEntityTransform(
             pedestalGroup,
-            Vector3(modelPosX, stageY, modelPosZ),
+            Vector3(fineOffsetX, floorY, fineOffsetZ),
             Quat.identity(),
             Vector3(pedestalScale, 1f, pedestalScale),
         )
 
-        // Gently angle the floating panel inward toward the user's seat as it moves left/right!
-        val comfortHudYaw = atan2(-hudPosX, 1.05f).coerceIn(-0.52f, 0.52f)
-        setEntityTransform(
-            hudAnchor,
-            Vector3(hudPosX, hudPosY, hudPosZ),
-            quatFromYaw(comfortHudYaw),
-            Vector3.ONE,
-        )
-
-        // Position the 3D grab handle bar neatly above the expanded card or collapsed mini pill
-        hudGrabBarEntity?.let { bar ->
-            val barOffsetY = if (showHud) 0.235f else 0.048f
-            val barScaleX = if (showHud) 1.0f else 0.48f
-            setEntityTransform(
-                bar,
-                Vector3(0f, barOffsetY, 0.008f),
-                Quat.identity(),
-                Vector3(barScaleX, 1f, 1f),
-            )
+        // Keep stationary interaction volume sized generously around the avatar's height
+        // (ONLY updates when NOT actively pinching so hit-surface NEVER shifts mid-drag!)
+        if (!isPinchingAvatar) {
+            stationaryTouchCylinder?.let { cyl ->
+                val cylScaleY = (figH / 1.66f).coerceIn(0.25f, 1.05f)
+                val cylScaleXZ = (pedestalScale * 0.95f).coerceIn(0.45f, 1.30f)
+                setEntityTransform(
+                    cyl,
+                    Vector3(fineOffsetX, floorY + figH * 0.5f, fineOffsetZ),
+                    Quat.identity(),
+                    Vector3(cylScaleXZ, cylScaleY, cylScaleXZ),
+                )
+            }
         }
+
+        setEntityTransform(
+            recallPillAnchor,
+            Vector3(0f, (floorY + figH + 0.10f).coerceAtMost(0.75f), 0.12f),
+        )
     }
 
-    /**
-     * Starts continuous background polling of `/api/xr/state` on the Windows PC Web Showcase (`:3000`).
-     */
-    suspend fun runLiveSyncLoop() {
+    private suspend fun runLiveSyncLoop() {
         _uiState.update {
             it.copy(
                 statusText = "Connecting to Windows PC (:3000)...",
@@ -443,7 +414,6 @@ class ShowcaseSpatialController(private val context: Context) {
             )
         }
 
-        // Apply live playback/scrub/height changes immediately (< 30 ms, zero reload!)
         if (remote.playbackRevision != appliedPlaybackRevision) {
             appliedPlaybackRevision = remote.playbackRevision
             turntableEnabled = remote.turntable
@@ -472,7 +442,6 @@ class ShowcaseSpatialController(private val context: Context) {
             updateSpatialTransforms()
         }
 
-        // Trigger background GLB download + zero-flicker atomic Entity swap when character or clip changes
         if (remote.assetRevision != loadedAssetRevision && remote.assetRevision != loadingAssetRevision) {
             loadSyncedAvatarRevision(remote)
         }
@@ -542,25 +511,6 @@ class ShowcaseSpatialController(private val context: Context) {
 
                     loaded.components.set(GroundShadowComponent(true, true, false))
 
-                    val capH = remote.unscaledHeightMeters.coerceIn(1.0f, 2.2f)
-                    val capsule = Entity().apply {
-                        setName("AvatarTouchCollider")
-                        val shape = ShapeResource.createCapsule(0.38f, (capH - 0.65f).coerceAtLeast(0.4f))
-                        components.set(
-                            CollisionComponent(
-                                listOf(shape),
-                                PhysicsMaterialResource(0.5f, 0.5f, 0.0f),
-                                CollisionResponseMode.TRIGGER_LITE,
-                                CollisionFilter.COLLISION_FILTER_DEFAULT,
-                                CollisionInfoDetailLevel.BRIEF,
-                            )
-                        )
-                        components.set(InteractableComponent())
-                        components.set(HoverEffectComponent())
-                    }
-                    setEntityTransform(capsule, Vector3(0f, capH * 0.5f, 0f))
-                    loaded.addChild(capsule)
-
                     activePlayback?.let { runCatching { it.stop(); it.close() } }
                     activePlayback = null
                     activeModelEntity?.let { old ->
@@ -577,7 +527,6 @@ class ShowcaseSpatialController(private val context: Context) {
                     activeMorphTimeline = timeline
                     morphBindings = bindings
                     activeModelEntity = loaded
-                    hitCapsuleEntity = capsule
                     animHostEntity = host
                     activeAnimResource = chosenAnim
 
@@ -706,11 +655,11 @@ class ShowcaseSpatialController(private val context: Context) {
     fun tickFrame(dtRaw: Float) {
         val dt = dtRaw.coerceIn(0.001f, 0.05f)
 
-        if (turntableEnabled && activeDragTarget != ActiveDragTarget.MODEL) {
+        if (turntableEnabled && !isPinchingAvatar) {
             targetYawRad = normalizeAngleRad(targetYawRad + dt * 0.65f)
         }
 
-        val omega = if (activeDragTarget == ActiveDragTarget.MODEL) 18f else 9.5f
+        val omega = if (isPinchingAvatar) 22f else 10.5f
         val diff = normalizeAngleRad(targetYawRad - currentYawRad)
         val accel = (omega * omega) * diff - (2f * omega) * yawVelRad
         yawVelRad += accel * dt
@@ -735,164 +684,116 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     // =========================================================================
-    // FREE 3D MODEL & 3D PANEL DRAGGING + PERSISTENT PLACEMENT
+    // ZERO-JITTER BARE-HAND AVATAR PINCH-SPIN & FINE OFFSET
     // =========================================================================
 
-    private fun isHudHierarchyEntity(entity: Entity?): Boolean {
-        var cur = entity
-        while (cur != null) {
-            if (cur == hudAnchor || cur == hudGrabBarEntity) return true
-            cur = cur.getParent()
-        }
-        return false
+    fun handleAvatarTap() {
+        sendRemoteCommand("toggle_play")
     }
 
-    private fun isAvatarOrPedestalEntity(entity: Entity?): Boolean {
-        var cur = entity
-        while (cur != null) {
-            if (cur == avatarAnchor ||
-                cur == activeModelEntity ||
-                cur == hitCapsuleEntity ||
-                cur == pedestalGroup ||
-                cur == pedestalGrabEntity
-            ) {
-                return true
-            }
-            cur = cur.getParent()
-        }
-        return false
-    }
-
-    fun handleSpatialTap(hitEntity: Entity?) {
-        if (isAvatarOrPedestalEntity(hitEntity) && hitEntity != pedestalGrabEntity) {
-            sendRemoteCommand("toggle_play")
-        }
-    }
-
-    fun handleDragStart(hitEntity: Entity?) {
-        activeDragTarget = when {
-            isHudHierarchyEntity(hitEntity) -> ActiveDragTarget.PANEL
-            isAvatarOrPedestalEntity(hitEntity) -> ActiveDragTarget.MODEL
-            else -> ActiveDragTarget.NONE
-        }
-        refreshDragHighlightColors()
-        _uiState.update {
-            it.copy(
-                isDraggingModel = activeDragTarget == ActiveDragTarget.MODEL,
-                isDraggingPanel = activeDragTarget == ActiveDragTarget.PANEL,
-            )
-        }
+    fun handleBareHandDragStart(rawHandX: Float, rawHandY: Float, rawHandZ: Float) {
+        isPinchingAvatar = true
+        val hasValidHand = abs(rawHandX) > 1e-5f || abs(rawHandY) > 1e-5f || abs(rawHandZ) > 1e-5f
+        hasPrevRawHandPos = hasValidHand
+        prevRawHandX = rawHandX
+        prevRawHandY = rawHandY
+        prevRawHandZ = rawHandZ
+        refreshPinchFeedbackColor()
+        _uiState.update { it.copy(isPinchingAvatar = true) }
     }
 
     /**
-     * Applies 3D spatial drag deltas (`+X` Right, `+Y` Up, `+Z` Toward Viewer in meters).
+     * Uses physical bare-hand 3D pinch displacement (`rawHand` in meters) when available so
+     * gaze micro-saccades never cause jitter, falling back to stationary cylinder `fallbackMeters`.
      */
-    fun handleDragDelta(dxMeters: Float, dyMeters: Float, dzMeters: Float) {
-        when (activeDragTarget) {
-            ActiveDragTarget.PANEL -> {
-                hudPosX = (hudPosX + dxMeters).coerceIn(-0.82f, 0.82f)
-                hudPosY = (hudPosY + dyMeters).coerceIn(-0.80f, 0.72f)
-                hudPosZ = (hudPosZ + dzMeters).coerceIn(-0.62f, 0.62f)
-                updateSpatialTransforms()
-            }
+    fun handleBareHandDragDelta(
+        rawHandX: Float,
+        rawHandY: Float,
+        rawHandZ: Float,
+        fallbackDxMeters: Float,
+        fallbackDyMeters: Float,
+        fallbackDzMeters: Float,
+    ) {
+        if (!isPinchingAvatar) return
 
-            ActiveDragTarget.MODEL -> {
-                if (avatarDragMode == AvatarDragMode.MOVE_3D) {
-                    modelPosX = (modelPosX + dxMeters).coerceIn(-0.82f, 0.82f)
-                    modelPosY = (modelPosY + dyMeters).coerceIn(-0.86f, 0.60f)
-                    modelPosZ = (modelPosZ + dzMeters).coerceIn(-0.62f, 0.62f)
-                } else {
-                    targetYawRad = normalizeAngleRad(targetYawRad + dxMeters * 5.2f)
-                    modelPosY = (modelPosY + dyMeters * 0.45f).coerceIn(-0.86f, 0.60f)
-                }
-                updateSpatialTransforms()
-            }
+        val hasValidHand = abs(rawHandX) > 1e-5f || abs(rawHandY) > 1e-5f || abs(rawHandZ) > 1e-5f
+        val dx: Float
+        val dy: Float
+        val dz: Float
 
-            ActiveDragTarget.NONE -> Unit
-        }
-    }
-
-    fun handleDragEnd() {
-        if (activeDragTarget != ActiveDragTarget.NONE) {
-            saveLayoutToPrefs()
-        }
-        activeDragTarget = ActiveDragTarget.NONE
-        refreshDragHighlightColors()
-        _uiState.update {
-            it.copy(isDraggingModel = false, isDraggingPanel = false)
-        }
-    }
-
-    /**
-     * 2D Compose header drag callback inside `AttachmentPanel("xr_hud")` so grabbing the card's
-     * header banner directly also moves the panel smoothly in 3D space!
-     */
-    fun handleComposePanelHeaderDragStart() {
-        activeDragTarget = ActiveDragTarget.PANEL
-        refreshDragHighlightColors()
-        _uiState.update { it.copy(isDraggingPanel = true) }
-    }
-
-    fun handleComposePanelHeaderDragDelta(dxMeters: Float, dyMeters: Float) {
-        val yaw = atan2(-hudPosX, 1.05f).coerceIn(-0.52f, 0.52f)
-        hudPosX = (hudPosX + dxMeters * cos(yaw)).coerceIn(-0.82f, 0.82f)
-        hudPosY = (hudPosY + dyMeters).coerceIn(-0.80f, 0.72f)
-        hudPosZ = (hudPosZ - dxMeters * sin(yaw)).coerceIn(-0.62f, 0.62f)
-        updateSpatialTransforms()
-    }
-
-    fun handleComposePanelHeaderDragEnd() {
-        saveLayoutToPrefs()
-        activeDragTarget = ActiveDragTarget.NONE
-        refreshDragHighlightColors()
-        _uiState.update { it.copy(isDraggingPanel = false) }
-    }
-
-    fun nudgePanelDepthMeters(dzMeters: Float) {
-        hudPosZ = (hudPosZ + dzMeters).coerceIn(-0.62f, 0.62f)
-        saveLayoutToPrefs()
-        updateSpatialTransforms()
-    }
-
-    fun toggleAvatarDragMode() {
-        avatarDragMode = if (avatarDragMode == AvatarDragMode.MOVE_3D) {
-            AvatarDragMode.ROTATE_YAW
+        if (hasValidHand && hasPrevRawHandPos) {
+            dx = (rawHandX - prevRawHandX).coerceIn(-0.08f, 0.08f)
+            dy = (rawHandY - prevRawHandY).coerceIn(-0.08f, 0.08f)
+            dz = (rawHandZ - prevRawHandZ).coerceIn(-0.08f, 0.08f)
         } else {
-            AvatarDragMode.MOVE_3D
+            dx = fallbackDxMeters.coerceIn(-0.08f, 0.08f)
+            dy = fallbackDyMeters.coerceIn(-0.08f, 0.08f)
+            dz = fallbackDzMeters.coerceIn(-0.08f, 0.08f)
         }
-        _uiState.update { it.copy(avatarDragMode = avatarDragMode) }
+
+        if (hasValidHand) {
+            hasPrevRawHandPos = true
+            prevRawHandX = rawHandX
+            prevRawHandY = rawHandY
+            prevRawHandZ = rawHandZ
+        }
+
+        if (bodyPinchMode == BodyPinchMode.SPIN_360) {
+            // 20 cm of comfortable bare-hand horizontal slide = ~130 deg smooth turntable rotation!
+            targetYawRad = normalizeAngleRad(targetYawRad + dx * 11.0f)
+        } else {
+            fineOffsetX = (fineOffsetX + dx).coerceIn(-0.35f, 0.35f)
+            fineOffsetY = (fineOffsetY + dy).coerceIn(-0.04f, 0.75f)
+            fineOffsetZ = (fineOffsetZ + dz).coerceIn(-0.35f, 0.35f)
+            _uiState.update { it.copy(stageTrimCm = (fineOffsetY * 100f).toInt()) }
+        }
+        updateSpatialTransforms()
+    }
+
+    fun handleBareHandDragEnd() {
+        isPinchingAvatar = false
+        hasPrevRawHandPos = false
+        savePrefs()
+        refreshPinchFeedbackColor()
+        _uiState.update { it.copy(isPinchingAvatar = false) }
+    }
+
+    fun toggleBodyPinchMode() {
+        bodyPinchMode = if (bodyPinchMode == BodyPinchMode.SPIN_360) {
+            BodyPinchMode.FINE_MOVE
+        } else {
+            BodyPinchMode.SPIN_360
+        }
+        _uiState.update { it.copy(bodyPinchMode = bodyPinchMode) }
     }
 
     fun rotateAvatarByDegrees(degDelta: Float) {
         targetYawRad = normalizeAngleRad(targetYawRad + (degDelta * (PI.toFloat() / 180f)))
-        saveLayoutToPrefs()
+        savePrefs()
         updateSpatialTransforms()
     }
 
-    fun faceAvatarFront() {
-        // Angle avatar gently toward the user from wherever she is placed
-        targetYawRad = atan2(-modelPosX, (1.10f - modelPosZ).coerceAtLeast(0.3f))
-        saveLayoutToPrefs()
-        updateSpatialTransforms()
-    }
-
-    fun resetAllLayoutPlacements() {
-        modelPosX = DEFAULT_MODEL_X
-        modelPosY = DEFAULT_MODEL_Y
-        modelPosZ = DEFAULT_MODEL_Z
+    fun resetAvatarStageOffsetAndFacing() {
+        fineOffsetX = 0f
+        fineOffsetY = 0f
+        fineOffsetZ = 0f
         targetYawRad = 0f
+        savePrefs()
+        _uiState.update { it.copy(stageTrimCm = 0) }
+        updateSpatialTransforms()
+    }
 
-        hudPosX = DEFAULT_HUD_X
-        hudPosY = DEFAULT_HUD_Y
-        hudPosZ = DEFAULT_HUD_Z
-
-        saveLayoutToPrefs()
+    fun adjustFloorHeightCm(deltaCm: Int) {
+        fineOffsetY = (fineOffsetY + deltaCm * 0.01f).coerceIn(-0.04f, 0.75f)
+        savePrefs()
+        _uiState.update { it.copy(stageTrimCm = (fineOffsetY * 100f).toInt()) }
         updateSpatialTransforms()
     }
 
     fun setHeightCm(newCm: Int) {
         val clamped = newCm.coerceIn(15, 200)
         heightCm = clamped
+        savePrefs()
         _uiState.update { it.copy(heightCm = clamped) }
         updateSpatialTransforms()
         ioScope.launch {
@@ -903,12 +804,6 @@ class ShowcaseSpatialController(private val context: Context) {
     fun setShowPedestal(visible: Boolean) {
         showPedestal = visible
         _uiState.update { it.copy(showPedestal = visible) }
-        updateSpatialTransforms()
-    }
-
-    fun setShowHud(visible: Boolean) {
-        showHud = visible
-        _uiState.update { it.copy(showHud = visible) }
         updateSpatialTransforms()
     }
 

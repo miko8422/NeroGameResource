@@ -10,8 +10,9 @@ On PICO OS 6, entering a browser `WebXR` session (`immersive-ar` or `immersive-v
 
 By building on **`PICO Spatial SDK 6.3.4` Shared-Space Volumetric `WindowContainer` (`pico.spatial.windowcontainer.style = 2`, `enableMaterialBackground = false`)**:
 - Your **PC Streaming screen** stays completely visible and interactive in front of you.
-- A transparent **`1.80m × 1.80m × 1.40m` stereoscopic 3D Volumetric workspace** floats right beside your streamed PC monitor.
-- Both the **3D Avatar Model** and the **Floating XR Control Panel** can be **freely pinch-dragged in 3D `(X, Y, Z)`** and placed anywhere comfortable around your desk or monitor (positions are automatically saved across sessions).
+- Launches **two independent native PICO OS 6 Shared-Space windows**, both equipped with **PICO OS 6's native C++ Bare-Hand Gaze+Pinch system grab bars** (`CaptionBarType.Default`):
+  1. **`NeroAvatarShowcaseVolume` (`Form.Volumetric`, `1.00m × 1.75m × 1.00m`)**: Pure transparent 3D stereoscopic character stage — look at its bottom PICO bar and pinch with bare hands to place the 3D Avatar anywhere in your entire room!
+  2. **`NeroControlPanelWindow` (`Form.Planar`, `460dp × 520dp`)**: Independent native PICO OS 6 2D glass panel spawned right beside the avatar — look at its bottom PICO bar and pinch with bare hands to drag, tilt, or park the Control Panel anywhere comfortable (within arm's reach for direct finger poking, or tucked beside your PC stream)!
 - Whenever you click any of the **58 playable characters** (`37` *Arknights: Endfield* operators + `21` *Silver Palace* heroes), select any of the **34,520 movement or layered facial animations**, scrub the timeline, change playback speed (`0.25x–2.0x`), or switch **Anime Cel** vs **Standard PBR** on your **Windows PC browser (`http://localhost:3000`, authoritative `PC Master`)**, the **true 3D stereoscopic character standing beside your screen updates automatically in real time**!
 
 ---
@@ -23,10 +24,10 @@ By building on **`PICO Spatial SDK 6.3.4` Shared-Space Volumetric `WindowContain
    - On-the-fly `xr-glb-builder.mjs` server pipeline transcodes `EXT_texture_webp` textures into cached alpha-preserving PNG/JPEG core glTF 2.0 assets and injects any decoded `EFA2` body motion + layered facial bone & morph tracks in **~15 ms**.
 2. **90 FPS Multi-Mesh Facial `BlendShapeControllerComponent` + Skeletal Playback:**
    - Plays full-body skeletal animations via `AnimationPlaybackController` (`pause`, `resume`, `setSpeed`, real-time timeline `setTime` scrubbing) while interpolating 30 Hz FACS & UE5 `MorphTarget` facial curves at 90 FPS across all morph-enabled `SkinnedMesh` entities.
-3. **Independent 3D Dragging & Placement of Both Model & Panel (`⚙ XR HUD`):**
-   - **Drag the 3D Avatar Model (`Avatar Drag: 🖐 Move 3D`):** Pinch-drag the 3D character or its glowing base pedestal ring to move it freely Left/Right (`X`), Up/Down (`Y`), and Closer/Further (`Z`); tap `Avatar Drag: 🔄 Rotate` (or `⟲` / `Face Me` / `⟳`) to adjust facing angle.
-   - **Drag the Floating Control Panel:** Pinch-drag the glowing cyan 3D handle bar above the panel (in full 3D `X, Y, Z`) or drag the `"⠿ Drag Here to Move Panel"` header strip directly (`Panel Closer` / `Panel Further` / `Reset Pos` also available).
-   - **Tap** the 3D character to toggle `Play / Pause`, or tap `Hide` to collapse the panel into a draggable mini `⚙ XR HUD` pill.
+3. **Controller-Free Bare-Hand Placement & 360° Turntable Spin:**
+   - **Move the 3D Avatar Anywhere in Your Room:** Look at the native PICO white grab bar directly beneath the 3D Avatar's pedestal and pinch-drag with bare hands — hardware-composited 90 FPS 6-DoF placement with zero jitter and no box clipping.
+   - **Move the Control Panel Independently Anywhere:** Look at the native PICO white grab bar beneath the separate `NeroControlPanelWindow` glass window and pinch-drag it anywhere comfortable (if closed, tap `🎛 Open Control Panel` above the avatar to reopen it).
+   - **Spin 360° with Bare Hands:** Pinch & slide your hand left/right directly on the 3D Avatar (uses a stationary hit cylinder + physical hand `inputDevicePose.rawPosition` tracking so eye-gaze micro-movements never cause feedback jitter!). Tap the avatar once to toggle `Play / Pause`.
 
 ---
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- LAN & adb-reverse access to PC NeroGameResource web-showcase (:3000) -->
+    <!-- LAN & adb-reverse access to Windows PC NeroGameResource web-showcase (:3000) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -25,9 +25,8 @@
 
             <!--
                 PICO OS 6 Shared-Space Volumetric WindowContainer (style = 2):
-                Runs side-by-side alongside PICO Connect / Virtual Desktop PC Streaming,
-                PICO Browser, and any other Shared-Space apps without hiding other windows!
-                1.80m (W) x 1.80m (H) x 1.40m (D) transparent workspace for free 3D model & panel placement.
+                captionbar = 0 (CaptionBarType.Default) keeps PICO OS 6's native C++ bare-hand
+                Gaze+Pinch system grab bar always visible right beneath the 3D avatar stage!
             -->
             <meta-data
                 android:name="pico.spatial.windowcontainer.id"
@@ -37,7 +36,7 @@
                 android:value="2" />
             <meta-data
                 android:name="pico.spatial.windowcontainer.defaultsize"
-                android:value="1.8x1.8x1.4" />
+                android:value="1.0x1.75x1.0" />
             <meta-data
                 android:name="pico.spatial.windowcontainer.defaultsize.unit"
                 android:value="meters" />
@@ -52,7 +51,7 @@
                 android:value="0" />
             <meta-data
                 android:name="pico.spatial.windowcontainer.captionbar"
-                android:value="1" />
+                android:value="0" />
             <meta-data
                 android:name="pico.spatial.windowcontainer.materialbackground"
                 android:value="0" />
