@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NeroGameResource — Multi-Game 3D Model, Shader &amp; Motion Showcase</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261220" />
   <script type="importmap">
   {
     "imports": {
@@ -120,9 +120,9 @@
           <div class="control-group xr-control-box">
             <div class="ctrl-row">
               <span class="ctrl-label xr-title">🥽 PICO XR COMPANION</span>
-              <label class="xr-autosync" title="Automatically mirror selected character, animation &amp; timeline to PICO Shared-Space Volume">
+              <label class="xr-autosync" title="Windows PC Master Sync: mirrors active character, animation &amp; timeline on this Windows PC directly to your PICO Shared-Space app">
                 <input type="checkbox" id="chkXrAutoSync" checked />
-                <span>Live</span>
+                <span id="lblXrSyncRole">PC Master</span>
               </label>
             </div>
             <div class="xr-endpoint" id="lblXrEndpoint">LAN: localhost:3000</div>
@@ -214,6 +214,6 @@
     </div>
   </div>
 
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=20261220"></script>
 </body>
 </html>

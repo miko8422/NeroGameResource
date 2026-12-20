@@ -3,6 +3,7 @@ package com.nero.spatialshowcase
 import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,12 +60,11 @@ import kotlinx.coroutines.isActive
 /**
  * NeroGameResource Shared-Space Volumetric 3D Avatar Showcase (`MainApplication.kt`)
  * ----------------------------------------------------------------------------------
- * Launches a transparent `1.20m x 1.80m x 1.20m` Gravity-Aligned Volumetric
+ * Launches a spacious transparent `1.80m x 1.80m x 1.40m` Gravity-Aligned Volumetric
  * `WindowContainer` in PICO OS 6 **Shared Space** (`enableMaterialBackground = false`).
  *
- * Designed specifically to float right beside PICO Connect / Virtual Desktop PC
- * Streaming so the user can browse all 58 characters & 34,520 animations on their
- * streamed PC screen while inspecting the live stereoscopic 3D avatar in VR!
+ *Both the 3D Avatar Model and the Floating XR HUD Panel can be freely pinch-dragged
+ * and placed anywhere comfortable alongside your Windows PC Streaming window!
  */
 class MainApplication : Application() {
     override fun onCreate() {
@@ -74,7 +74,7 @@ class MainApplication : Application() {
                 id = "NeroAvatarShowcaseVolume",
                 form = Form.Volumetric,
                 properties = {
-                    defaultSize = WindowContainerSize(1.20f, 1.80f, 1.20f, LengthUnit.Meters)
+                    defaultSize = WindowContainerSize(1.80f, 1.80f, 1.40f, LengthUnit.Meters)
                     resizeType = ContainerResizeType.Automatic
                     enableMaterialBackground = false
                     volumeAlignment = VolumeAlignment.Gravity
@@ -97,12 +97,10 @@ fun ShowcaseVolumetricScene() {
     val controller = remember { ShowcaseSpatialController(context) }
     val ui by controller.uiState.collectAsState()
 
-    // Background PC Web Showcase (:3000) auto-discovery & live sync loop
     LaunchedEffect(controller) {
         controller.runLiveSyncLoop()
     }
 
-    // 90 FPS ECS animation, smooth yaw spring & facial BlendShape interpolation loop
     LaunchedEffect(controller) {
         var lastNanos = 0L
         while (isActive) {
@@ -122,12 +120,12 @@ fun ShowcaseVolumetricScene() {
     Box3D(
         modifier = Modifier
             .fillMaxSize()
-            .requiredDepth(1200.dp),
+            .requiredDepth(1400.dp),
     ) {
         SpatialView(
             modifier = Modifier
                 .fillMaxSize()
-                .requiredDepth(1200.dp)
+                .requiredDepth(1400.dp)
                 .pointerInput(controller) {
                     detectSpatialTapGesture(context, TargetEntity.any()) { tap ->
                         controller.handleSpatialTap(tap.targetEntity)
@@ -150,7 +148,8 @@ fun ShowcaseVolumetricScene() {
                             val d = dragVal.dragAmount
                             controller.handleDragDelta(
                                 dxMeters = d.x * pxToMeters,
-                                dyMeters = -d.y * pxToMeters,
+                                dyMeters = d.y * pxToMeters,
+                                dzMeters = d.z * pxToMeters,
                             )
                         },
                     )
@@ -169,7 +168,11 @@ fun ShowcaseVolumetricScene() {
                     style = AttachmentPanelStyle(backgroundMaterial = Material.None),
                     alignment = AttachmentPanelComponent.Alignment.CENTER,
                 ) {
-                    FloatingXrHudCard(ui = ui, controller = controller)
+                    FloatingXrHudCard(
+                        ui = ui,
+                        controller = controller,
+                        pxToMeters = pxToMeters,
+                    )
                 }
             },
         )
@@ -180,15 +183,44 @@ fun ShowcaseVolumetricScene() {
 private fun FloatingXrHudCard(
     ui: ShowcaseSpatialController.UiSnapshot,
     controller: ShowcaseSpatialController,
+    pxToMeters: Float,
 ) {
     if (!ui.showHud) {
-        Box(
+        Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xA6101622))
-                .border(1.dp, Color(0x88F0C43E), RoundedCornerShape(18.dp))
-                .padding(4.dp),
+                .background(Color(0xB8101622))
+                .border(
+                    width = 1.dp,
+                    color = if (ui.isDraggingPanel) Color(0xFF34D399) else Color(0x88F0C43E),
+                    shape = RoundedCornerShape(18.dp),
+                )
+                .padding(horizontal = 6.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0x6622D3EE))
+                    .pointerInput(controller) {
+                        detectDragGestures(
+                            onDragStart = { controller.handleComposePanelHeaderDragStart() },
+                            onDragEnd = { controller.handleComposePanelHeaderDragEnd() },
+                            onDragCancel = { controller.handleComposePanelHeaderDragEnd() },
+                            onDrag = { change, dragAmount ->
+                                change.consume()
+                                controller.handleComposePanelHeaderDragDelta(
+                                    dxMeters = dragAmount.x * pxToMeters,
+                                    dyMeters = -dragAmount.y * pxToMeters,
+                                )
+                            },
+                        )
+                    }
+                    .padding(horizontal = 8.dp, vertical = 5.dp),
+            ) {
+                Text("⠿ Drag", fontSize = 10.sp, color = Color(0xFFA5F3FC))
+            }
             Button(onClick = { controller.setShowHud(true) }) {
                 Text("⚙ XR HUD", fontSize = 11.sp, color = Color(0xFFFDE68A))
             }
@@ -197,16 +229,53 @@ private fun FloatingXrHudCard(
     }
 
     val statusColor = if (ui.connected) Color(0xFF34D399) else Color(0xFFFBBF24)
+    val borderColor = if (ui.isDraggingPanel) Color(0xFF34D399) else Color(0x77F0C43E)
 
     Column(
         modifier = Modifier
-            .width(390.dp)
+            .width(405.dp)
             .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xE80F141E))
-            .border(1.5.dp, Color(0x77F0C43E), RoundedCornerShape(18.dp))
-            .padding(13.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp),
+            .background(Color(0xEC0F141E))
+            .border(1.5.dp, borderColor, RoundedCornerShape(18.dp))
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        // Dedicated Draggable Grab Strip (works together with the glowing 3D bar right above the panel!)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (ui.isDraggingPanel) Color(0x5510B981) else Color(0x4438BDF8))
+                .pointerInput(controller) {
+                    detectDragGestures(
+                        onDragStart = { controller.handleComposePanelHeaderDragStart() },
+                        onDragEnd = { controller.handleComposePanelHeaderDragEnd() },
+                        onDragCancel = { controller.handleComposePanelHeaderDragEnd() },
+                        onDrag = { change, dragAmount ->
+                            change.consume()
+                            controller.handleComposePanelHeaderDragDelta(
+                                dxMeters = dragAmount.x * pxToMeters,
+                                dyMeters = -dragAmount.y * pxToMeters,
+                            )
+                        },
+                    )
+                }
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = if (ui.isDraggingPanel) "🖐 Moving Panel — Release to Lock" else "⠿ Pinch Top Cyan Bar or Drag Here to Move Panel",
+                color = Color(0xFFE0F2FE),
+                fontSize = 10.sp,
+            )
+            Text(
+                text = if (ui.pcMasterActive) "💻 PC Master" else "Wi-Fi Sync",
+                color = Color(0xFF6EE7B7),
+                fontSize = 10.sp,
+            )
+        }
+
         // Header + Collapse HUD button
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -220,7 +289,7 @@ private fun FloatingXrHudCard(
                     fontSize = 12.sp,
                 )
                 Text(
-                    text = "${if (ui.connected) "● LIVE SYNC" else "○ CONNECTING"} · ${ui.serverUrl.removePrefix("http://")}",
+                    text = "${if (ui.connected) "● LIVE FROM WINDOWS PC" else "○ CONNECTING"} · ${ui.serverUrl.removePrefix("http://")}",
                     color = statusColor,
                     fontSize = 10.sp,
                 )
@@ -236,7 +305,7 @@ private fun FloatingXrHudCard(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
                 .background(Color(0x9919202E))
-                .padding(horizontal = 10.dp, vertical = 7.dp),
+                .padding(horizontal = 10.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
@@ -265,41 +334,61 @@ private fun FloatingXrHudCard(
             }
         }
 
-        // Quick Character & Game navigation (synced bidirectionally with PC browser!)
+        // Model 3D Drag Mode + Rotation & Layout Placement Controls
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Button(onClick = { controller.sendRemoteCommand("prev_char") }) {
-                Text("◀ Char", fontSize = 11.sp)
-            }
-            Button(onClick = { controller.sendRemoteCommand("switch_game") }) {
+            Button(onClick = { controller.toggleAvatarDragMode() }) {
                 Text(
-                    if (ui.gameId == "endfield") "Game: Endfield" else "Game: Silver Palace",
-                    fontSize = 11.sp,
+                    text = if (ui.avatarDragMode == ShowcaseSpatialController.AvatarDragMode.MOVE_3D) {
+                        "Avatar Drag: 🖐 Move 3D"
+                    } else {
+                        "Avatar Drag: 🔄 Rotate"
+                    },
+                    fontSize = 10.sp,
                 )
             }
-            Button(onClick = { controller.sendRemoteCommand("next_char") }) {
-                Text("Char ▶", fontSize = 11.sp)
+            Button(onClick = { controller.rotateAvatarByDegrees(-30f) }) {
+                Text("⟲", fontSize = 11.sp)
+            }
+            Button(onClick = { controller.faceAvatarFront() }) {
+                Text("Face Me", fontSize = 10.sp)
+            }
+            Button(onClick = { controller.rotateAvatarByDegrees(30f) }) {
+                Text("⟳", fontSize = 11.sp)
             }
         }
 
-        // Quick Motion Playback Controls
+        // Panel Z-Depth Pull/Push & Reset Placement
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Button(onClick = { controller.sendRemoteCommand("prev_clip") }) {
-                Text("◀ Clip", fontSize = 11.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Button(onClick = { controller.nudgePanelDepthMeters(0.08f) }) {
+                    Text("Panel Closer", fontSize = 10.sp)
+                }
+                Button(onClick = { controller.nudgePanelDepthMeters(-0.08f) }) {
+                    Text("Panel Further", fontSize = 10.sp)
+                }
+                Button(onClick = { controller.resetAllLayoutPlacements() }) {
+                    Text("Reset Pos", fontSize = 10.sp)
+                }
             }
-            Button(onClick = { controller.sendRemoteCommand("toggle_play") }) {
-                Text(if (ui.isPlaying) "❚❚ Pause" else "▶ Play", fontSize = 11.sp)
-            }
-            Button(onClick = { controller.sendRemoteCommand("next_clip") }) {
-                Text("Clip ▶", fontSize = 11.sp)
-            }
-            Button(onClick = { controller.resetFacingAndTrim() }) {
-                Text("Front", fontSize = 11.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Spin", color = Color.White, fontSize = 10.sp)
+                Switch(
+                    checked = ui.turntable,
+                    onCheckedChange = { controller.sendRemoteCommand("toggle_turntable") },
+                )
+                Text("Ring", color = Color.White, fontSize = 10.sp)
+                Switch(
+                    checked = ui.showPedestal,
+                    onCheckedChange = { controller.setShowPedestal(it) },
+                )
             }
         }
 
@@ -326,47 +415,40 @@ private fun FloatingXrHudCard(
             }
         }
 
-        // Stage Vertical Trim & Turntable / Pedestal switches
+        // Quick Playback & Character Controls
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Stage Y:", color = Color(0xFF94A3B8), fontSize = 11.sp)
-                Button(onClick = { controller.adjustStageTrimCm(-10) }) {
-                    Text("-10cm", fontSize = 10.sp)
-                }
-                Button(onClick = { controller.adjustStageTrimCm(+10) }) {
-                    Text("+10cm", fontSize = 10.sp)
-                }
+            Button(onClick = { controller.sendRemoteCommand("prev_char") }) {
+                Text("◀ Char", fontSize = 10.sp)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Spin", color = Color.White, fontSize = 11.sp)
-                Switch(
-                    checked = ui.turntable,
-                    onCheckedChange = { controller.sendRemoteCommand("toggle_turntable") },
-                )
-                Text("Ring", color = Color.White, fontSize = 11.sp)
-                Switch(
-                    checked = ui.showPedestal,
-                    onCheckedChange = { controller.setShowPedestal(it) },
-                )
+            Button(onClick = { controller.sendRemoteCommand("next_char") }) {
+                Text("Char ▶", fontSize = 10.sp)
+            }
+            Button(onClick = { controller.sendRemoteCommand("prev_clip") }) {
+                Text("◀ Clip", fontSize = 10.sp)
+            }
+            Button(onClick = { controller.sendRemoteCommand("toggle_play") }) {
+                Text(if (ui.isPlaying) "❚❚" else "▶", fontSize = 10.sp)
+            }
+            Button(onClick = { controller.sendRemoteCommand("next_clip") }) {
+                Text("Clip ▶", fontSize = 10.sp)
             }
         }
 
         Spacer(modifier = Modifier.height(1.dp))
 
-        // Connection helper bar (Auto-Scan Wi-Fi LAN / USB ADB Tunnel / Default PC LAN IP)
+        // Connection helper bar
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Button(onClick = { controller.triggerLanAutoScan() }) {
-                Text("Auto-Scan Wi-Fi", fontSize = 10.sp)
+                Text("Auto-Scan PC", fontSize = 10.sp)
             }
             Button(onClick = { controller.switchEndpointAndReconnect("http://192.168.10.50:3000") }) {
-                Text("LAN .10.50", fontSize = 10.sp)
+                Text("Wi-Fi .10.50", fontSize = 10.sp)
             }
             Button(onClick = { controller.switchEndpointAndReconnect("http://127.0.0.1:3000") }) {
                 Text("USB/ADB", fontSize = 10.sp)

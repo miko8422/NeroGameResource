@@ -581,7 +581,17 @@ const xrSession = {
   updatedAtMs: Date.now(),
   picoLastSeenMs: 0,
   picoClientLabel: '',
+  pcMasterLastSeenMs: 0,
 };
+
+function isWindowsPcMasterRequest(req, body = {}) {
+  if (body && body.clientRole === 'headset-browser') return false;
+  const ua = String(req.headers['user-agent'] || '');
+  if (/Pico|Oculus|Quest|Android|Mobile VR/i.test(ua)) return false;
+  if (/Windows NT|Macintosh|X11.*Linux/i.test(ua)) return true;
+  const ip = String(req.socket?.remoteAddress || '');
+  return ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
+}
 
 // Bootstrap default idle clip for immediate standalone PICO headset startup
 try {
@@ -605,6 +615,7 @@ try {
 function buildXrStatePayload() {
   const now = Date.now();
   const picoAgo = xrSession.picoLastSeenMs > 0 ? now - xrSession.picoLastSeenMs : -1;
+  const pcAgo = xrSession.pcMasterLastSeenMs > 0 ? now - xrSession.pcMasterLastSeenMs : -1;
   return {
     ok: true,
     assetRevision: xrSession.assetRevision,
@@ -630,6 +641,7 @@ function buildXrStatePayload() {
     picoConnected: picoAgo >= 0 && picoAgo < 6000,
     picoLastSeenMsAgo: picoAgo,
     picoClientLabel: xrSession.picoClientLabel,
+    pcMasterConnected: pcAgo >= 0 && pcAgo < 8000,
     lanUrls: getLanUrls(),
   };
 }
@@ -644,10 +656,11 @@ function serveStaticFile(res, baseDir, relPath) {
   const ext = path.extname(safePath).toLowerCase();
   const mime = MIME_TYPES[ext] || 'application/octet-stream';
   const stat = fs.statSync(safePath);
+  const cacheHdr = ext === '.glb' ? 'public, max-age=3600' : 'no-store, no-cache, must-revalidate';
   res.writeHead(200, {
     'Content-Type': mime,
     'Content-Length': stat.size,
-    'Cache-Control': ext === '.glb' ? 'public, max-age=3600' : 'no-cache',
+    'Cache-Control': cacheHdr,
   });
   fs.createReadStream(safePath).pipe(res);
 }
@@ -694,6 +707,13 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/xr/sync' && req.method === 'POST') {
       const body = await readJsonBody(req);
+      const fromWindowsPc = isWindowsPcMasterRequest(req, body);
+      if (fromWindowsPc) {
+        xrSession.pcMasterLastSeenMs = Date.now();
+      } else if (!body.allowHeadsetOverride) {
+        // Ignore non-PC browser syncs (e.g. PICO Browser open on headset) so Windows PC always drives the headset app!
+        return sendJson(res, 200, { ...buildXrStatePayload(), ignoredNonPcSync: true });
+      }
       const nextGame = body.game && GAMES[body.game] ? body.game : xrSession.game;
       const gameCfg = GAMES[nextGame];
       const nextCharId = typeof body.charId === 'string' && body.charId ? body.charId : xrSession.charId;
@@ -987,8 +1007,9 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`[NeroGameResource Multi-Game Web & PICO XR Showcase] Running at http://localhost:${PORT}`);
+// Dual-stack listen (accepts both IPv6 ::1 `http://localhost:3000` on Windows AND IPv4 `0.0.0.0:3000` LAN/ADB)
+server.listen(PORT, () => {
+  console.log(`[NeroGameResource Multi-Game Web & PICO XR Showcase] Running at http://localhost:${PORT} (Dual-Stack IPv4/IPv6)`);
   for (const lan of getLanUrls()) {
     console.log(`  [PICO XR LAN Endpoint] ${lan}`);
   }

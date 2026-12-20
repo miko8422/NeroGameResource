@@ -50,6 +50,7 @@ class XrSyncClient(context: Context) {
         val turntable: Boolean,
         val xrHeightCm: Int,
         val unscaledHeightMeters: Float,
+        val pcMasterConnected: Boolean,
     )
 
     data class MorphChannelTrack(
@@ -124,9 +125,9 @@ class XrSyncClient(context: Context) {
      */
     suspend fun autoConnectOrDiscover(): String? = withContext(Dispatchers.IO) {
         val candidates = linkedSetOf(
-            LOCALHOST_URL,
-            activeBaseUrl,
             DEFAULT_LAN_URL,
+            activeBaseUrl,
+            LOCALHOST_URL,
         )
         for (url in candidates) {
             if (probeServerUrl(url)) {
@@ -354,6 +355,7 @@ class XrSyncClient(context: Context) {
             turntable = j.optBoolean("turntable", false),
             xrHeightCm = j.optInt("xrHeightCm", 55).coerceIn(15, 200),
             unscaledHeightMeters = j.optDouble("unscaledHeightMeters", 1.66).toFloat().coerceIn(0.5f, 3.0f),
+            pcMasterConnected = j.optBoolean("pcMasterConnected", false),
         )
     }
 }

@@ -27,6 +27,7 @@ import com.pico.spatial.core.math.Quat
 import com.pico.spatial.core.math.Vector3
 import java.io.File
 import kotlin.math.PI
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
@@ -42,19 +43,35 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
- * 90 FPS Shared-Space Volumetric Avatar Controller (`ShowcaseSpatialController.kt`)
- * ---------------------------------------------------------------------------------
- * Renders all 58 playable characters and 34,520 animations from Arknights: Endfield &
- * Silver Palace inside a transparent `1.20m x 1.80m x 1.20m` PICO OS 6 Volumetric
- * `WindowContainer` right beside the user's streamed PC desktop screen.
+ * 90 FPS Shared-Space Volumetric Avatar & Free 3D Placement Controller (`ShowcaseSpatialController.kt`)
+ * -----------------------------------------------------------------------------------------------------
+ * Renders all 58 playable characters and 34,520 animations from Arknights: Endfield & Silver Palace
+ * inside a transparent `1.80m x 1.80m x 1.40m` PICO OS 6 Shared-Space Volumetric `WindowContainer`
+ * right beside the user's streamed Windows PC desktop screen.
+ *
+ * Supports independent bare-hand / controller 3D pinch-dragging & persistent placement of BOTH:
+ *   1. The 3D Avatar Model & Base Pedestal (`modelPosX`, `modelPosY`, `modelPosZ` + `Yaw` rotation)
+ *   2. The Floating XR Control Panel (`hudPosX`, `hudPosY`, `hudPosZ` + comfort inward yaw tilt)
  */
 class ShowcaseSpatialController(private val context: Context) {
 
+    enum class AvatarDragMode {
+        MOVE_3D,
+        ROTATE_YAW,
+    }
+
+    private enum class ActiveDragTarget {
+        NONE,
+        MODEL,
+        PANEL,
+    }
+
     data class UiSnapshot(
         val connected: Boolean = false,
+        val pcMasterActive: Boolean = false,
         val loadingAsset: Boolean = true,
         val serverUrl: String = "http://192.168.10.50:3000",
-        val statusText: String = "Connecting to PC Web Showcase (:3000)...",
+        val statusText: String = "Connecting to Windows PC Web Showcase (:3000)...",
         val gameId: String = "endfield",
         val gameTitle: String = "Arknights: Endfield",
         val charId: String = "chr_0004_pelica",
@@ -67,9 +84,11 @@ class ShowcaseSpatialController(private val context: Context) {
         val speed: Float = 1.0f,
         val turntable: Boolean = false,
         val heightCm: Int = 55,
-        val stageTrimCm: Int = 0,
         val showPedestal: Boolean = true,
         val showHud: Boolean = true,
+        val avatarDragMode: AvatarDragMode = AvatarDragMode.MOVE_3D,
+        val isDraggingModel: Boolean = false,
+        val isDraggingPanel: Boolean = false,
     )
 
     private data class BoundMorphBinding(
@@ -79,9 +98,19 @@ class ShowcaseSpatialController(private val context: Context) {
 
     companion object {
         private const val TAG = "ShowcaseSpatialCtrl"
+        private const val LAYOUT_PREFS = "nero_spatial_layout_v2"
+
+        private const val DEFAULT_MODEL_X = -0.20f
+        private const val DEFAULT_MODEL_Y = -0.36f
+        private const val DEFAULT_MODEL_Z = 0.00f
+
+        private const val DEFAULT_HUD_X = 0.42f
+        private const val DEFAULT_HUD_Y = -0.04f
+        private const val DEFAULT_HUD_Z = 0.14f
     }
 
     val syncClient = XrSyncClient(context)
+    private val layoutPrefs = context.getSharedPreferences(LAYOUT_PREFS, Context.MODE_PRIVATE)
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val _uiState = MutableStateFlow(
@@ -96,6 +125,12 @@ class ShowcaseSpatialController(private val context: Context) {
 
     private var activeModelEntity: Entity? = null
     private var hitCapsuleEntity: Entity? = null
+    private var pedestalGrabEntity: ModelEntity? = null
+    private var hudGrabBarEntity: ModelEntity? = null
+
+    private var pedestalOuterMat: UnlitMaterial? = null
+    private var hudGrabMat: UnlitMaterial? = null
+
     private var animHostEntity: Entity? = null
     private var activeAnimResource: AnimationResource? = null
     private var activePlayback: AnimationPlaybackController? = null
@@ -105,14 +140,24 @@ class ShowcaseSpatialController(private val context: Context) {
 
     private var unscaledHeightMeters: Float = 1.66f
     private var heightCm: Int = 55
-    private var stageTrimM: Float = 0f
     private var showPedestal: Boolean = true
     private var showHud: Boolean = true
 
-    private var currentYawRad: Float = 0f
-    private var targetYawRad: Float = 0f
+    // Persisted independent 3D placements inside the 1.80m x 1.80m x 1.40m volume
+    private var modelPosX: Float = layoutPrefs.getFloat("model_x", DEFAULT_MODEL_X)
+    private var modelPosY: Float = layoutPrefs.getFloat("model_y", DEFAULT_MODEL_Y)
+    private var modelPosZ: Float = layoutPrefs.getFloat("model_z", DEFAULT_MODEL_Z)
+
+    private var hudPosX: Float = layoutPrefs.getFloat("hud_x", DEFAULT_HUD_X)
+    private var hudPosY: Float = layoutPrefs.getFloat("hud_y", DEFAULT_HUD_Y)
+    private var hudPosZ: Float = layoutPrefs.getFloat("hud_z", DEFAULT_HUD_Z)
+
+    private var currentYawRad: Float = layoutPrefs.getFloat("model_yaw", 0f)
+    private var targetYawRad: Float = currentYawRad
     private var yawVelRad: Float = 0f
-    private var isDraggingRotate: Boolean = false
+
+    private var avatarDragMode: AvatarDragMode = AvatarDragMode.MOVE_3D
+    private var activeDragTarget: ActiveDragTarget = ActiveDragTarget.NONE
 
     private var isPlaying: Boolean = true
     private var loopClip: Boolean = true
@@ -133,21 +178,31 @@ class ShowcaseSpatialController(private val context: Context) {
         rootEntity.addChild(hudAnchor)
 
         buildHolographicStagePedestal()
+        buildPanel3DGrabHandle()
         updateSpatialTransforms()
     }
 
+    private fun saveLayoutToPrefs() {
+        layoutPrefs.edit()
+            .putFloat("model_x", modelPosX)
+            .putFloat("model_y", modelPosY)
+            .putFloat("model_z", modelPosZ)
+            .putFloat("model_yaw", targetYawRad)
+            .putFloat("hud_x", hudPosX)
+            .putFloat("hud_y", hudPosY)
+            .putFloat("hud_z", hudPosZ)
+            .apply()
+    }
+
     /**
-     * Automatically places desk/companion sizes (<= 85 cm) comfortably near eye/monitor level
-     * (`-0.36m`) inside the 1.80m volume, and drops full/half scale (> 85 cm) lower (`-0.84m`)
-     * so tall 1.65m life-size avatars fit head-to-toe inside the Shared-Space volume!
+     * Clamps vertical model position so even if the user switches to `1.65m` Life-Size,
+     * the avatar fits inside the `1.80m` volume without clipping off the top, while
+     * preserving their custom dragged `modelPosY` for desk/companion sizes!
      */
-    private fun effectiveStageFloorY(): Float {
-        val autoBase = when {
-            heightCm >= 135 -> -0.84f
-            heightCm >= 85 -> -0.58f
-            else -> -0.36f
-        }
-        return (autoBase + stageTrimM).coerceIn(-0.88f, 0.45f)
+    private fun effectiveModelFloorY(): Float {
+        val figHeightM = heightCm * 0.01f
+        val maxAllowedFloorY = (0.86f - figHeightM).coerceAtLeast(-0.86f)
+        return modelPosY.coerceIn(-0.86f, maxAllowedFloorY.coerceAtLeast(0.15f))
     }
 
     private fun modelScale(): Float {
@@ -178,63 +233,155 @@ class ShowcaseSpatialController(private val context: Context) {
 
     private fun buildHolographicStagePedestal() {
         runCatching {
-            val outerGoldMat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
+            val outerMat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
                 setBaseColor(Color4(0.94f, 0.77f, 0.24f, 1.0f))
-                setOpacity(0.32f)
+                setOpacity(0.36f)
                 setDepthWrite(false)
             }
+            pedestalOuterMat = outerMat
+
             val innerCyanMat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
                 setBaseColor(Color4(0.28f, 0.79f, 0.91f, 1.0f))
-                setOpacity(0.22f)
+                setOpacity(0.25f)
                 setDepthWrite(false)
             }
-            val outerDisc = ModelEntity(MeshResource.createCylinder(0.26f, 0.003f), outerGoldMat)
-            setEntityTransform(outerDisc, Vector3(0f, 0.0015f, 0f))
+
+            // Make the outer pedestal disc grabbable in 3D like a figurine base!
+            val outerDisc = ModelEntity(MeshResource.createCylinder(0.26f, 0.006f), outerMat).apply {
+                setName("PedestalGrabDisc")
+                val shape = ShapeResource.createBox(Vector3(0.52f, 0.035f, 0.52f))
+                components.set(
+                    CollisionComponent(
+                        listOf(shape),
+                        PhysicsMaterialResource(0.5f, 0.5f, 0.0f),
+                        CollisionResponseMode.TRIGGER_LITE,
+                        CollisionFilter.COLLISION_FILTER_DEFAULT,
+                        CollisionInfoDetailLevel.BRIEF,
+                    )
+                )
+                components.set(InteractableComponent())
+                components.set(HoverEffectComponent())
+            }
+            setEntityTransform(outerDisc, Vector3(0f, 0.003f, 0f))
+            pedestalGrabEntity = outerDisc
             pedestalGroup.addChild(outerDisc)
 
-            val innerDisc = ModelEntity(MeshResource.createCylinder(0.18f, 0.004f), innerCyanMat)
-            setEntityTransform(innerDisc, Vector3(0f, 0.0025f, 0f))
+            val innerDisc = ModelEntity(MeshResource.createCylinder(0.18f, 0.005f), innerCyanMat)
+            setEntityTransform(innerDisc, Vector3(0f, 0.004f, 0f))
             pedestalGroup.addChild(innerDisc)
         }.onFailure {
             Log.w(TAG, "Pedestal init warning: ${it.message}")
         }
     }
 
+    /**
+     * Physical 3D glowing grab bar attached directly above the Floating XR HUD Panel so the user
+     * can pinch-drag the panel freely across all 3 axes (X, Y, AND Z depth!) with bare hands or
+     * controller ray in Shared Space!
+     */
+    private fun buildPanel3DGrabHandle() {
+        runCatching {
+            val mat = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
+                setBaseColor(Color4(0.28f, 0.82f, 0.96f, 1.0f))
+                setOpacity(0.72f)
+                setDepthWrite(false)
+            }
+            hudGrabMat = mat
+
+            val grabBar = ModelEntity(
+                MeshResource.createBox(Vector3(0.24f, 0.026f, 0.022f), 0.010f),
+                mat,
+            ).apply {
+                setName("Hud3DGrabHandleBar")
+                val shape = ShapeResource.createBox(Vector3(0.32f, 0.055f, 0.065f))
+                components.set(
+                    CollisionComponent(
+                        listOf(shape),
+                        PhysicsMaterialResource(0.5f, 0.5f, 0.0f),
+                        CollisionResponseMode.TRIGGER_LITE,
+                        CollisionFilter.COLLISION_FILTER_DEFAULT,
+                        CollisionInfoDetailLevel.BRIEF,
+                    )
+                )
+                components.set(InteractableComponent())
+                components.set(HoverEffectComponent())
+            }
+            hudGrabBarEntity = grabBar
+            hudAnchor.addChild(grabBar)
+        }.onFailure {
+            Log.w(TAG, "HUD 3D grab handle warning: ${it.message}")
+        }
+    }
+
+    private fun refreshDragHighlightColors() {
+        runCatching {
+            if (activeDragTarget == ActiveDragTarget.MODEL) {
+                pedestalOuterMat?.setBaseColor(Color4(0.20f, 0.95f, 0.65f, 1.0f))
+                pedestalOuterMat?.setOpacity(0.72f)
+            } else {
+                pedestalOuterMat?.setBaseColor(Color4(0.94f, 0.77f, 0.24f, 1.0f))
+                pedestalOuterMat?.setOpacity(0.36f)
+            }
+
+            if (activeDragTarget == ActiveDragTarget.PANEL) {
+                hudGrabMat?.setBaseColor(Color4(0.20f, 0.95f, 0.65f, 1.0f))
+                hudGrabMat?.setOpacity(0.92f)
+            } else {
+                hudGrabMat?.setBaseColor(Color4(0.28f, 0.82f, 0.96f, 1.0f))
+                hudGrabMat?.setOpacity(0.72f)
+            }
+        }
+    }
+
     private fun updateSpatialTransforms() {
-        val stageY = effectiveStageFloorY()
+        val stageY = effectiveModelFloorY()
         val s = modelScale()
         val pedestalScale = (heightCm / 55f).coerceIn(0.45f, 1.85f)
 
         setEntityTransform(
             avatarAnchor,
-            Vector3(0f, stageY, 0f),
+            Vector3(modelPosX, stageY, modelPosZ),
             quatFromYaw(currentYawRad),
             Vector3(s, s, s),
         )
 
-        pedestalGroup.enabled = showPedestal
+        pedestalGroup.enabled = showPedestal || activeDragTarget == ActiveDragTarget.MODEL
         setEntityTransform(
             pedestalGroup,
-            Vector3(0f, stageY, 0f),
+            Vector3(modelPosX, stageY, modelPosZ),
             Quat.identity(),
             Vector3(pedestalScale, 1f, pedestalScale),
         )
 
-        // Float collapsible XR HUD to the right edge so center 3D avatar silhouette stays unobstructed
-        val hudY = (stageY + (heightCm * 0.0055f).coerceIn(0.24f, 0.85f)).coerceIn(-0.45f, 0.42f)
+        // Gently angle the floating panel inward toward the user's seat as it moves left/right!
+        val comfortHudYaw = atan2(-hudPosX, 1.05f).coerceIn(-0.52f, 0.52f)
         setEntityTransform(
             hudAnchor,
-            Vector3(0.36f, hudY, 0.12f),
+            Vector3(hudPosX, hudPosY, hudPosZ),
+            quatFromYaw(comfortHudYaw),
+            Vector3.ONE,
         )
+
+        // Position the 3D grab handle bar neatly above the expanded card or collapsed mini pill
+        hudGrabBarEntity?.let { bar ->
+            val barOffsetY = if (showHud) 0.235f else 0.048f
+            val barScaleX = if (showHud) 1.0f else 0.48f
+            setEntityTransform(
+                bar,
+                Vector3(0f, barOffsetY, 0.008f),
+                Quat.identity(),
+                Vector3(barScaleX, 1f, 1f),
+            )
+        }
     }
 
     /**
-     * Starts continuous background polling of `/api/xr/state` on the PC Web Showcase (`:3000`).
+     * Starts continuous background polling of `/api/xr/state` on the Windows PC Web Showcase (`:3000`).
      */
     suspend fun runLiveSyncLoop() {
         _uiState.update {
             it.copy(
-                statusText = "Searching for PC Web Showcase (:3000)...",
+                statusText = "Connecting to Windows PC (:3000)...",
                 serverUrl = syncClient.activeBaseUrl,
             )
         }
@@ -244,7 +391,7 @@ class ShowcaseSpatialController(private val context: Context) {
                 it.copy(
                     connected = true,
                     serverUrl = discovered,
-                    statusText = "Connected to $discovered",
+                    statusText = "Connected to Windows PC ($discovered)",
                 )
             }
         }
@@ -255,18 +402,17 @@ class ShowcaseSpatialController(private val context: Context) {
             stateRes.onSuccess { remote ->
                 consecutiveFailures = 0
                 handleRemoteState(remote)
-            }.onFailure { err ->
+            }.onFailure {
                 consecutiveFailures++
                 if (consecutiveFailures >= 4) {
                     _uiState.update {
                         it.copy(
                             connected = false,
-                            statusText = "Waiting for PC server (${syncClient.activeBaseUrl})...",
+                            statusText = "Waiting for Windows PC (${syncClient.activeBaseUrl})...",
                         )
                     }
                 }
                 if (consecutiveFailures == 8) {
-                    // Automatic background re-discovery if PC IP or adb tunnel changed
                     syncClient.autoConnectOrDiscover()?.let { found ->
                         _uiState.update { it.copy(serverUrl = found) }
                     }
@@ -281,6 +427,7 @@ class ShowcaseSpatialController(private val context: Context) {
         _uiState.update {
             it.copy(
                 connected = true,
+                pcMasterActive = remote.pcMasterConnected,
                 serverUrl = syncClient.activeBaseUrl,
                 gameId = remote.game,
                 gameTitle = remote.gameTitle,
@@ -296,7 +443,7 @@ class ShowcaseSpatialController(private val context: Context) {
             )
         }
 
-        // Apply lightweight live playback/scrub/height changes immediately (< 30 ms, zero reload!)
+        // Apply live playback/scrub/height changes immediately (< 30 ms, zero reload!)
         if (remote.playbackRevision != appliedPlaybackRevision) {
             appliedPlaybackRevision = remote.playbackRevision
             turntableEnabled = remote.turntable
@@ -348,7 +495,6 @@ class ShowcaseSpatialController(private val context: Context) {
             val glbRes = syncClient.downloadSyncedAvatarGlb(targetRev, outGlb)
             val morphRes = syncClient.fetchMorphTimeline(targetRev)
 
-            // If user already clicked another clip while downloading, skip stale load cleanly
             if (loadingAssetRevision != targetRev) return@launch
 
             glbRes.onSuccess { stagedGlb ->
@@ -356,7 +502,6 @@ class ShowcaseSpatialController(private val context: Context) {
                     val loaded = Entity.loadSuspend(stagedGlb)
                     loaded.setName("SyncedAvatar_$targetRev")
 
-                    // Locate baked `xr_active_clip` AnimationResource
                     var host: Entity = loaded
                     var chosenAnim: AnimationResource? = null
                     val directAnims = loaded.getAnimationResources()
@@ -373,7 +518,6 @@ class ShowcaseSpatialController(private val context: Context) {
                         }
                     }
 
-                    // Bind BlendShapeControllerComponent on all morph-capable SkinnedMesh entities
                     val timeline = morphRes.getOrNull()
                     val bindings = ArrayList<BoundMorphBinding>()
                     if (timeline != null && timeline.meshes.isNotEmpty()) {
@@ -396,14 +540,12 @@ class ShowcaseSpatialController(private val context: Context) {
                         }
                     }
 
-                    // Soft ground contact shadow under boots
                     loaded.components.set(GroundShadowComponent(true, true, false))
 
-                    // Unscaled capsule collider under scaled avatarAnchor for bare-hand 3D drag rotation & tap!
                     val capH = remote.unscaledHeightMeters.coerceIn(1.0f, 2.2f)
                     val capsule = Entity().apply {
                         setName("AvatarTouchCollider")
-                        val shape = ShapeResource.createCapsule(0.36f, (capH - 0.65f).coerceAtLeast(0.4f))
+                        val shape = ShapeResource.createCapsule(0.38f, (capH - 0.65f).coerceAtLeast(0.4f))
                         components.set(
                             CollisionComponent(
                                 listOf(shape),
@@ -419,7 +561,6 @@ class ShowcaseSpatialController(private val context: Context) {
                     setEntityTransform(capsule, Vector3(0f, capH * 0.5f, 0f))
                     loaded.addChild(capsule)
 
-                    // Atomic swap: remove previous avatar Entity and attach newly loaded Entity on the same frame!
                     activePlayback?.let { runCatching { it.stop(); it.close() } }
                     activePlayback = null
                     activeModelEntity?.let { old ->
@@ -459,10 +600,7 @@ class ShowcaseSpatialController(private val context: Context) {
                             statusText = "Live · ${remote.charName}",
                         )
                     }
-                    Log.i(
-                        TAG,
-                        "Loaded rev=$targetRev ${remote.charId} clip=${remote.bodyClip} face=${remote.facialClip} morphMeshes=${bindings.size}"
-                    )
+                    Log.i(TAG, "Loaded rev=$targetRev ${remote.charId} clip=${remote.bodyClip}")
                 } catch (t: Throwable) {
                     Log.e(TAG, "Entity.loadSuspend failed for rev=$targetRev: ${t.message}", t)
                     loadingAssetRevision = -1
@@ -527,11 +665,6 @@ class ShowcaseSpatialController(private val context: Context) {
         }
     }
 
-    /**
-     * Evaluates 30 Hz sidecar morph tracks with linear interpolation at 90 FPS onto all
-     * bound `BlendShapeControllerComponent`s (supports both Silver Palace 116-morph faces
-     * and Endfield multi-mesh brow/ear/face morphs).
-     */
     private fun evaluateMorphWeightsAtTime(timeSec: Float) {
         val timeline = activeMorphTimeline ?: return
         if (morphBindings.isEmpty() || timeline.frameCount <= 0) return
@@ -570,24 +703,19 @@ class ShowcaseSpatialController(private val context: Context) {
         return r
     }
 
-    /**
-     * 90 FPS frame tick driven from Compose `withFrameNanos`.
-     */
     fun tickFrame(dtRaw: Float) {
         val dt = dtRaw.coerceIn(0.001f, 0.05f)
 
-        if (turntableEnabled && !isDraggingRotate) {
+        if (turntableEnabled && activeDragTarget != ActiveDragTarget.MODEL) {
             targetYawRad = normalizeAngleRad(targetYawRad + dt * 0.65f)
         }
 
-        // Critically damped angular spring for silky bare-hand 3D rotation
-        val omega = if (isDraggingRotate) 18f else 9.5f
+        val omega = if (activeDragTarget == ActiveDragTarget.MODEL) 18f else 9.5f
         val diff = normalizeAngleRad(targetYawRad - currentYawRad)
         val accel = (omega * omega) * diff - (2f * omega) * yawVelRad
         yawVelRad += accel * dt
         currentYawRad = normalizeAngleRad(currentYawRad + yawVelRad * dt)
 
-        // Ensure looping animations never stall at clip end
         val ctrl = activePlayback
         if (ctrl != null) {
             if (loopClip && isPlaying && runCatching { ctrl.isComplete() }.getOrDefault(false)) {
@@ -607,52 +735,158 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     // =========================================================================
-    // BARE-HAND / CONTROLLER 3D GESTURES & SPATIAL HUD ACTIONS
+    // FREE 3D MODEL & 3D PANEL DRAGGING + PERSISTENT PLACEMENT
     // =========================================================================
 
-    private fun isAvatarEntity(entity: Entity?): Boolean {
+    private fun isHudHierarchyEntity(entity: Entity?): Boolean {
         var cur = entity
         while (cur != null) {
-            if (cur == avatarAnchor || cur == activeModelEntity || cur == hitCapsuleEntity) return true
+            if (cur == hudAnchor || cur == hudGrabBarEntity) return true
+            cur = cur.getParent()
+        }
+        return false
+    }
+
+    private fun isAvatarOrPedestalEntity(entity: Entity?): Boolean {
+        var cur = entity
+        while (cur != null) {
+            if (cur == avatarAnchor ||
+                cur == activeModelEntity ||
+                cur == hitCapsuleEntity ||
+                cur == pedestalGroup ||
+                cur == pedestalGrabEntity
+            ) {
+                return true
+            }
             cur = cur.getParent()
         }
         return false
     }
 
     fun handleSpatialTap(hitEntity: Entity?) {
-        if (isAvatarEntity(hitEntity)) {
+        if (isAvatarOrPedestalEntity(hitEntity) && hitEntity != pedestalGrabEntity) {
             sendRemoteCommand("toggle_play")
         }
     }
 
     fun handleDragStart(hitEntity: Entity?) {
-        if (hitEntity == null || isAvatarEntity(hitEntity)) {
-            isDraggingRotate = true
+        activeDragTarget = when {
+            isHudHierarchyEntity(hitEntity) -> ActiveDragTarget.PANEL
+            isAvatarOrPedestalEntity(hitEntity) -> ActiveDragTarget.MODEL
+            else -> ActiveDragTarget.NONE
+        }
+        refreshDragHighlightColors()
+        _uiState.update {
+            it.copy(
+                isDraggingModel = activeDragTarget == ActiveDragTarget.MODEL,
+                isDraggingPanel = activeDragTarget == ActiveDragTarget.PANEL,
+            )
         }
     }
 
-    fun handleDragDelta(dxMeters: Float, dyMeters: Float) {
-        if (!isDraggingRotate) return
-        targetYawRad = normalizeAngleRad(targetYawRad + dxMeters * 5.2f)
-        stageTrimM = (stageTrimM + dyMeters * 0.35f).coerceIn(-0.55f, 0.65f)
-        _uiState.update { it.copy(stageTrimCm = (stageTrimM * 100f).toInt()) }
-        updateSpatialTransforms()
+    /**
+     * Applies 3D spatial drag deltas (`+X` Right, `+Y` Up, `+Z` Toward Viewer in meters).
+     */
+    fun handleDragDelta(dxMeters: Float, dyMeters: Float, dzMeters: Float) {
+        when (activeDragTarget) {
+            ActiveDragTarget.PANEL -> {
+                hudPosX = (hudPosX + dxMeters).coerceIn(-0.82f, 0.82f)
+                hudPosY = (hudPosY + dyMeters).coerceIn(-0.80f, 0.72f)
+                hudPosZ = (hudPosZ + dzMeters).coerceIn(-0.62f, 0.62f)
+                updateSpatialTransforms()
+            }
+
+            ActiveDragTarget.MODEL -> {
+                if (avatarDragMode == AvatarDragMode.MOVE_3D) {
+                    modelPosX = (modelPosX + dxMeters).coerceIn(-0.82f, 0.82f)
+                    modelPosY = (modelPosY + dyMeters).coerceIn(-0.86f, 0.60f)
+                    modelPosZ = (modelPosZ + dzMeters).coerceIn(-0.62f, 0.62f)
+                } else {
+                    targetYawRad = normalizeAngleRad(targetYawRad + dxMeters * 5.2f)
+                    modelPosY = (modelPosY + dyMeters * 0.45f).coerceIn(-0.86f, 0.60f)
+                }
+                updateSpatialTransforms()
+            }
+
+            ActiveDragTarget.NONE -> Unit
+        }
     }
 
     fun handleDragEnd() {
-        isDraggingRotate = false
+        if (activeDragTarget != ActiveDragTarget.NONE) {
+            saveLayoutToPrefs()
+        }
+        activeDragTarget = ActiveDragTarget.NONE
+        refreshDragHighlightColors()
+        _uiState.update {
+            it.copy(isDraggingModel = false, isDraggingPanel = false)
+        }
     }
 
-    fun resetFacingAndTrim() {
-        targetYawRad = 0f
-        stageTrimM = 0f
-        _uiState.update { it.copy(stageTrimCm = 0) }
+    /**
+     * 2D Compose header drag callback inside `AttachmentPanel("xr_hud")` so grabbing the card's
+     * header banner directly also moves the panel smoothly in 3D space!
+     */
+    fun handleComposePanelHeaderDragStart() {
+        activeDragTarget = ActiveDragTarget.PANEL
+        refreshDragHighlightColors()
+        _uiState.update { it.copy(isDraggingPanel = true) }
+    }
+
+    fun handleComposePanelHeaderDragDelta(dxMeters: Float, dyMeters: Float) {
+        val yaw = atan2(-hudPosX, 1.05f).coerceIn(-0.52f, 0.52f)
+        hudPosX = (hudPosX + dxMeters * cos(yaw)).coerceIn(-0.82f, 0.82f)
+        hudPosY = (hudPosY + dyMeters).coerceIn(-0.80f, 0.72f)
+        hudPosZ = (hudPosZ - dxMeters * sin(yaw)).coerceIn(-0.62f, 0.62f)
         updateSpatialTransforms()
     }
 
-    fun adjustStageTrimCm(deltaCm: Int) {
-        stageTrimM = (stageTrimM + deltaCm * 0.01f).coerceIn(-0.55f, 0.65f)
-        _uiState.update { it.copy(stageTrimCm = (stageTrimM * 100f).toInt()) }
+    fun handleComposePanelHeaderDragEnd() {
+        saveLayoutToPrefs()
+        activeDragTarget = ActiveDragTarget.NONE
+        refreshDragHighlightColors()
+        _uiState.update { it.copy(isDraggingPanel = false) }
+    }
+
+    fun nudgePanelDepthMeters(dzMeters: Float) {
+        hudPosZ = (hudPosZ + dzMeters).coerceIn(-0.62f, 0.62f)
+        saveLayoutToPrefs()
+        updateSpatialTransforms()
+    }
+
+    fun toggleAvatarDragMode() {
+        avatarDragMode = if (avatarDragMode == AvatarDragMode.MOVE_3D) {
+            AvatarDragMode.ROTATE_YAW
+        } else {
+            AvatarDragMode.MOVE_3D
+        }
+        _uiState.update { it.copy(avatarDragMode = avatarDragMode) }
+    }
+
+    fun rotateAvatarByDegrees(degDelta: Float) {
+        targetYawRad = normalizeAngleRad(targetYawRad + (degDelta * (PI.toFloat() / 180f)))
+        saveLayoutToPrefs()
+        updateSpatialTransforms()
+    }
+
+    fun faceAvatarFront() {
+        // Angle avatar gently toward the user from wherever she is placed
+        targetYawRad = atan2(-modelPosX, (1.10f - modelPosZ).coerceAtLeast(0.3f))
+        saveLayoutToPrefs()
+        updateSpatialTransforms()
+    }
+
+    fun resetAllLayoutPlacements() {
+        modelPosX = DEFAULT_MODEL_X
+        modelPosY = DEFAULT_MODEL_Y
+        modelPosZ = DEFAULT_MODEL_Z
+        targetYawRad = 0f
+
+        hudPosX = DEFAULT_HUD_X
+        hudPosY = DEFAULT_HUD_Y
+        hudPosZ = DEFAULT_HUD_Z
+
+        saveLayoutToPrefs()
         updateSpatialTransforms()
     }
 
@@ -675,6 +909,7 @@ class ShowcaseSpatialController(private val context: Context) {
     fun setShowHud(visible: Boolean) {
         showHud = visible
         _uiState.update { it.copy(showHud = visible) }
+        updateSpatialTransforms()
     }
 
     fun sendRemoteCommand(action: String) {
@@ -698,7 +933,7 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     fun triggerLanAutoScan() {
-        _uiState.update { it.copy(statusText = "Scanning Wi-Fi LAN for :3000...") }
+        _uiState.update { it.copy(statusText = "Scanning Wi-Fi LAN for Windows PC (:3000)...") }
         ioScope.launch {
             val found = syncClient.autoDiscoverLanServer()
             if (found != null) {
@@ -708,14 +943,14 @@ class ShowcaseSpatialController(private val context: Context) {
                     it.copy(
                         connected = true,
                         serverUrl = found,
-                        statusText = "Discovered $found!",
+                        statusText = "Discovered Windows PC ($found)!",
                     )
                 }
             } else {
                 _uiState.update {
                     it.copy(
                         connected = false,
-                        statusText = "No :3000 server found on LAN. Check PC firewall or run deploy-pico.ps1.",
+                        statusText = "No :3000 server found on LAN.",
                     )
                 }
             }

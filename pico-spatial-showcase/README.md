@@ -10,8 +10,9 @@ On PICO OS 6, entering a browser `WebXR` session (`immersive-ar` or `immersive-v
 
 By building on **`PICO Spatial SDK 6.3.4` Shared-Space Volumetric `WindowContainer` (`pico.spatial.windowcontainer.style = 2`, `enableMaterialBackground = false`)**:
 - Your **PC Streaming screen** stays completely visible and interactive in front of you.
-- A transparent **`1.20m × 1.80m × 1.20m` stereoscopic 3D Volumetric stage** floats right beside your streamed PC monitor (drag the PICO bottom window bar to position it anywhere on your desk or room floor).
-- Whenever you click any of the **58 playable characters** (`37` *Arknights: Endfield* operators + `21` *Silver Palace* heroes), select any of the **34,520 movement or layered facial animations**, scrub the timeline, change playback speed (`0.25x–2.0x`), or switch **Anime Cel** vs **Standard PBR** on your streamed PC browser (`http://localhost:3000`), the **true 3D stereoscopic character standing beside your screen updates automatically in real time**!
+- A transparent **`1.80m × 1.80m × 1.40m` stereoscopic 3D Volumetric workspace** floats right beside your streamed PC monitor.
+- Both the **3D Avatar Model** and the **Floating XR Control Panel** can be **freely pinch-dragged in 3D `(X, Y, Z)`** and placed anywhere comfortable around your desk or monitor (positions are automatically saved across sessions).
+- Whenever you click any of the **58 playable characters** (`37` *Arknights: Endfield* operators + `21` *Silver Palace* heroes), select any of the **34,520 movement or layered facial animations**, scrub the timeline, change playback speed (`0.25x–2.0x`), or switch **Anime Cel** vs **Standard PBR** on your **Windows PC browser (`http://localhost:3000`, authoritative `PC Master`)**, the **true 3D stereoscopic character standing beside your screen updates automatically in real time**!
 
 ---
 
@@ -22,10 +23,10 @@ By building on **`PICO Spatial SDK 6.3.4` Shared-Space Volumetric `WindowContain
    - On-the-fly `xr-glb-builder.mjs` server pipeline transcodes `EXT_texture_webp` textures into cached alpha-preserving PNG/JPEG core glTF 2.0 assets and injects any decoded `EFA2` body motion + layered facial bone & morph tracks in **~15 ms**.
 2. **90 FPS Multi-Mesh Facial `BlendShapeControllerComponent` + Skeletal Playback:**
    - Plays full-body skeletal animations via `AnimationPlaybackController` (`pause`, `resume`, `setSpeed`, real-time timeline `setTime` scrubbing) while interpolating 30 Hz FACS & UE5 `MorphTarget` facial curves at 90 FPS across all morph-enabled `SkinnedMesh` entities.
-3. **Bare-Hand & Controller 3D Inspection + Collapsible Spatial HUD (`⚙ XR HUD`):**
-   - **Pinch-drag horizontally** anywhere on the 3D character to spin 360° in stereo 3D; drag vertically to fine-trim stage height.
-   - **Tap** the 3D character to toggle `Play / Pause`.
-   - Floating **`⚙ XR HUD`** lets you switch games, step `◀ Char ▶` / `◀ Clip ▶`, choose physical figure size (`35cm Desk`, `55cm Table`, `1.0m Half`, `1.65m Life-Size`), toggle `Spin` turntable or holographic `Ring`, and collapse (`Hide`) to a tiny unobtrusive pill.
+3. **Independent 3D Dragging & Placement of Both Model & Panel (`⚙ XR HUD`):**
+   - **Drag the 3D Avatar Model (`Avatar Drag: 🖐 Move 3D`):** Pinch-drag the 3D character or its glowing base pedestal ring to move it freely Left/Right (`X`), Up/Down (`Y`), and Closer/Further (`Z`); tap `Avatar Drag: 🔄 Rotate` (or `⟲` / `Face Me` / `⟳`) to adjust facing angle.
+   - **Drag the Floating Control Panel:** Pinch-drag the glowing cyan 3D handle bar above the panel (in full 3D `X, Y, Z`) or drag the `"⠿ Drag Here to Move Panel"` header strip directly (`Panel Closer` / `Panel Further` / `Reset Pos` also available).
+   - **Tap** the 3D character to toggle `Play / Pause`, or tap `Hide` to collapse the panel into a draggable mini `⚙ XR HUD` pill.
 
 ---
 

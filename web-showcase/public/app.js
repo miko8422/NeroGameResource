@@ -56,9 +56,25 @@ const el = {
   picoXrPill: document.getElementById('picoXrPill'),
   statPicoXr: document.getElementById('statPicoXr'),
   chkXrAutoSync: document.getElementById('chkXrAutoSync'),
+  lblXrSyncRole: document.getElementById('lblXrSyncRole'),
   lblXrEndpoint: document.getElementById('lblXrEndpoint'),
   lblXrHeight: document.getElementById('lblXrHeight'),
 };
+
+// Detect whether this browser is the Windows/Desktop PC Master vs a VR Headset Browser (e.g. PICO Browser)
+const IS_HEADSET_BROWSER =
+  /Pico|Oculus|Quest|Android|Mobile VR/i.test(navigator.userAgent) ||
+  (!/Windows NT|Macintosh|X11.*Linux/i.test(navigator.userAgent) &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1');
+
+if (el.chkXrAutoSync) {
+  // Default ON for Windows PC Master; default OFF on headset browser so headset web tabs never hijack Windows PC!
+  el.chkXrAutoSync.checked = !IS_HEADSET_BROWSER;
+}
+if (el.lblXrSyncRole) {
+  el.lblXrSyncRole.textContent = IS_HEADSET_BROWSER ? 'HMD Override' : 'PC Master';
+}
 
 // ---------------------------------------------------------------------------
 // Three.js Scene, Renderer, Lights & OutlineEffect Setup
@@ -288,6 +304,8 @@ function pushXrSync(isScrub = false) {
   }
   const curTime = state.activeAction ? (state.activeAction.time % Math.max(0.0001, state.activeDuration)) : 0;
   const payload = {
+    clientRole: IS_HEADSET_BROWSER ? 'headset-browser' : 'windows-pc',
+    allowHeadsetOverride: IS_HEADSET_BROWSER && Boolean(el.chkXrAutoSync?.checked),
     game: state.activeGame,
     charId: state.activeChar.charId,
     charName: state.activeChar.cnName
@@ -381,6 +399,28 @@ async function pollXrStatusAndRemoteCommands() {
         }
       } finally {
         state.applyingRemoteSync = false;
+      }
+      return;
+    }
+
+    // Authoritative Windows PC Master Heartbeat: if server restarted or drifted from what's on this Windows PC screen, re-push automatically!
+    if (
+      !IS_HEADSET_BROWSER &&
+      el.chkXrAutoSync?.checked &&
+      state.activeChar &&
+      !state.applyingRemoteSync
+    ) {
+      const wantFacial = state.activeFacialClipName || null;
+      const srvFacial = xr.facialClip || null;
+      const outOfSync =
+        !xr.pcMasterConnected ||
+        xr.game !== state.activeGame ||
+        xr.charId !== state.activeChar.charId ||
+        (state.activeClipName && xr.bodyClip !== state.activeClipName) ||
+        srvFacial !== wantFacial ||
+        xr.shaderMode !== state.shaderMode;
+      if (outOfSync) {
+        pushXrSync(false);
       }
     }
   } catch {
