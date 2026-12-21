@@ -5,6 +5,7 @@ import android.util.Log
 import java.io.File
 import java.net.Inet4Address
 import java.net.NetworkInterface
+import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -31,8 +32,11 @@ import org.json.JSONObject
 class XrSyncClient(context: Context) {
 
     data class XrRemoteState(
+        val serverBootId: String,
+        val assetSignature: String,
         val assetRevision: Int,
         val playbackRevision: Int,
+        val triggerNonce: Int,
         val game: String,
         val gameTitle: String,
         val charId: String,
@@ -90,13 +94,15 @@ class XrSyncClient(context: Context) {
         .build()
 
     private val pollClient = OkHttpClient.Builder()
-        .connectTimeout(1200, TimeUnit.MILLISECONDS)
-        .readTimeout(2500, TimeUnit.MILLISECONDS)
+        .connectTimeout(1500, TimeUnit.MILLISECONDS)
+        .readTimeout(3500, TimeUnit.MILLISECONDS)
+        .retryOnConnectionFailure(true)
         .build()
 
     private val downloadClient = OkHttpClient.Builder()
-        .connectTimeout(3000, TimeUnit.MILLISECONDS)
+        .connectTimeout(3500, TimeUnit.MILLISECONDS)
         .readTimeout(45, TimeUnit.SECONDS)
+        .retryOnConnectionFailure(true)
         .build()
 
     @Volatile
@@ -244,12 +250,27 @@ class XrSyncClient(context: Context) {
             }
         }
 
-    suspend fun downloadSyncedAvatarGlb(rev: Int, outFile: File): Result<File> =
+    private fun buildAssetQueryString(remote: XrRemoteState): String {
+        fun enc(s: String): String = URLEncoder.encode(s, "UTF-8")
+        return buildString {
+            append("rev=").append(remote.assetRevision)
+            append("&sig=").append(enc(remote.assetSignature))
+            append("&game=").append(enc(remote.game))
+            append("&charId=").append(enc(remote.charId))
+            append("&bodyClip=").append(enc(remote.bodyClip ?: ""))
+            append("&facialClip=").append(enc(remote.facialClip ?: ""))
+            append("&shaderMode=").append(enc(remote.shaderMode))
+            append("&lockRootXZ=1")
+        }
+    }
+
+    suspend fun downloadSyncedAvatarGlb(remote: XrRemoteState, outFile: File): Result<File> =
         withContext(Dispatchers.IO) {
             runCatching {
                 val tmpFile = File(outFile.parentFile, "${outFile.name}.part")
+                val qs = buildAssetQueryString(remote)
                 val req = Request.Builder()
-                    .url("$activeBaseUrl/api/xr/synced-avatar.glb?rev=$rev")
+                    .url("$activeBaseUrl/api/xr/synced-avatar.glb?$qs")
                     .get()
                     .build()
                 downloadClient.newCall(req).execute().use { resp ->
@@ -272,11 +293,12 @@ class XrSyncClient(context: Context) {
             }
         }
 
-    suspend fun fetchMorphTimeline(rev: Int): Result<MorphTimeline> =
+    suspend fun fetchMorphTimeline(remote: XrRemoteState): Result<MorphTimeline> =
         withContext(Dispatchers.IO) {
             runCatching {
+                val qs = buildAssetQueryString(remote)
                 val req = Request.Builder()
-                    .url("$activeBaseUrl/api/xr/morph-timeline?rev=$rev")
+                    .url("$activeBaseUrl/api/xr/morph-timeline?$qs")
                     .get()
                     .build()
                 downloadClient.newCall(req).execute().use { resp ->
@@ -335,17 +357,28 @@ class XrSyncClient(context: Context) {
     private fun parseRemoteState(j: JSONObject): XrRemoteState {
         val bodyRaw = if (j.isNull("bodyClip")) null else j.optString("bodyClip", "").ifBlank { null }
         val faceRaw = if (j.isNull("facialClip")) null else j.optString("facialClip", "").ifBlank { null }
+        val rev = j.optInt("assetRevision", 1)
+        val bootId = j.optString("serverBootId", "legacy")
+        val game = j.optString("game", "endfield")
+        val charId = j.optString("charId", "chr_0004_pelica")
+        val shader = j.optString("shaderMode", "cel")
+        val sig = j.optString("assetSignature", "").ifBlank {
+            "$bootId|$rev|$game|$charId|${bodyRaw ?: ""}|${faceRaw ?: ""}|$shader"
+        }
         return XrRemoteState(
-            assetRevision = j.optInt("assetRevision", 1),
+            serverBootId = bootId,
+            assetSignature = sig,
+            assetRevision = rev,
             playbackRevision = j.optInt("playbackRevision", 1),
-            game = j.optString("game", "endfield"),
+            triggerNonce = j.optInt("triggerNonce", rev),
+            game = game,
             gameTitle = j.optString("gameTitle", "Arknights: Endfield"),
-            charId = j.optString("charId", "chr_0004_pelica"),
+            charId = charId,
             charName = j.optString("charName", "Perlica"),
             bodyClip = bodyRaw,
             facialClip = faceRaw,
-            shaderMode = j.optString("shaderMode", "cel"),
-            lockRootXZ = j.optBoolean("lockRootXZ", false),
+            shaderMode = shader,
+            lockRootXZ = j.optBoolean("lockRootXZ", true),
             isPlaying = j.optBoolean("isPlaying", true),
             loop = j.optBoolean("loop", true),
             speed = j.optDouble("speed", 1.0).toFloat().coerceIn(0.1f, 4.0f),
@@ -353,7 +386,7 @@ class XrSyncClient(context: Context) {
             scrubNonce = j.optInt("scrubNonce", 0),
             duration = j.optDouble("duration", 1.0).toFloat().coerceAtLeast(0.001f),
             turntable = j.optBoolean("turntable", false),
-            xrHeightCm = j.optInt("xrHeightCm", 55).coerceIn(15, 200),
+            xrHeightCm = j.optInt("xrHeightCm", 35).coerceIn(15, 200),
             unscaledHeightMeters = j.optDouble("unscaledHeightMeters", 1.66).toFloat().coerceIn(0.5f, 3.0f),
             pcMasterConnected = j.optBoolean("pcMasterConnected", false),
         )

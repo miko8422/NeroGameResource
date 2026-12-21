@@ -288,21 +288,24 @@ const state = {
   isPlaying: true,
   isScrubbing: false,
   charHeight: 1.66,
-  xrHeightCm: 55,
+  xrHeightCm: 35,
   lastRemoteRevision: -1,
+  lastServerBootId: null,
   applyingRemoteSync: false,
   animCtx: null, // { frames, adapters, restPose, meshesByLeaf, clipCache }
   loadToken: 0,
 };
 
 let xrSyncTimer = null;
-function pushXrSync(isScrub = false) {
+function pushXrSync(isScrub = false, retrigger = false, explicitHeightChange = false) {
   if (!el.chkXrAutoSync?.checked || state.applyingRemoteSync || !state.activeChar) return;
   if (xrSyncTimer) {
     clearTimeout(xrSyncTimer);
     xrSyncTimer = null;
   }
-  const curTime = state.activeAction ? (state.activeAction.time % Math.max(0.0001, state.activeDuration)) : 0;
+  const curTime = retrigger
+    ? 0
+    : (state.activeAction ? (state.activeAction.time % Math.max(0.0001, state.activeDuration)) : 0);
   const payload = {
     clientRole: IS_HEADSET_BROWSER ? 'headset-browser' : 'windows-pc',
     allowHeadsetOverride: IS_HEADSET_BROWSER && Boolean(el.chkXrAutoSync?.checked),
@@ -321,8 +324,10 @@ function pushXrSync(isScrub = false) {
     currentTime: curTime,
     duration: state.activeDuration || 1.0,
     isScrub,
+    retrigger,
     turntable: Boolean(el.chkTurntable.checked),
     xrHeightCm: state.xrHeightCm,
+    explicitHeightChange,
   };
   fetch('/api/xr/sync', {
     method: 'POST',
@@ -367,14 +372,28 @@ function updateXrHeaderBadge(xr) {
 
 async function pollXrStatusAndRemoteCommands() {
   try {
-    const res = await fetch('/api/xr/state');
+    const isActivePcTab =
+      !IS_HEADSET_BROWSER &&
+      Boolean(el.chkXrAutoSync?.checked) &&
+      !document.hidden &&
+      document.hasFocus();
+    const res = await fetch(isActivePcTab ? '/api/xr/state?client=pc-master' : '/api/xr/state?client=web');
     if (!res.ok) return;
     const xr = await res.json();
+    const bootChanged = Boolean(
+      state.lastServerBootId && xr.serverBootId && xr.serverBootId !== state.lastServerBootId
+    );
+    if (xr.serverBootId) {
+      state.lastServerBootId = xr.serverBootId;
+    }
+    if (bootChanged) {
+      state.lastRemoteRevision = typeof xr.remoteRevision === 'number' ? xr.remoteRevision : 0;
+    }
     const prevRem = state.lastRemoteRevision;
     updateXrHeaderBadge(xr);
 
     // Apply remote commands triggered directly inside the PICO Shared-Space HUD
-    if (prevRem >= 0 && typeof xr.remoteRevision === 'number' && xr.remoteRevision > prevRem) {
+    if (!bootChanged && prevRem >= 0 && typeof xr.remoteRevision === 'number' && xr.remoteRevision > prevRem) {
       state.lastRemoteRevision = xr.remoteRevision;
       state.applyingRemoteSync = true;
       try {
@@ -403,31 +422,23 @@ async function pollXrStatusAndRemoteCommands() {
       return;
     }
 
-    // Authoritative Windows PC Master Heartbeat: if server restarted or drifted from what's on this Windows PC screen, re-push automatically!
+    // Only re-push automatically if server.mjs restarted while this visible tab is active
+    // (prevents background/unfocused browser tabs from ever fighting the active Windows PC tab!)
     if (
+      bootChanged &&
       !IS_HEADSET_BROWSER &&
+      !document.hidden &&
       el.chkXrAutoSync?.checked &&
       state.activeChar &&
       !state.applyingRemoteSync
     ) {
-      const wantFacial = state.activeFacialClipName || null;
-      const srvFacial = xr.facialClip || null;
-      const outOfSync =
-        !xr.pcMasterConnected ||
-        xr.game !== state.activeGame ||
-        xr.charId !== state.activeChar.charId ||
-        (state.activeClipName && xr.bodyClip !== state.activeClipName) ||
-        srvFacial !== wantFacial ||
-        xr.shaderMode !== state.shaderMode;
-      if (outOfSync) {
-        pushXrSync(false);
-      }
+      pushXrSync(false, true);
     }
   } catch {
     // ignore transient poll errors
   }
 }
-setInterval(pollXrStatusAndRemoteCommands, 1200);
+setInterval(pollXrStatusAndRemoteCommands, 1000);
 
 function setLoading(visible, msg = '') {
   if (msg) el.loadingText.textContent = msg;
@@ -540,11 +551,72 @@ function resetRigToBindPose() {
 }
 
 function makeUniformTimes(K, t0, dt) {
+  const safeT0 = Number.isFinite(t0) ? Math.max(0, t0) : 0;
+  const safeDt = Number.isFinite(dt) && dt > 0 ? dt : 0;
   const times = new Float32Array(K);
   for (let k = 0; k < K; k++) {
-    times[k] = t0 + k * dt;
+    const raw = safeT0 + k * safeDt;
+    times[k] = k > 0 && raw <= times[k - 1] ? times[k - 1] + 1e-4 : raw;
   }
   return times;
+}
+
+function sampleUniformVec3AtTime(vals, count, t0, dt, fallbackArr, t, outVec) {
+  if (!vals || count <= 0) {
+    outVec.set(fallbackArr[0], fallbackArr[1], fallbackArr[2]);
+    return outVec;
+  }
+  if (count === 1 || dt <= 1e-7 || t <= t0) {
+    outVec.set(vals[0], vals[1], vals[2]);
+    return outVec;
+  }
+  const endT = t0 + (count - 1) * dt;
+  if (t >= endT) {
+    const b = (count - 1) * 3;
+    outVec.set(vals[b], vals[b + 1], vals[b + 2]);
+    return outVec;
+  }
+  const f = (t - t0) / dt;
+  const i0 = Math.max(0, Math.min(count - 2, Math.floor(f)));
+  const a = Math.max(0, Math.min(1, f - i0));
+  const b0 = i0 * 3;
+  const b1 = b0 + 3;
+  outVec.set(
+    vals[b0] * (1 - a) + vals[b1] * a,
+    vals[b0 + 1] * (1 - a) + vals[b1 + 1] * a,
+    vals[b0 + 2] * (1 - a) + vals[b1 + 2] * a
+  );
+  return outVec;
+}
+
+const _slerpQ1 = new THREE.Quaternion();
+function sampleUniformQuatAtTime(vals, count, t0, dt, fallbackArr, t, outQuat) {
+  if (!vals || count <= 0) {
+    outQuat.set(fallbackArr[0], fallbackArr[1], fallbackArr[2], fallbackArr[3]).normalize();
+    return outQuat;
+  }
+  if (count === 1 || dt <= 1e-7 || t <= t0) {
+    outQuat.set(vals[0], vals[1], vals[2], vals[3]).normalize();
+    return outQuat;
+  }
+  const endT = t0 + (count - 1) * dt;
+  if (t >= endT) {
+    const b = (count - 1) * 4;
+    outQuat.set(vals[b], vals[b + 1], vals[b + 2], vals[b + 3]).normalize();
+    return outQuat;
+  }
+  const f = (t - t0) / dt;
+  const i0 = Math.max(0, Math.min(count - 2, Math.floor(f)));
+  const a = Math.max(0, Math.min(1, f - i0));
+  const b0 = i0 * 4;
+  const b1 = b0 + 4;
+  outQuat.set(vals[b0], vals[b0 + 1], vals[b0 + 2], vals[b0 + 3]);
+  _slerpQ1.set(vals[b1], vals[b1 + 1], vals[b1 + 2], vals[b1 + 3]);
+  if (outQuat.dot(_slerpQ1) < 0) {
+    _slerpQ1.set(-_slerpQ1.x, -_slerpQ1.y, -_slerpQ1.z, -_slerpQ1.w);
+  }
+  outQuat.slerp(_slerpQ1, a).normalize();
+  return outQuat;
 }
 
 function buildThreeClipFromEfc1(clipName, ab, animCtx, lockRootXZ) {
@@ -619,35 +691,31 @@ function buildThreeClipFromEfc1(clipName, ab, animCtx, lockRootXZ) {
       }
     } else {
       // Full 4x4 basis conjugation fallback: M_glb = L * M_efa * R
-      const K = Math.max(pk, rk, sk);
-      if (K === 0) continue;
-      let t0 = 0, dt = 0;
-      if (pk === K && K > 1) { t0 = t0_p; dt = dt_p; }
-      else if (rk === K && K > 1) { t0 = t0_r; dt = dt_r; }
-      else if (sk === K && K > 1) { t0 = t0_s; dt = dt_s; }
-      else { t0 = pk > 0 ? t0_p : (rk > 0 ? t0_r : t0_s); dt = 0; }
+      const maxCount = Math.max(pk, rk, sk);
+      if (maxCount === 0) continue;
+      let endTime = 0;
+      if (pk > 1 && dt_p > 0) endTime = Math.max(endTime, Math.max(0, t0_p) + (pk - 1) * dt_p);
+      if (rk > 1 && dt_r > 0) endTime = Math.max(endTime, Math.max(0, t0_r) + (rk - 1) * dt_r);
+      if (sk > 1 && dt_s > 0) endTime = Math.max(endTime, Math.max(0, t0_s) + (sk - 1) * dt_s);
 
-      const times = makeUniformTimes(K, t0, dt);
+      const fps = Math.max(30, Math.min(60, sampleRate || 30));
+      const K = endTime > 1e-5 ? Math.max(2, Math.round(endTime * fps) + 1) : 1;
+      const dt = K > 1 ? endTime / (K - 1) : 0;
+      const times = makeUniformTimes(K, 0, dt);
       const outP = new Float32Array(K * 3);
       const outR = new Float32Array(K * 4);
       const outS = new Float32Array(K * 3);
 
       for (let k = 0; k < K; k++) {
-        if (pk === K) tmpV.set(pv[k * 3], pv[k * 3 + 1], pv[k * 3 + 2]);
-        else if (pk === 1) tmpV.set(pv[0], pv[1], pv[2]);
-        else tmpV.set(ad.lp[0], ad.lp[1], ad.lp[2]);
-
-        if (rk === K) tmpQ.set(rv[k * 4], rv[k * 4 + 1], rv[k * 4 + 2], rv[k * 4 + 3]);
-        else if (rk === 1) tmpQ.set(rv[0], rv[1], rv[2], rv[3]);
-        else tmpQ.set(ad.lr[0], ad.lr[1], ad.lr[2], ad.lr[3]);
-
-        if (sk === K) tmpS.set(sv[k * 3], sv[k * 3 + 1], sv[k * 3 + 2]);
-        else if (sk === 1) tmpS.set(sv[0], sv[1], sv[2]);
-        else tmpS.set(ad.ls[0], ad.ls[1], ad.ls[2]);
+        const t = times[k];
+        sampleUniformVec3AtTime(pv, pk, t0_p, dt_p, ad.lp, t, tmpV);
+        sampleUniformQuatAtTime(rv, rk, t0_r, dt_r, ad.lr, t, tmpQ);
+        sampleUniformVec3AtTime(sv, sk, t0_s, dt_s, ad.ls, t, tmpS);
 
         tmpM.compose(tmpV, tmpQ, tmpS);
         tmpOut.multiplyMatrices(ad.L, tmpM).multiply(ad.R);
         tmpOut.decompose(tmpV, tmpQ, tmpS);
+        tmpQ.normalize();
 
         if (lockRootXZ && ad.isRootMotionBone) {
           tmpV.x = 0;
@@ -704,8 +772,8 @@ function buildThreeClipFromEfc1(clipName, ab, animCtx, lockRootXZ) {
     }
   }
 
-  const clip = new THREE.AnimationClip(clipName, duration > 0 ? duration : -1, tracks);
-  const entry = { clip, sampleRate: sampleRate || 30, duration: clip.duration };
+  const clip = new THREE.AnimationClip(clipName, duration > 0.001 ? duration : 0.1, tracks);
+  const entry = { clip, sampleRate: sampleRate || 30, duration: Math.max(0.1, clip.duration) };
   animCtx.clipCache.set(cacheKey, entry);
   return entry;
 }
@@ -767,7 +835,7 @@ function clearFacialOverlay() {
   state.activeFacialRawBuffer = null;
   updateFacialHud();
   renderAnimationList();
-  pushXrSync(false);
+  pushXrSync(false, true);
 }
 
 function applyCameraPreset(preset) {
@@ -1000,7 +1068,7 @@ function activateFacialLayerClip(clipName, ab) {
   state.activeFacialAction = fAction;
   updateFacialHud();
   renderAnimationList();
-  pushXrSync(false);
+  pushXrSync(false, true);
 }
 
 function activateDecodedClip(clipName, ab, isStandaloneFacial = false) {
@@ -1040,11 +1108,13 @@ function activateDecodedClip(clipName, ab, isStandaloneFacial = false) {
     updateFacialHud();
   } else if (keepFacialBuf) {
     activateFacialLayerClip(keepFacialBuf.name, keepFacialBuf.ab);
+    renderAnimationList();
+    return;
   } else {
     updateFacialHud();
   }
   renderAnimationList();
-  pushXrSync(false);
+  pushXrSync(false, true);
 }
 
 // ---------------------------------------------------------------------------
@@ -1176,13 +1246,13 @@ document.querySelectorAll('[data-cam]').forEach((btn) => {
 
 el.chkTurntable.addEventListener('change', () => pushXrSync(false));
 
-document.querySelectorAll('[data-xrsize]').forEach((btn) => {
+  document.querySelectorAll('[data-xrsize]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const cm = Number(btn.dataset.xrsize) || 55;
+    const cm = Number(btn.dataset.xrsize) || 35;
     state.xrHeightCm = cm;
     if (el.lblXrHeight) el.lblXrHeight.textContent = `${cm} cm`;
     document.querySelectorAll('[data-xrsize]').forEach((b) => b.classList.toggle('active', b === btn));
-    pushXrSync(false);
+    pushXrSync(false, false, true);
   });
 });
 
@@ -1225,7 +1295,7 @@ el.btnResetPose.addEventListener('click', () => {
   el.lblCurTime.textContent = '0.00s';
   el.lblDurTime.textContent = '0.00s';
   el.lblFrameInfo.textContent = '(Rest Pose)';
-  pushXrSync(false);
+  pushXrSync(false, true);
 });
 
 el.speedSelect.addEventListener('change', () => {

@@ -349,17 +349,37 @@ function buildGltfRigContext(gltfJson, binChunk, frames) {
   }
   for (let i = 0; i < nodes.length; i++) getWorldGlb(i);
 
-  // Measure upright rest-pose height from visible mesh POSITION accessor bounds
+  // Measure upright rest-pose height & sole floor Y from true skinned bindToWorld (`wGlb[joint0] * IBM[0]`)
   let minY = Infinity;
   let maxY = -Infinity;
   const tmpCorner = new THREE.Vector3();
   const accessors = gltfJson.accessors || [];
+  const bufferViews = gltfJson.bufferViews || [];
   const meshes = gltfJson.meshes || [];
+  const skins = gltfJson.skins || [];
 
   for (let ni = 0; ni < nodes.length; ni++) {
-    const mIdx = nodes[ni].mesh;
+    const n = nodes[ni];
+    const mIdx = n.mesh;
     if (mIdx !== undefined && meshes[mIdx]) {
-      const wm = wGlb[ni];
+      let bindToWorld = wGlb[ni];
+      if (n.skin !== undefined && skins[n.skin] && skins[n.skin].joints?.length > 0) {
+        const skin = skins[n.skin];
+        const ibmAcc = skin.inverseBindMatrices !== undefined ? accessors[skin.inverseBindMatrices] : null;
+        const bv = ibmAcc && ibmAcc.bufferView !== undefined ? bufferViews[ibmAcc.bufferView] : null;
+        if (bv && binChunk) {
+          const byteOff = (bv.byteOffset || 0) + (ibmAcc.byteOffset || 0);
+          if (byteOff + 64 <= binChunk.length) {
+            const ibm0 = new THREE.Matrix4();
+            const elems = [];
+            for (let k = 0; k < 16; k++) {
+              elems.push(binChunk.readFloatLE(byteOff + k * 4));
+            }
+            ibm0.fromArray(elems);
+            bindToWorld = new THREE.Matrix4().multiplyMatrices(wGlb[skin.joints[0]], ibm0);
+          }
+        }
+      }
       for (const prim of meshes[mIdx].primitives || []) {
         const posAccIdx = prim.attributes?.POSITION;
         const acc = posAccIdx !== undefined ? accessors[posAccIdx] : null;
@@ -367,7 +387,7 @@ function buildGltfRigContext(gltfJson, binChunk, frames) {
           for (const x of [acc.min[0], acc.max[0]]) {
             for (const y of [acc.min[1], acc.max[1]]) {
               for (const z of [acc.min[2], acc.max[2]]) {
-                tmpCorner.set(x, y, z).applyMatrix4(wm);
+                tmpCorner.set(x, y, z).applyMatrix4(bindToWorld);
                 if (tmpCorner.y < minY) minY = tmpCorner.y;
                 if (tmpCorner.y > maxY) maxY = tmpCorner.y;
               }
@@ -386,9 +406,117 @@ function buildGltfRigContext(gltfJson, binChunk, frames) {
       }
     }
   }
+  const effectiveMeshMinY = Number.isFinite(minY) ? minY : 0;
   const unscaledHeightMeters = Number.isFinite(maxY - minY) && maxY - minY > 0.3
     ? Math.max(0.8, Math.min(2.6, maxY - minY))
     : 1.66;
+
+  // Identify skeletonRootNodeIdx, pelvisNodeIdx, and foot/sole reference joints for in-place stage ground pinning
+  let skeletonRootNodeIdx = -1;
+  let pelvisNodeIdx = -1;
+  for (const ni of jointSet) {
+    const nm = (nodes[ni]?.name || '').trim();
+    if (skeletonRootNodeIdx < 0 && /^root$/i.test(nm)) {
+      skeletonRootNodeIdx = ni;
+    }
+    if (pelvisNodeIdx < 0 && /^(bip001[\s_]*pelvis|pelvis|hips|c_pelvis)$/i.test(nm)) {
+      pelvisNodeIdx = ni;
+    }
+  }
+  if (pelvisNodeIdx < 0) {
+    for (const ni of jointSet) {
+      if (/^bip001$/i.test((nodes[ni]?.name || '').trim())) {
+        pelvisNodeIdx = ni;
+        break;
+      }
+    }
+  }
+  if (pelvisNodeIdx < 0 && jointSet.size > 0) {
+    pelvisNodeIdx = [...jointSet][0];
+  }
+  if (skeletonRootNodeIdx < 0 && pelvisNodeIdx >= 0) {
+    let cur = pelvisNodeIdx;
+    while (parentOf[cur] >= 0 && jointSet.has(parentOf[cur])) {
+      cur = parentOf[cur];
+      if (/root/i.test(nodes[cur]?.name || '')) break;
+    }
+    skeletonRootNodeIdx = cur;
+  }
+
+  function isDescendantOf(ni, ancestorIdx) {
+    let cur = ni;
+    while (cur >= 0) {
+      if (cur === ancestorIdx) return true;
+      cur = parentOf[cur];
+    }
+    return false;
+  }
+
+  const soleRefNodes = [];
+  if (pelvisNodeIdx >= 0) {
+    for (const ni of jointSet) {
+      if (!isDescendantOf(ni, pelvisNodeIdx)) continue;
+      const nm = (nodes[ni]?.name || '').trim();
+      if (
+        /^(bip001_[lr]_(foot|toe0|toe0nub)|foot_[lr]|ball_[lr]|toe_[lr](_end)?|ankle_[lr])$/i.test(nm)
+      ) {
+        const restY = wGlb[ni].elements[13];
+        soleRefNodes.push({
+          nodeIdx: ni,
+          name: nm,
+          soleClearanceY: Math.max(0, restY - effectiveMeshMinY),
+        });
+      }
+    }
+    if (soleRefNodes.length === 0) {
+      for (const ni of jointSet) {
+        if (!isDescendantOf(ni, pelvisNodeIdx)) continue;
+        const nm = (nodes[ni]?.name || '').trim();
+        if (/(foot|toe|ball|ankle)/i.test(nm) && !/(dyn_|belt|bowknot|ribbon|ik_)/i.test(nm)) {
+          const restY = wGlb[ni].elements[13];
+          soleRefNodes.push({
+            nodeIdx: ni,
+            name: nm,
+            soleClearanceY: Math.max(0, restY - effectiveMeshMinY),
+          });
+        }
+      }
+    }
+    // Add pelvis sit/prone floor safety guard so sitting/lying motions never dip under Y = 0
+    const pelvisRestY = wGlb[pelvisNodeIdx].elements[13];
+    soleRefNodes.push({
+      nodeIdx: pelvisNodeIdx,
+      name: nodes[pelvisNodeIdx]?.name || 'pelvis',
+      soleClearanceY: Math.max(0.045, (pelvisRestY - effectiveMeshMinY) * 0.08),
+    });
+  }
+
+  // Build minimal topologically sorted chain (parent before child) for fast 30 Hz FK ground pinning
+  const neededFkSet = new Set();
+  function markAncestors(ni) {
+    let cur = ni;
+    while (cur >= 0 && !neededFkSet.has(cur)) {
+      neededFkSet.add(cur);
+      cur = parentOf[cur];
+    }
+  }
+  if (skeletonRootNodeIdx >= 0) markAncestors(skeletonRootNodeIdx);
+  if (pelvisNodeIdx >= 0) markAncestors(pelvisNodeIdx);
+  for (const s of soleRefNodes) markAncestors(s.nodeIdx);
+
+  const evalChainNodes = [];
+  const visitedFk = new Set();
+  function pushTopo(ni) {
+    if (ni < 0 || visitedFk.has(ni) || !neededFkSet.has(ni)) return;
+    if (parentOf[ni] >= 0) pushTopo(parentOf[ni]);
+    visitedFk.add(ni);
+    evalChainNodes.push(ni);
+  }
+  for (const ni of neededFkSet) pushTopo(ni);
+
+  const restPelvisWorldPos = pelvisNodeIdx >= 0
+    ? [wGlb[pelvisNodeIdx].elements[12], wGlb[pelvisNodeIdx].elements[13], wGlb[pelvisNodeIdx].elements[14]]
+    : [0, 0.95, 0];
 
   // Map node names (preferring skin joint nodes when names collide, identical to app.js)
   const nodeIdxByName = new Map();
@@ -485,11 +613,17 @@ function buildGltfRigContext(gltfJson, binChunk, frames) {
 
   return {
     adapters,
+    parentOf,
     restTRS,
     morphTargetsList,
     morphNodesByLeaf,
     unscaledHeightMeters: +unscaledHeightMeters.toFixed(4),
     defaultAnimTargetNode: jointSet.size > 0 ? [...jointSet][0] : 0,
+    skeletonRootNodeIdx,
+    pelvisNodeIdx,
+    soleRefNodes,
+    evalChainNodes,
+    restPelvisWorldPos,
   };
 }
 
@@ -526,11 +660,72 @@ async function getPreparedCharacterRig(webShowcaseDir, gameCfg, charEntry, parse
 }
 
 function makeUniformTimes(K, t0, dt) {
+  const safeT0 = Number.isFinite(t0) ? Math.max(0, t0) : 0;
+  const safeDt = Number.isFinite(dt) && dt > 0 ? dt : 0;
   const times = new Float32Array(K);
   for (let k = 0; k < K; k++) {
-    times[k] = t0 + k * dt;
+    const raw = safeT0 + k * safeDt;
+    times[k] = k > 0 && raw <= times[k - 1] ? times[k - 1] + 1e-4 : raw;
   }
   return times;
+}
+
+function sampleUniformVec3AtTime(vals, count, t0, dt, fallbackArr, t, outVec) {
+  if (!vals || count <= 0) {
+    outVec.set(fallbackArr[0], fallbackArr[1], fallbackArr[2]);
+    return outVec;
+  }
+  if (count === 1 || dt <= 1e-7 || t <= t0) {
+    outVec.set(vals[0], vals[1], vals[2]);
+    return outVec;
+  }
+  const endT = t0 + (count - 1) * dt;
+  if (t >= endT) {
+    const b = (count - 1) * 3;
+    outVec.set(vals[b], vals[b + 1], vals[b + 2]);
+    return outVec;
+  }
+  const f = (t - t0) / dt;
+  const i0 = Math.max(0, Math.min(count - 2, Math.floor(f)));
+  const a = Math.max(0, Math.min(1, f - i0));
+  const b0 = i0 * 3;
+  const b1 = b0 + 3;
+  outVec.set(
+    vals[b0] * (1 - a) + vals[b1] * a,
+    vals[b0 + 1] * (1 - a) + vals[b1 + 1] * a,
+    vals[b0 + 2] * (1 - a) + vals[b1 + 2] * a
+  );
+  return outVec;
+}
+
+const _slerpQ1 = new THREE.Quaternion();
+function sampleUniformQuatAtTime(vals, count, t0, dt, fallbackArr, t, outQuat) {
+  if (!vals || count <= 0) {
+    outQuat.set(fallbackArr[0], fallbackArr[1], fallbackArr[2], fallbackArr[3]).normalize();
+    return outQuat;
+  }
+  if (count === 1 || dt <= 1e-7 || t <= t0) {
+    outQuat.set(vals[0], vals[1], vals[2], vals[3]).normalize();
+    return outQuat;
+  }
+  const endT = t0 + (count - 1) * dt;
+  if (t >= endT) {
+    const b = (count - 1) * 4;
+    outQuat.set(vals[b], vals[b + 1], vals[b + 2], vals[b + 3]).normalize();
+    return outQuat;
+  }
+  const f = (t - t0) / dt;
+  const i0 = Math.max(0, Math.min(count - 2, Math.floor(f)));
+  const a = Math.max(0, Math.min(1, f - i0));
+  const b0 = i0 * 4;
+  const b1 = b0 + 4;
+  outQuat.set(vals[b0], vals[b0 + 1], vals[b0 + 2], vals[b0 + 3]);
+  _slerpQ1.set(vals[b1], vals[b1 + 1], vals[b1 + 2], vals[b1 + 3]);
+  if (outQuat.dot(_slerpQ1) < 0) {
+    _slerpQ1.set(-_slerpQ1.x, -_slerpQ1.y, -_slerpQ1.z, -_slerpQ1.w);
+  }
+  outQuat.slerp(_slerpQ1, a).normalize();
+  return outQuat;
 }
 
 /**
@@ -624,45 +819,44 @@ function evaluateEfc1ToGltfTracks(efc1Buf, rigCtx, lockRootXZ) {
         nodeTracks.set(ad.nodeIdx, tr);
       }
     } else {
-      const K = Math.max(pk, rk, sk);
-      if (K === 0) continue;
-      let t0 = 0;
-      let dt = 0;
-      if (pk === K && K > 1) { t0 = t0_p; dt = dt_p; }
-      else if (rk === K && K > 1) { t0 = t0_r; dt = dt_r; }
-      else if (sk === K && K > 1) { t0 = t0_s; dt = dt_s; }
-      else { t0 = pk > 0 ? t0_p : (rk > 0 ? t0_r : t0_s); dt = 0; }
+      const maxCount = Math.max(pk, rk, sk);
+      if (maxCount === 0) continue;
 
-      const times = makeUniformTimes(K, t0, dt);
+      let endTime = 0;
+      if (pk > 1 && dt_p > 0) endTime = Math.max(endTime, Math.max(0, t0_p) + (pk - 1) * dt_p);
+      if (rk > 1 && dt_r > 0) endTime = Math.max(endTime, Math.max(0, t0_r) + (rk - 1) * dt_r);
+      if (sk > 1 && dt_s > 0) endTime = Math.max(endTime, Math.max(0, t0_s) + (sk - 1) * dt_s);
+
+      const fps = Math.max(30, Math.min(60, sampleRate || 30));
+      const K = endTime > 1e-5 ? Math.max(2, Math.round(endTime * fps) + 1) : 1;
+      const dt = K > 1 ? endTime / (K - 1) : 0;
+      const times = makeUniformTimes(K, 0, dt);
       const outP = new Float32Array(K * 3);
       const outR = new Float32Array(K * 4);
       const outS = new Float32Array(K * 3);
 
       for (let k = 0; k < K; k++) {
-        if (pk === K) tmpV.set(pv[k * 3], pv[k * 3 + 1], pv[k * 3 + 2]);
-        else if (pk === 1) tmpV.set(pv[0], pv[1], pv[2]);
-        else tmpV.set(ad.lp[0], ad.lp[1], ad.lp[2]);
-
-        if (rk === K) tmpQ.set(rv[k * 4], rv[k * 4 + 1], rv[k * 4 + 2], rv[k * 4 + 3]);
-        else if (rk === 1) tmpQ.set(rv[0], rv[1], rv[2], rv[3]);
-        else tmpQ.set(ad.lr[0], ad.lr[1], ad.lr[2], ad.lr[3]);
-
-        if (sk === K) tmpS.set(sv[k * 3], sv[k * 3 + 1], sv[k * 3 + 2]);
-        else if (sk === 1) tmpS.set(sv[0], sv[1], sv[2]);
-        else tmpS.set(ad.ls[0], ad.ls[1], ad.ls[2]);
+        const t = times[k];
+        sampleUniformVec3AtTime(pv, pk, t0_p, dt_p, ad.lp, t, tmpV);
+        sampleUniformQuatAtTime(rv, rk, t0_r, dt_r, ad.lr, t, tmpQ);
+        sampleUniformVec3AtTime(sv, sk, t0_s, dt_s, ad.ls, t, tmpS);
 
         tmpM.compose(tmpV, tmpQ, tmpS);
         tmpOut.multiplyMatrices(ad.L, tmpM).multiply(ad.R);
         tmpOut.decompose(tmpV, tmpQ, tmpS);
+        tmpQ.normalize();
 
         if (lockRootXZ && ad.isRootMotionBone) {
           tmpV.x = 0;
           tmpV.z = 0;
         }
-        outP[k * 3] = tmpV.x;
-        outP[k * 3 + 1] = tmpV.y;
-        outP[k * 3 + 2] = tmpV.z;
+        outP[k * 3] = Number.isFinite(tmpV.x) ? tmpV.x : 0;
+        outP[k * 3 + 1] = Number.isFinite(tmpV.y) ? tmpV.y : 0;
+        outP[k * 3 + 2] = Number.isFinite(tmpV.z) ? tmpV.z : 0;
 
+        if (!Number.isFinite(tmpQ.x) || !Number.isFinite(tmpQ.y) || !Number.isFinite(tmpQ.z) || !Number.isFinite(tmpQ.w)) {
+          tmpQ.set(0, 0, 0, 1);
+        }
         if (k > 0) {
           const prevDot =
             outR[(k - 1) * 4] * tmpQ.x +
@@ -676,9 +870,9 @@ function evaluateEfc1ToGltfTracks(efc1Buf, rigCtx, lockRootXZ) {
         outR[k * 4 + 2] = tmpQ.z;
         outR[k * 4 + 3] = tmpQ.w;
 
-        outS[k * 3] = tmpS.x;
-        outS[k * 3 + 1] = tmpS.y;
-        outS[k * 3 + 2] = tmpS.z;
+        outS[k * 3] = Number.isFinite(tmpS.x) ? tmpS.x : 1;
+        outS[k * 3 + 1] = Number.isFinite(tmpS.y) ? tmpS.y : 1;
+        outS[k * 3 + 2] = Number.isFinite(tmpS.z) ? tmpS.z : 1;
       }
 
       nodeTracks.set(ad.nodeIdx, {
@@ -820,6 +1014,204 @@ function tileTrackToDuration(trackObj, clipDur, masterDur, components, isQuat = 
   return { times: outT, values: outV };
 }
 
+function sampleTrackVec3(trackObj, restVec, t, outVec) {
+  if (!trackObj || !trackObj.times || trackObj.times.length === 0) {
+    outVec.copy(restVec);
+    return outVec;
+  }
+  const { times, values } = trackObj;
+  const n = times.length;
+  if (n === 1 || t <= times[0]) {
+    outVec.set(values[0], values[1], values[2]);
+    return outVec;
+  }
+  if (t >= times[n - 1]) {
+    const b = (n - 1) * 3;
+    outVec.set(values[b], values[b + 1], values[b + 2]);
+    return outVec;
+  }
+  const dt = times[1] - times[0];
+  let i0 = 0;
+  let a = 0;
+  if (dt > 1e-6) {
+    const f = (t - times[0]) / dt;
+    i0 = Math.max(0, Math.min(n - 2, Math.floor(f)));
+    a = Math.max(0, Math.min(1, f - i0));
+  } else {
+    let lo = 0;
+    let hi = n - 1;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (times[mid] <= t) lo = mid;
+      else hi = mid;
+    }
+    i0 = lo;
+    a = (t - times[lo]) / Math.max(1e-6, times[hi] - times[lo]);
+  }
+  const b0 = i0 * 3;
+  const b1 = b0 + 3;
+  outVec.set(
+    values[b0] * (1 - a) + values[b1] * a,
+    values[b0 + 1] * (1 - a) + values[b1 + 1] * a,
+    values[b0 + 2] * (1 - a) + values[b1 + 2] * a
+  );
+  return outVec;
+}
+
+const _fkSlerpQ = new THREE.Quaternion();
+function sampleTrackQuat(trackObj, restQuat, t, outQuat) {
+  if (!trackObj || !trackObj.times || trackObj.times.length === 0) {
+    outQuat.copy(restQuat);
+    return outQuat;
+  }
+  const { times, values } = trackObj;
+  const n = times.length;
+  if (n === 1 || t <= times[0]) {
+    outQuat.set(values[0], values[1], values[2], values[3]).normalize();
+    return outQuat;
+  }
+  if (t >= times[n - 1]) {
+    const b = (n - 1) * 4;
+    outQuat.set(values[b], values[b + 1], values[b + 2], values[b + 3]).normalize();
+    return outQuat;
+  }
+  const dt = times[1] - times[0];
+  let i0 = 0;
+  let a = 0;
+  if (dt > 1e-6) {
+    const f = (t - times[0]) / dt;
+    i0 = Math.max(0, Math.min(n - 2, Math.floor(f)));
+    a = Math.max(0, Math.min(1, f - i0));
+  } else {
+    let lo = 0;
+    let hi = n - 1;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (times[mid] <= t) lo = mid;
+      else hi = mid;
+    }
+    i0 = lo;
+    a = (t - times[lo]) / Math.max(1e-6, times[hi] - times[lo]);
+  }
+  const b0 = i0 * 4;
+  const b1 = b0 + 4;
+  outQuat.set(values[b0], values[b0 + 1], values[b0 + 2], values[b0 + 3]);
+  _fkSlerpQ.set(values[b1], values[b1 + 1], values[b1 + 2], values[b1 + 3]);
+  if (outQuat.dot(_fkSlerpQ) < 0) {
+    _fkSlerpQ.set(-_fkSlerpQ.x, -_fkSlerpQ.y, -_fkSlerpQ.z, -_fkSlerpQ.w);
+  }
+  outQuat.slerp(_fkSlerpQ, a).normalize();
+  return outQuat;
+}
+
+/**
+ * Per-Frame Forward-Kinematics In-Place Centering & Stick-to-Ground Stage Pinning:
+ * Evaluates the character's animated skeleton chain at 30 Hz and shifts the common
+ * skeleton root node (`Root` / `root`) rigidly in world space so:
+ *   1. Horizontal (`X, Z`): Pelvis stays centered over the holographic pedestal (within ±2.5 cm
+ *      unscaled hip weight-shift) — walking, sprinting, dodging, forward attack combos, and
+ *      cutscene dashes NEVER leave the compact Volumetric screen!
+ *   2. Vertical (`Y`): Lowest foot/toe sole (and sit-guard) sticks cleanly to the stage floor
+ *      (`0 .. 3 cm` unscaled = `0 .. 6 mm` at 35 cm scale), preventing floor sinking as well as
+ *      aerial jumps / horse-mount offsets from flying outside the Volumetric window!
+ *   3. Detached prop/weapon/funnel bones under `Root` shift together with the body rigidly,
+ *      preserving 100% exact hand-to-weapon alignment!
+ */
+function pinAnimationTracksToStageGround(mergedNodeTracks, rigCtx, masterDuration) {
+  const rootNi = rigCtx.skeletonRootNodeIdx;
+  const pelvisNi = rigCtx.pelvisNodeIdx;
+  if (rootNi < 0 || pelvisNi < 0 || rigCtx.evalChainNodes.length === 0) return;
+
+  const fps = 30;
+  const numFrames = Math.max(2, Math.min(900, Math.round(masterDuration * fps) + 1));
+  const outTimes = new Float32Array(numFrames);
+  const outPos = new Float32Array(numFrames * 3);
+
+  const wMats = new Map();
+  for (const ni of rigCtx.evalChainNodes) {
+    wMats.set(ni, new THREE.Matrix4());
+  }
+
+  const pTmp = new THREE.Vector3();
+  const qTmp = new THREE.Quaternion();
+  const sTmp = new THREE.Vector3();
+  const locMat = new THREE.Matrix4();
+  const corrRootWorld = new THREE.Matrix4();
+  const parentInv = new THREE.Matrix4();
+  const newLocalRoot = new THREE.Matrix4();
+
+  const [restPx, , restPz] = rigCtx.restPelvisWorldPos;
+  const maxSwayXZ = 0.025; // ±2.5 cm unscaled (~5 mm at 35 cm height)
+  const maxStrideBounceY = 0.03; // 0 .. 3.0 cm unscaled (~6 mm at 35 cm height)
+
+  for (let f = 0; f < numFrames; f++) {
+    const t = numFrames > 1 ? (f / (numFrames - 1)) * masterDuration : 0;
+    outTimes[f] = t;
+
+    for (const ni of rigCtx.evalChainNodes) {
+      const tr = mergedNodeTracks.get(ni);
+      const rest = rigCtx.restTRS[ni];
+      sampleTrackVec3(tr?.translation, rest.p, t, pTmp);
+      sampleTrackQuat(tr?.rotation, rest.q, t, qTmp);
+      sampleTrackVec3(tr?.scale, rest.s, t, sTmp);
+      locMat.compose(pTmp, qTmp, sTmp);
+
+      const pNi = rigCtx.parentOf[ni];
+      const dstW = wMats.get(ni);
+      if (pNi >= 0 && wMats.has(pNi)) {
+        dstW.multiplyMatrices(wMats.get(pNi), locMat);
+      } else {
+        dstW.copy(locMat);
+      }
+    }
+
+    const pelvisW = wMats.get(pelvisNi);
+    const px = pelvisW.elements[12];
+    const pz = pelvisW.elements[14];
+    const dx = px - restPx;
+    const dz = pz - restPz;
+    const corrX = Math.max(-maxSwayXZ, Math.min(maxSwayXZ, dx)) - dx;
+    const corrZ = Math.max(-maxSwayXZ, Math.min(maxSwayXZ, dz)) - dz;
+
+    let minSoleY = Infinity;
+    for (const sRef of rigCtx.soleRefNodes) {
+      const sw = wMats.get(sRef.nodeIdx);
+      if (!sw) continue;
+      const soleY = sw.elements[13] - sRef.soleClearanceY;
+      if (soleY < minSoleY) minSoleY = soleY;
+    }
+    let corrY = 0;
+    if (Number.isFinite(minSoleY)) {
+      const clampedSoleY = Math.max(0.0, Math.min(maxStrideBounceY, minSoleY));
+      corrY = clampedSoleY - minSoleY;
+    }
+
+    corrRootWorld.copy(wMats.get(rootNi));
+    corrRootWorld.elements[12] += corrX;
+    corrRootWorld.elements[13] += corrY;
+    corrRootWorld.elements[14] += corrZ;
+
+    const pRoot = rigCtx.parentOf[rootNi];
+    if (pRoot >= 0 && wMats.has(pRoot)) {
+      parentInv.copy(wMats.get(pRoot)).invert();
+      newLocalRoot.multiplyMatrices(parentInv, corrRootWorld);
+    } else {
+      newLocalRoot.copy(corrRootWorld);
+    }
+
+    newLocalRoot.decompose(pTmp, qTmp, sTmp);
+    outPos[f * 3] = Number.isFinite(pTmp.x) ? pTmp.x : 0;
+    outPos[f * 3 + 1] = Number.isFinite(pTmp.y) ? pTmp.y : 0;
+    outPos[f * 3 + 2] = Number.isFinite(pTmp.z) ? pTmp.z : 0;
+  }
+
+  const prevRootTr = mergedNodeTracks.get(rootNi) || {};
+  mergedNodeTracks.set(rootNi, {
+    ...prevRootTr,
+    translation: { times: outTimes, values: outPos },
+  });
+}
+
 /**
  * Builds the complete synced PICO `.glb` binary + 30 Hz `BlendShapeControllerComponent` sidecar
  * timeline for the active character, body animation, layered facial animation, and shader mode.
@@ -833,7 +1225,8 @@ export async function buildSyncedPicoBundle({
   bodyClipName,
   facialClipName,
   shaderMode = 'cel',
-  lockRootXZ = false,
+  lockRootXZ = true,
+  pinToGround = true,
 }) {
   const bundleKey = [
     gameCfg.id,
@@ -842,6 +1235,7 @@ export async function buildSyncedPicoBundle({
     facialClipName || '__NONE__',
     shaderMode,
     lockRootXZ ? '1' : '0',
+    pinToGround ? 'pin1' : 'pin0',
   ].join('|');
 
   if (lastBundleCache.key === bundleKey && lastBundleCache.glbBuffer) {
@@ -868,7 +1262,11 @@ export async function buildSyncedPicoBundle({
     masterDuration = bodyEval.duration;
   } else if (facialEval && facialEval.duration > 0.001) {
     masterDuration = facialEval.duration;
+  } else if (bodyEval || facialEval) {
+    // 1-frame static pose / facial emotion clips: give a clean 0.5s 2-keyframe duration so PICO playback always triggers
+    masterDuration = 0.5;
   }
+  masterDuration = Math.max(0.1, masterDuration);
 
   // Merge bone tracks (layered facial bone tracks cleanly override overlapping facial/ear joints)
   const mergedNodeTracks = new Map();
@@ -887,6 +1285,11 @@ export async function buildSyncedPicoBundle({
         scale: tr.scale ? tileTrackToDuration(tr.scale, fDur, masterDuration, 3, false) : prev.scale,
       });
     }
+  }
+
+  // Keep character centered on the volumetric pedestal and stuck to the ground across walks, dashes, jumps, and mounts
+  if (pinToGround && mergedNodeTracks.size > 0) {
+    pinAnimationTracksToStageGround(mergedNodeTracks, rigCtx, masterDuration);
   }
 
   // Merge morph target curves (facial layer overrides matching morph channels on body clip)
@@ -1001,7 +1404,8 @@ export async function buildSyncedPicoBundle({
     }
   }
 
-  // Build both glTF `weights` morph channels AND compact 30 Hz sidecar morph timeline for BlendShapeControllerComponent
+  // Build compact 30 Hz sidecar morph timeline for BlendShapeControllerComponent (keeping gltfJson.animations[0]
+  // 100% pure bone TRS channels so PICO Spatial SDK's C++ AnimationPlaybackController never conflicts on multi-primitive morph meshes!)
   const morphFps = 30;
   const morphFrameCount = Math.max(2, Math.min(900, Math.round(masterDuration * morphFps) + 1));
   const morphTimes = new Float32Array(morphFrameCount);
@@ -1019,11 +1423,7 @@ export async function buildSyncedPicoBundle({
       byNode.get(ni).items.push(item);
     }
 
-    const morphTimeAcc = appendFloat32Accessor(morphTimes, 'SCALAR');
-
     for (const { entry, items } of byNode.values()) {
-      const M = entry.numTargets;
-      const weightsBuf = new Float32Array(morphFrameCount * M);
       const sidecarChannels = [];
 
       for (const { curve, clipDur } of items) {
@@ -1033,8 +1433,8 @@ export async function buildSyncedPicoBundle({
           const t = morphTimes[f];
           const sampleT =
             clipDur > 0.01 && clipDur < masterDuration - 0.02 ? t % clipDur : t;
-          const w = Math.max(0, Math.min(1.5, sampleScalarCurve(curve.times, curve.values, sampleT)));
-          weightsBuf[f * M + mIdx] = w;
+          const rawW = sampleScalarCurve(curve.times, curve.values, sampleT);
+          const w = Number.isFinite(rawW) ? Math.max(0, Math.min(1.5, rawW)) : 0;
           chFrames[f] = Math.round(w * 10000) / 10000;
         }
         sidecarChannels.push({
@@ -1043,19 +1443,6 @@ export async function buildSyncedPicoBundle({
           weights: chFrames,
         });
       }
-
-      // Add standard glTF 2.0 morph target `weights` animation channel
-      const outWeightsAcc = appendFloat32Accessor(weightsBuf, 'SCALAR');
-      const sampIdx = samplers.length;
-      samplers.push({
-        input: morphTimeAcc,
-        interpolation: 'LINEAR',
-        output: outWeightsAcc,
-      });
-      channels.push({
-        sampler: sampIdx,
-        target: { node: entry.nodeIdx, path: 'weights' },
-      });
 
       sidecarMeshes.push({
         nodeName: entry.nodeName,

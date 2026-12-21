@@ -36,7 +36,7 @@
                 android:value="2" />
             <meta-data
                 android:name="pico.spatial.windowcontainer.defaultsize"
-                android:value="1.0x1.75x1.0" />
+                android:value="0.46x0.54x0.46" />
             <meta-data
                 android:name="pico.spatial.windowcontainer.defaultsize.unit"
                 android:value="meters" />

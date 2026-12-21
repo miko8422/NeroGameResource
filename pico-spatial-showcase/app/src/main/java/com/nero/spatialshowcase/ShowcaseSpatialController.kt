@@ -33,6 +33,7 @@ import kotlin.math.sin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -82,7 +83,7 @@ class ShowcaseSpatialController(private val context: Context) {
         val loop: Boolean = true,
         val speed: Float = 1.0f,
         val turntable: Boolean = false,
-        val heightCm: Int = 55,
+        val heightCm: Int = 35,
         val stageTrimCm: Int = 0,
         val showPedestal: Boolean = true,
         val controlPanelOpen: Boolean = false,
@@ -97,9 +98,11 @@ class ShowcaseSpatialController(private val context: Context) {
 
     companion object {
         private const val TAG = "ShowcaseSpatialCtrl"
-        private const val LAYOUT_PREFS = "nero_barehand_layout_v3"
-        // Place pedestal cleanly right above PICO OS 6's bottom Volumetric Window grab bar!
-        private const val VOLUME_BASE_FLOOR_Y = -0.82f
+        private const val LAYOUT_PREFS = "nero_barehand_layout_v4"
+        // Compact 0.46m W x 0.54m H x 0.46m D Volumetric Stage (Y in [-0.27m, +0.27m]):
+        // Place pedestal floor right above PICO OS 6's bottom Volumetric Window grab bar!
+        private const val VOLUME_BASE_FLOOR_Y = -0.24f
+        private const val VOLUME_TOP_CEILING_Y = 0.26f
     }
 
     val syncClient = XrSyncClient(context)
@@ -129,13 +132,13 @@ class ShowcaseSpatialController(private val context: Context) {
     private var activeMorphTimeline: XrSyncClient.MorphTimeline? = null
 
     private var unscaledHeightMeters: Float = 1.66f
-    private var heightCm: Int = prefs.getInt("height_cm", 55)
+    private var heightCm: Int = prefs.getInt("height_cm", 35)
     private var showPedestal: Boolean = true
 
-    // Fine internal offset inside the 1.0m x 1.75m x 1.0m Volumetric stage
-    private var fineOffsetX: Float = prefs.getFloat("fine_x", 0f)
-    private var fineOffsetY: Float = prefs.getFloat("fine_y", 0f)
-    private var fineOffsetZ: Float = prefs.getFloat("fine_z", 0f)
+    // Fine internal offset inside the compact 0.46m x 0.54m x 0.46m Volumetric stage
+    private var fineOffsetX: Float = prefs.getFloat("fine_x", 0f).coerceIn(-0.14f, 0.14f)
+    private var fineOffsetY: Float = prefs.getFloat("fine_y", 0f).coerceIn(-0.02f, 0.16f)
+    private var fineOffsetZ: Float = prefs.getFloat("fine_z", 0f).coerceIn(-0.14f, 0.14f)
 
     private var currentYawRad: Float = prefs.getFloat("yaw_rad", 0f)
     private var targetYawRad: Float = currentYawRad
@@ -156,9 +159,14 @@ class ShowcaseSpatialController(private val context: Context) {
     private var fallbackClockSec: Float = 0f
     private var syncLoopStarted: Boolean = false
 
-    private var loadedAssetRevision: Int = -1
-    private var loadingAssetRevision: Int = -1
+    @Volatile
+    private var loadedAssetSignature: String = ""
+    @Volatile
+    private var desiredRemoteAsset: XrSyncClient.XrRemoteState? = null
+    private val assetLoadSignal = Channel<Unit>(Channel.CONFLATED)
+
     private var appliedPlaybackRevision: Int = -1
+    private var appliedTriggerNonce: Int = -1
     private var appliedScrubNonce: Int = -1
     private var slotToggle: Int = 0
 
@@ -175,6 +183,9 @@ class ShowcaseSpatialController(private val context: Context) {
     fun ensureSyncLoopRunning() {
         if (syncLoopStarted) return
         syncLoopStarted = true
+        ioScope.launch {
+            runSequentialAssetLoaderLoop()
+        }
         ioScope.launch {
             runLiveSyncLoop()
         }
@@ -194,20 +205,23 @@ class ShowcaseSpatialController(private val context: Context) {
             .apply()
     }
 
+    private fun effectiveDisplayHeightMeters(): Float {
+        return (heightCm * 0.01f).coerceIn(0.15f, 0.49f)
+    }
+
     /**
      * Positions the pedestal right above PICO OS 6's always-visible bottom window grab bar
-     * (`VOLUME_BASE_FLOOR_Y = -0.82f`), so grabbing the PICO bottom bar feels directly attached
-     * to the character's feet!
+     * (`VOLUME_BASE_FLOOR_Y = -0.24f`) inside the compact `0.46m x 0.54m x 0.46m` stage!
      */
     private fun effectiveFloorY(): Float {
-        val figH = heightCm * 0.01f
-        val maxY = (0.85f - figH).coerceAtLeast(VOLUME_BASE_FLOOR_Y)
-        return (VOLUME_BASE_FLOOR_Y + fineOffsetY).coerceIn(-0.86f, maxY)
+        val figH = effectiveDisplayHeightMeters()
+        val maxY = (VOLUME_TOP_CEILING_Y - figH).coerceAtLeast(VOLUME_BASE_FLOOR_Y)
+        return (VOLUME_BASE_FLOOR_Y + fineOffsetY).coerceIn(-0.255f, maxY)
     }
 
     private fun modelScale(): Float {
-        val denom = unscaledHeightMeters.coerceAtLeast(0.4f)
-        return (heightCm * 0.01f) / denom
+        val denom = unscaledHeightMeters.coerceAtLeast(0.5f)
+        return effectiveDisplayHeightMeters() / denom
     }
 
     private fun quatFromYaw(yawRad: Float): Quat {
@@ -246,12 +260,12 @@ class ShowcaseSpatialController(private val context: Context) {
                 setDepthWrite(false)
             }
 
-            val outerDisc = ModelEntity(MeshResource.createCylinder(0.26f, 0.005f), outerMat)
-            setEntityTransform(outerDisc, Vector3(0f, 0.0025f, 0f))
+            val outerDisc = ModelEntity(MeshResource.createCylinder(0.125f, 0.004f), outerMat)
+            setEntityTransform(outerDisc, Vector3(0f, 0.002f, 0f))
             pedestalGroup.addChild(outerDisc)
 
-            val innerDisc = ModelEntity(MeshResource.createCylinder(0.18f, 0.004f), innerCyanMat)
-            setEntityTransform(innerDisc, Vector3(0f, 0.0035f, 0f))
+            val innerDisc = ModelEntity(MeshResource.createCylinder(0.085f, 0.003f), innerCyanMat)
+            setEntityTransform(innerDisc, Vector3(0f, 0.003f, 0f))
             pedestalGroup.addChild(innerDisc)
         }.onFailure {
             Log.w(TAG, "Pedestal init warning: ${it.message}")
@@ -271,11 +285,11 @@ class ShowcaseSpatialController(private val context: Context) {
                 setDepthWrite(false)
             }
             val cyl = ModelEntity(
-                MeshResource.createCylinder(0.36f, 1.66f),
+                MeshResource.createCylinder(0.125f, 0.36f),
                 ghostMat,
             ).apply {
                 setName("StationaryBareHandCylinder")
-                val shape = ShapeResource.createBox(Vector3(0.72f, 1.66f, 0.72f))
+                val shape = ShapeResource.createBox(Vector3(0.25f, 0.36f, 0.25f))
                 components.set(
                     CollisionComponent(
                         listOf(shape),
@@ -310,8 +324,8 @@ class ShowcaseSpatialController(private val context: Context) {
     private fun updateSpatialTransforms() {
         val floorY = effectiveFloorY()
         val s = modelScale()
-        val pedestalScale = (heightCm / 55f).coerceIn(0.45f, 1.75f)
-        val figH = (heightCm * 0.01f).coerceIn(0.25f, 1.70f)
+        val figH = effectiveDisplayHeightMeters()
+        val pedestalScale = (figH / 0.35f).coerceIn(0.60f, 1.35f)
 
         setEntityTransform(
             avatarAnchor,
@@ -328,12 +342,12 @@ class ShowcaseSpatialController(private val context: Context) {
             Vector3(pedestalScale, 1f, pedestalScale),
         )
 
-        // Keep stationary interaction volume sized generously around the avatar's height
+        // Keep stationary interaction volume sized tightly around the 35 cm figurine
         // (ONLY updates when NOT actively pinching so hit-surface NEVER shifts mid-drag!)
         if (!isPinchingAvatar) {
             stationaryTouchCylinder?.let { cyl ->
-                val cylScaleY = (figH / 1.66f).coerceIn(0.25f, 1.05f)
-                val cylScaleXZ = (pedestalScale * 0.95f).coerceIn(0.45f, 1.30f)
+                val cylScaleY = (figH / 0.36f).coerceIn(0.45f, 1.38f)
+                val cylScaleXZ = (pedestalScale * 0.95f).coerceIn(0.55f, 1.25f)
                 setEntityTransform(
                     cyl,
                     Vector3(fineOffsetX, floorY + figH * 0.5f, fineOffsetZ),
@@ -345,7 +359,7 @@ class ShowcaseSpatialController(private val context: Context) {
 
         setEntityTransform(
             recallPillAnchor,
-            Vector3(0f, (floorY + figH + 0.10f).coerceAtMost(0.75f), 0.12f),
+            Vector3(0f, (floorY + figH + 0.04f).coerceAtMost(0.22f), 0.08f),
         )
     }
 
@@ -414,6 +428,48 @@ class ShowcaseSpatialController(private val context: Context) {
             )
         }
 
+        val assetNeedsLoad = remote.assetSignature != loadedAssetSignature
+        if (assetNeedsLoad) {
+            val prevDesiredSig = desiredRemoteAsset?.assetSignature
+            desiredRemoteAsset = remote
+            if (prevDesiredSig != remote.assetSignature) {
+                _uiState.update {
+                    it.copy(
+                        loadingAsset = true,
+                        heightCm = remote.xrHeightCm,
+                        statusText = "Syncing ${remote.charName} · ${remote.bodyClip ?: "Rest Pose"}...",
+                    )
+                }
+            }
+            heightCm = remote.xrHeightCm
+            turntableEnabled = remote.turntable
+            loopClip = remote.loop
+            playbackSpeed = remote.speed
+            isPlaying = remote.isPlaying
+            assetLoadSignal.trySend(Unit)
+            return
+        }
+
+        // Same asset already loaded: check if user re-clicked the same clip (`triggerNonce` changed)
+        if (remote.triggerNonce != appliedTriggerNonce) {
+            appliedTriggerNonce = remote.triggerNonce
+            appliedPlaybackRevision = remote.playbackRevision
+            appliedScrubNonce = remote.scrubNonce
+            turntableEnabled = remote.turntable
+            loopClip = remote.loop
+            playbackSpeed = remote.speed
+            heightCm = remote.xrHeightCm
+            _uiState.update { it.copy(heightCm = heightCm) }
+            updateSpatialTransforms()
+            startCurrentAnimationPlayback(
+                initialTimeSec = 0f,
+                play = remote.isPlaying,
+                speed = remote.speed,
+                loop = remote.loop,
+            )
+            return
+        }
+
         if (remote.playbackRevision != appliedPlaybackRevision) {
             appliedPlaybackRevision = remote.playbackRevision
             turntableEnabled = remote.turntable
@@ -441,135 +497,174 @@ class ShowcaseSpatialController(private val context: Context) {
             isPlaying = remote.isPlaying
             updateSpatialTransforms()
         }
+    }
 
-        if (remote.assetRevision != loadedAssetRevision && remote.assetRevision != loadingAssetRevision) {
-            loadSyncedAvatarRevision(remote)
+    private fun findAnimationHostRecursive(root: Entity): Pair<Entity, AnimationResource>? {
+        val direct = root.getAnimationResources()
+        if (direct.isNotEmpty()) {
+            val chosen = direct.firstOrNull { it.getName() == "xr_active_clip" } ?: direct[0]
+            return root to chosen
+        }
+        for (sk in root.findSkeletonRootEntity(true)) {
+            val sub = sk.getAnimationResources()
+            if (sub.isNotEmpty()) {
+                val chosen = sub.firstOrNull { it.getName() == "xr_active_clip" } ?: sub[0]
+                return sk to chosen
+            }
+        }
+        val queue = ArrayDeque<Entity>()
+        queue.add(root)
+        while (queue.isNotEmpty()) {
+            val cur = queue.removeFirst()
+            val anims = cur.getAnimationResources()
+            if (anims.isNotEmpty()) {
+                val chosen = anims.firstOrNull { it.getName() == "xr_active_clip" } ?: anims[0]
+                return cur to chosen
+            }
+            for (child in cur.getChildren()) {
+                queue.add(child)
+            }
+        }
+        return null
+    }
+
+    /**
+     * Single serialized coalescing loader worker:
+     * Never runs two `Entity.loadSuspend` calls concurrently and never drops the latest click!
+     */
+    private suspend fun runSequentialAssetLoaderLoop() {
+        for (signal in assetLoadSignal) {
+            while (ioScope.isActive) {
+                val target = desiredRemoteAsset ?: break
+                if (target.assetSignature == loadedAssetSignature) break
+                val ok = performSingleAssetLoad(target)
+                if (!ok && desiredRemoteAsset?.assetSignature == target.assetSignature) {
+                    // Brief backoff before next poll retries a transient network hiccup
+                    delay(250L)
+                    break
+                }
+            }
         }
     }
 
-    private fun loadSyncedAvatarRevision(remote: XrSyncClient.XrRemoteState) {
-        val targetRev = remote.assetRevision
-        loadingAssetRevision = targetRev
-        _uiState.update {
-            it.copy(
-                loadingAsset = true,
-                statusText = "Syncing ${remote.charName} · ${remote.bodyClip ?: "Rest Pose"}...",
-            )
+    private suspend fun performSingleAssetLoad(remote: XrSyncClient.XrRemoteState): Boolean {
+        val targetSig = remote.assetSignature
+        slotToggle = (slotToggle + 1) % 3
+        val outGlb = File(context.cacheDir, "xr_synced_avatar_$slotToggle.glb")
+
+        val glbRes = syncClient.downloadSyncedAvatarGlb(remote, outGlb)
+        val morphRes = syncClient.fetchMorphTimeline(remote)
+
+        // If user clicked a newer animation while downloading, immediately loop to the latest!
+        if (desiredRemoteAsset?.assetSignature != targetSig) {
+            return true
         }
 
-        ioScope.launch {
-            slotToggle = (slotToggle + 1) % 2
-            val outGlb = File(context.cacheDir, "xr_synced_avatar_$slotToggle.glb")
+        val stagedGlb = glbRes.getOrElse { t ->
+            Log.w(TAG, "Download GLB sig=$targetSig failed: ${t.message}")
+            _uiState.update {
+                it.copy(
+                    loadingAsset = false,
+                    statusText = "Sync retry: ${t.message}",
+                )
+            }
+            return false
+        }
 
-            val glbRes = syncClient.downloadSyncedAvatarGlb(targetRev, outGlb)
-            val morphRes = syncClient.fetchMorphTimeline(targetRev)
+        return try {
+            val loaded = Entity.loadSuspend(stagedGlb)
 
-            if (loadingAssetRevision != targetRev) return@launch
+            // Post-suspend check: if superseded during native C++ GLB decode, discard cleanly!
+            if (desiredRemoteAsset?.assetSignature != targetSig) {
+                runCatching { loaded.destroy(true) }
+                return true
+            }
 
-            glbRes.onSuccess { stagedGlb ->
-                try {
-                    val loaded = Entity.loadSuspend(stagedGlb)
-                    loaded.setName("SyncedAvatar_$targetRev")
+            loaded.setName("SyncedAvatar_${remote.assetRevision}")
 
-                    var host: Entity = loaded
-                    var chosenAnim: AnimationResource? = null
-                    val directAnims = loaded.getAnimationResources()
-                    if (directAnims.isNotEmpty()) {
-                        chosenAnim = directAnims.firstOrNull { it.getName() == "xr_active_clip" } ?: directAnims[0]
-                    } else {
-                        for (sk in loaded.findSkeletonRootEntity(true)) {
-                            val subAnims = sk.getAnimationResources()
-                            if (subAnims.isNotEmpty()) {
-                                host = sk
-                                chosenAnim = subAnims.firstOrNull { it.getName() == "xr_active_clip" } ?: subAnims[0]
-                                break
-                            }
-                        }
+            val animPair = findAnimationHostRecursive(loaded)
+            val host = animPair?.first ?: loaded
+            val chosenAnim = animPair?.second
+
+            val timeline = morphRes.getOrNull()
+            val bindings = ArrayList<BoundMorphBinding>()
+            if (timeline != null && timeline.meshes.isNotEmpty()) {
+                val skinnedEntities = loaded.findSkinnedMeshEntity(true)
+                for (mTrack in timeline.meshes) {
+                    // Bind ALL matching primitives (e.g., all 5 face primitives on Silver Palace heroes!)
+                    val matchedEntities = skinnedEntities.filter { se ->
+                        val n = se.getName()
+                        val pn = se.getParent()?.getName() ?: ""
+                        n.equals(mTrack.meshName, ignoreCase = true) ||
+                            n.equals(mTrack.nodeName, ignoreCase = true) ||
+                            pn.equals(mTrack.nodeName, ignoreCase = true) ||
+                            n.contains(mTrack.meshName, ignoreCase = true)
+                    }.ifEmpty {
+                        if (skinnedEntities.size == 1) listOf(skinnedEntities[0]) else emptyList()
                     }
 
-                    val timeline = morphRes.getOrNull()
-                    val bindings = ArrayList<BoundMorphBinding>()
-                    if (timeline != null && timeline.meshes.isNotEmpty()) {
-                        val skinnedEntities = loaded.findSkinnedMeshEntity(true)
-                        for (mTrack in timeline.meshes) {
-                            val matchedEntity = skinnedEntities.firstOrNull { se ->
-                                val n = se.getName()
-                                val pn = se.getParent()?.getName() ?: ""
-                                n.equals(mTrack.meshName, ignoreCase = true) ||
-                                    n.equals(mTrack.nodeName, ignoreCase = true) ||
-                                    pn.equals(mTrack.nodeName, ignoreCase = true) ||
-                                    n.contains(mTrack.meshName, ignoreCase = true)
-                            } ?: if (skinnedEntities.size == 1) skinnedEntities[0] else null
-
-                            if (matchedEntity != null) {
-                                val comp = matchedEntity.components[BlendShapeControllerComponent::class.java]
-                                    ?: BlendShapeControllerComponent().also { matchedEntity.components.set(it) }
-                                bindings.add(BoundMorphBinding(comp, mTrack))
-                            }
-                        }
+                    for (matchedEntity in matchedEntities) {
+                        val comp = matchedEntity.components[BlendShapeControllerComponent::class.java]
+                            ?: BlendShapeControllerComponent().also { matchedEntity.components.set(it) }
+                        bindings.add(BoundMorphBinding(comp, mTrack))
                     }
-
-                    loaded.components.set(GroundShadowComponent(true, true, false))
-
-                    activePlayback?.let { runCatching { it.stop(); it.close() } }
-                    activePlayback = null
-                    activeModelEntity?.let { old ->
-                        runCatching {
-                            old.stopAllAnimations()
-                            avatarAnchor.removeChild(old)
-                            old.destroy(true)
-                        }
-                    }
-
-                    unscaledHeightMeters = remote.unscaledHeightMeters.coerceIn(0.6f, 2.6f)
-                    heightCm = remote.xrHeightCm
-                    clipDurationSec = (timeline?.duration ?: remote.duration).coerceAtLeast(0.01f)
-                    activeMorphTimeline = timeline
-                    morphBindings = bindings
-                    activeModelEntity = loaded
-                    animHostEntity = host
-                    activeAnimResource = chosenAnim
-
-                    avatarAnchor.addChild(loaded)
-                    updateSpatialTransforms()
-
-                    startCurrentAnimationPlayback(
-                        initialTimeSec = remote.currentTime,
-                        play = remote.isPlaying,
-                        speed = remote.speed,
-                        loop = remote.loop,
-                    )
-
-                    loadedAssetRevision = targetRev
-                    appliedScrubNonce = remote.scrubNonce
-                    _uiState.update {
-                        it.copy(
-                            loadingAsset = false,
-                            heightCm = heightCm,
-                            statusText = "Live · ${remote.charName}",
-                        )
-                    }
-                    Log.i(TAG, "Loaded rev=$targetRev ${remote.charId} clip=${remote.bodyClip}")
-                } catch (t: Throwable) {
-                    Log.e(TAG, "Entity.loadSuspend failed for rev=$targetRev: ${t.message}", t)
-                    loadingAssetRevision = -1
-                    _uiState.update {
-                        it.copy(
-                            loadingAsset = false,
-                            statusText = "Load error: ${t.message}",
-                        )
-                    }
-                }
-            }.onFailure { t ->
-                Log.w(TAG, "Download GLB rev=$targetRev failed: ${t.message}")
-                loadingAssetRevision = -1
-                _uiState.update {
-                    it.copy(
-                        loadingAsset = false,
-                        statusText = "Sync retry: ${t.message}",
-                    )
                 }
             }
+
+            loaded.components.set(GroundShadowComponent(true, true, false))
+
+            activePlayback?.let { runCatching { it.stop(); it.close() } }
+            activePlayback = null
+            activeModelEntity?.let { old ->
+                runCatching {
+                    old.stopAllAnimations()
+                    avatarAnchor.removeChild(old)
+                    old.destroy(true)
+                }
+            }
+
+            unscaledHeightMeters = remote.unscaledHeightMeters.coerceIn(0.6f, 2.6f)
+            heightCm = remote.xrHeightCm
+            clipDurationSec = (timeline?.duration ?: remote.duration).coerceAtLeast(0.1f)
+            activeMorphTimeline = timeline
+            morphBindings = bindings
+            activeModelEntity = loaded
+            animHostEntity = host
+            activeAnimResource = chosenAnim
+
+            avatarAnchor.addChild(loaded)
+            updateSpatialTransforms()
+
+            // Always trigger freshly selected animations from t = 0.0s so short clips never start near completion!
+            startCurrentAnimationPlayback(
+                initialTimeSec = 0f,
+                play = remote.isPlaying,
+                speed = remote.speed,
+                loop = remote.loop,
+            )
+
+            loadedAssetSignature = targetSig
+            appliedPlaybackRevision = remote.playbackRevision
+            appliedTriggerNonce = remote.triggerNonce
+            appliedScrubNonce = remote.scrubNonce
+            _uiState.update {
+                it.copy(
+                    loadingAsset = false,
+                    heightCm = heightCm,
+                    statusText = "Live · ${remote.charName}",
+                )
+            }
+            Log.i(TAG, "Loaded sig=$targetSig ${remote.charId} clip=${remote.bodyClip} animFound=${chosenAnim != null}")
+            true
+        } catch (t: Throwable) {
+            Log.e(TAG, "Entity.loadSuspend failed for sig=$targetSig: ${t.message}", t)
+            _uiState.update {
+                it.copy(
+                    loadingAsset = false,
+                    statusText = "Load error: ${t.message}",
+                )
+            }
+            false
         }
     }
 
@@ -742,9 +837,9 @@ class ShowcaseSpatialController(private val context: Context) {
             // 20 cm of comfortable bare-hand horizontal slide = ~130 deg smooth turntable rotation!
             targetYawRad = normalizeAngleRad(targetYawRad + dx * 11.0f)
         } else {
-            fineOffsetX = (fineOffsetX + dx).coerceIn(-0.35f, 0.35f)
-            fineOffsetY = (fineOffsetY + dy).coerceIn(-0.04f, 0.75f)
-            fineOffsetZ = (fineOffsetZ + dz).coerceIn(-0.35f, 0.35f)
+            fineOffsetX = (fineOffsetX + dx).coerceIn(-0.14f, 0.14f)
+            fineOffsetY = (fineOffsetY + dy).coerceIn(-0.02f, 0.16f)
+            fineOffsetZ = (fineOffsetZ + dz).coerceIn(-0.14f, 0.14f)
             _uiState.update { it.copy(stageTrimCm = (fineOffsetY * 100f).toInt()) }
         }
         updateSpatialTransforms()
@@ -784,7 +879,7 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     fun adjustFloorHeightCm(deltaCm: Int) {
-        fineOffsetY = (fineOffsetY + deltaCm * 0.01f).coerceIn(-0.04f, 0.75f)
+        fineOffsetY = (fineOffsetY + deltaCm * 0.01f).coerceIn(-0.02f, 0.16f)
         savePrefs()
         _uiState.update { it.copy(stageTrimCm = (fineOffsetY * 100f).toInt()) }
         updateSpatialTransforms()
@@ -817,8 +912,8 @@ class ShowcaseSpatialController(private val context: Context) {
 
     fun switchEndpointAndReconnect(url: String) {
         syncClient.setBaseUrl(url)
-        loadedAssetRevision = -1
-        loadingAssetRevision = -1
+        loadedAssetSignature = ""
+        desiredRemoteAsset = null
         _uiState.update {
             it.copy(
                 serverUrl = syncClient.activeBaseUrl,
@@ -832,8 +927,8 @@ class ShowcaseSpatialController(private val context: Context) {
         ioScope.launch {
             val found = syncClient.autoDiscoverLanServer()
             if (found != null) {
-                loadedAssetRevision = -1
-                loadingAssetRevision = -1
+                loadedAssetSignature = ""
+                desiredRemoteAsset = null
                 _uiState.update {
                     it.copy(
                         connected = true,

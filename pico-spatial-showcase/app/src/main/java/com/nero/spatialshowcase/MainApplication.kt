@@ -85,12 +85,12 @@ class MainApplication : Application() {
         super.onCreate()
 
         launch {
-            // Window #1: Pure 3D Stereoscopic Avatar Volumetric Window (with native PICO bare-hand grab bar!)
+            // Window #1: Compact Desk-Sized 3D Stereoscopic Avatar Volumetric Window (0.46m x 0.54m x 0.46m for 35cm figurine!)
             WindowContainer(
                 id = "NeroAvatarShowcaseVolume",
                 form = Form.Volumetric,
                 properties = {
-                    defaultSize = WindowContainerSize(1.00f, 1.75f, 1.00f, LengthUnit.Meters)
+                    defaultSize = WindowContainerSize(0.46f, 0.54f, 0.46f, LengthUnit.Meters)
                     resizeType = ContainerResizeType.Automatic
                     enableMaterialBackground = false
                     volumeAlignment = VolumeAlignment.Gravity
@@ -161,12 +161,12 @@ fun AvatarVolumetricStage(controller: ShowcaseSpatialController) {
     Box3D(
         modifier = Modifier
             .fillMaxSize()
-            .requiredDepth(1000.dp),
+            .requiredDepth(460.dp),
     ) {
         SpatialView(
             modifier = Modifier
                 .fillMaxSize()
-                .requiredDepth(1000.dp)
+                .requiredDepth(460.dp)
                 .pointerInput(controller) {
                     detectSpatialTapGesture(context, TargetEntity.any()) {
                         controller.handleAvatarTap()
@@ -344,7 +344,7 @@ fun IndependentControlPanelWindow(controller: ShowcaseSpatialController) {
             }
         }
 
-        // Spacious Bare-Hand Physical 3D Height Presets
+        // Compact Desk-Stage Physical 3D Height Presets (Default = 35 cm)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -352,17 +352,17 @@ fun IndependentControlPanelWindow(controller: ShowcaseSpatialController) {
         ) {
             Text("3D Size: ${ui.heightCm} cm", color = Color.White, fontSize = 13.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Button(onClick = { controller.setHeightCm(25) }) {
+                    Text("25cm", fontSize = 12.sp)
+                }
                 Button(onClick = { controller.setHeightCm(35) }) {
                     Text("35cm", fontSize = 12.sp)
                 }
+                Button(onClick = { controller.setHeightCm(45) }) {
+                    Text("45cm", fontSize = 12.sp)
+                }
                 Button(onClick = { controller.setHeightCm(55) }) {
                     Text("55cm", fontSize = 12.sp)
-                }
-                Button(onClick = { controller.setHeightCm(100) }) {
-                    Text("1.0m", fontSize = 12.sp)
-                }
-                Button(onClick = { controller.setHeightCm(165) }) {
-                    Text("1.65m", fontSize = 12.sp)
                 }
             }
         }
@@ -404,11 +404,11 @@ fun IndependentControlPanelWindow(controller: ShowcaseSpatialController) {
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("Height Trim:", color = Color(0xFF94A3B8), fontSize = 12.sp)
-                Button(onClick = { controller.adjustFloorHeightCm(-8) }) {
-                    Text("-8cm", fontSize = 11.sp)
+                Button(onClick = { controller.adjustFloorHeightCm(-3) }) {
+                    Text("-3cm", fontSize = 11.sp)
                 }
-                Button(onClick = { controller.adjustFloorHeightCm(8) }) {
-                    Text("+8cm", fontSize = 11.sp)
+                Button(onClick = { controller.adjustFloorHeightCm(3) }) {
+                    Text("+3cm", fontSize = 11.sp)
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {

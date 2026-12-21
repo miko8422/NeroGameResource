@@ -557,10 +557,13 @@ function findDefaultIdleClipName(clips) {
 // ---------------------------------------------------------------------------
 // Live PICO OS 6 Shared-Space XR Companion Sync State
 // ---------------------------------------------------------------------------
+const SERVER_BOOT_ID = Date.now().toString(36);
+
 const xrSession = {
   assetRevision: 1,
   playbackRevision: 1,
   remoteRevision: 0,
+  triggerNonce: 1,
   game: 'endfield',
   gameTitle: GAMES.endfield.title,
   charId: GAMES.endfield.defaultCharId,
@@ -568,7 +571,7 @@ const xrSession = {
   bodyClip: null,
   facialClip: null,
   shaderMode: 'cel',
-  lockRootXZ: false,
+  lockRootXZ: true,
   isPlaying: true,
   loop: true,
   speed: 1.0,
@@ -576,13 +579,25 @@ const xrSession = {
   scrubNonce: 0,
   duration: 3.0,
   turntable: false,
-  xrHeightCm: 55,
+  xrHeightCm: 35,
   unscaledHeightMeters: 1.66,
   updatedAtMs: Date.now(),
   picoLastSeenMs: 0,
   picoClientLabel: '',
   pcMasterLastSeenMs: 0,
 };
+
+function computeXrAssetSignature() {
+  return [
+    SERVER_BOOT_ID,
+    xrSession.assetRevision,
+    xrSession.game,
+    xrSession.charId,
+    xrSession.bodyClip || '',
+    xrSession.facialClip || '',
+    xrSession.shaderMode,
+  ].join('|');
+}
 
 function isWindowsPcMasterRequest(req, body = {}) {
   if (body && body.clientRole === 'headset-browser') return false;
@@ -618,9 +633,12 @@ function buildXrStatePayload() {
   const pcAgo = xrSession.pcMasterLastSeenMs > 0 ? now - xrSession.pcMasterLastSeenMs : -1;
   return {
     ok: true,
+    serverBootId: SERVER_BOOT_ID,
+    assetSignature: computeXrAssetSignature(),
     assetRevision: xrSession.assetRevision,
     playbackRevision: xrSession.playbackRevision,
     remoteRevision: xrSession.remoteRevision,
+    triggerNonce: xrSession.triggerNonce,
     game: xrSession.game,
     gameTitle: xrSession.gameTitle,
     charId: xrSession.charId,
@@ -698,9 +716,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/xr/state' && req.method === 'GET') {
-      if (url.searchParams.get('client') === 'pico') {
+      const clientKind = url.searchParams.get('client');
+      if (clientKind === 'pico') {
         xrSession.picoLastSeenMs = Date.now();
         xrSession.picoClientLabel = url.searchParams.get('device') || 'PICO Shared-Space Volume';
+      } else if (clientKind === 'pc-master' && isWindowsPcMasterRequest(req)) {
+        xrSession.pcMasterLastSeenMs = Date.now();
       }
       return sendJson(res, 200, buildXrStatePayload());
     }
@@ -758,7 +779,11 @@ const server = http.createServer(async (req, res) => {
         xrSession.turntable = body.turntable;
         playbackChanged = true;
       }
-      if (typeof body.xrHeightCm === 'number' && Number.isFinite(body.xrHeightCm)) {
+      if (
+        body.explicitHeightChange === true &&
+        typeof body.xrHeightCm === 'number' &&
+        Number.isFinite(body.xrHeightCm)
+      ) {
         const clampedH = Math.round(Math.max(15, Math.min(200, body.xrHeightCm)));
         if (clampedH !== xrSession.xrHeightCm) {
           xrSession.xrHeightCm = clampedH;
@@ -768,7 +793,12 @@ const server = http.createServer(async (req, res) => {
       if (typeof body.duration === 'number' && body.duration > 0) {
         xrSession.duration = body.duration;
       }
-      if (typeof body.currentTime === 'number' && Number.isFinite(body.currentTime)) {
+      if (body.retrigger === true) {
+        xrSession.currentTime = 0;
+        xrSession.triggerNonce++;
+        xrSession.scrubNonce++;
+        playbackChanged = true;
+      } else if (typeof body.currentTime === 'number' && Number.isFinite(body.currentTime)) {
         xrSession.currentTime = Math.max(0, body.currentTime);
         if (body.isScrub === true) {
           xrSession.scrubNonce++;
@@ -777,7 +807,9 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (assetChanged) {
+        xrSession.currentTime = 0;
         xrSession.assetRevision++;
+        xrSession.triggerNonce++;
         xrSession.playbackRevision++;
       } else if (playbackChanged) {
         xrSession.playbackRevision++;
@@ -859,6 +891,7 @@ const server = http.createServer(async (req, res) => {
 
       if (assetChanged) {
         xrSession.assetRevision++;
+        xrSession.triggerNonce++;
         xrSession.playbackRevision++;
         xrSession.remoteRevision++;
       } else if (playbackChanged) {
