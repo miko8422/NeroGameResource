@@ -24,12 +24,14 @@ import com.pico.spatial.core.ecs.simulation.CollisionResponseMode
 import com.pico.spatial.core.math.Color4
 import com.pico.spatial.core.math.Quat
 import com.pico.spatial.core.math.Vector3
+import com.pico.spatial.ui.foundation.gesture.data.InteractionKind
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -98,11 +100,13 @@ class ShowcaseSpatialController(private val context: Context) {
 
     companion object {
         private const val TAG = "ShowcaseSpatialCtrl"
-        private const val LAYOUT_PREFS = "nero_barehand_layout_v4"
-        // Compact 0.46m W x 0.54m H x 0.46m D Volumetric Stage (Y in [-0.27m, +0.27m]):
-        // Place pedestal floor right above PICO OS 6's bottom Volumetric Window grab bar!
-        private const val VOLUME_BASE_FLOOR_Y = -0.24f
-        private const val VOLUME_TOP_CEILING_Y = 0.26f
+        private const val LAYOUT_PREFS = "nero_barehand_layout_v5"
+        // Compact 0.52m W x 0.62m H x 0.52m D Volumetric Stage (Y in [-0.31m, +0.31m]):
+        // Leave 9 cm below the pedestal floor + 19 cm below the torso touch collider so downward
+        // bare-hand gaze rays ALWAYS hit PICO OS 6's bottom Volumetric Window grab bar cleanly!
+        private const val VOLUME_BASE_FLOOR_Y = -0.22f
+        private const val VOLUME_TOP_CEILING_Y = 0.29f
+        private const val PINCH_SETTLE_DEADZONE_M = 0.0045f
     }
 
     val syncClient = XrSyncClient(context)
@@ -135,10 +139,10 @@ class ShowcaseSpatialController(private val context: Context) {
     private var heightCm: Int = prefs.getInt("height_cm", 35)
     private var showPedestal: Boolean = true
 
-    // Fine internal offset inside the compact 0.46m x 0.54m x 0.46m Volumetric stage
-    private var fineOffsetX: Float = prefs.getFloat("fine_x", 0f).coerceIn(-0.14f, 0.14f)
-    private var fineOffsetY: Float = prefs.getFloat("fine_y", 0f).coerceIn(-0.02f, 0.16f)
-    private var fineOffsetZ: Float = prefs.getFloat("fine_z", 0f).coerceIn(-0.14f, 0.14f)
+    // Fine internal offset inside the compact 0.52m x 0.62m x 0.52m Volumetric stage
+    private var fineOffsetX: Float = prefs.getFloat("fine_x", 0f).coerceIn(-0.18f, 0.18f)
+    private var fineOffsetY: Float = prefs.getFloat("fine_y", 0f).coerceIn(-0.04f, 0.18f)
+    private var fineOffsetZ: Float = prefs.getFloat("fine_z", 0f).coerceIn(-0.18f, 0.18f)
 
     private var currentYawRad: Float = prefs.getFloat("yaw_rad", 0f)
     private var targetYawRad: Float = currentYawRad
@@ -146,10 +150,22 @@ class ShowcaseSpatialController(private val context: Context) {
 
     private var bodyPinchMode: BodyPinchMode = BodyPinchMode.SPIN_360
     private var isPinchingAvatar: Boolean = false
-    private var hasPrevRawHandPos: Boolean = false
-    private var prevRawHandX: Float = 0f
-    private var prevRawHandY: Float = 0f
-    private var prevRawHandZ: Float = 0f
+    private var pinchPassedDeadzone: Boolean = false
+    private var pendingDeadzoneDx: Float = 0f
+    private var pendingDeadzoneDy: Float = 0f
+    private var pendingDeadzoneDz: Float = 0f
+
+    // Cached transform state so we NEVER dirty `CollisionComponent` at 90 Hz when stationary!
+    private var lastColliderX: Float = Float.NaN
+    private var lastColliderY: Float = Float.NaN
+    private var lastColliderZ: Float = Float.NaN
+    private var lastColliderFigH: Float = Float.NaN
+    private var lastAppliedAvatarX: Float = Float.NaN
+    private var lastAppliedAvatarY: Float = Float.NaN
+    private var lastAppliedAvatarZ: Float = Float.NaN
+    private var lastAppliedAvatarYaw: Float = Float.NaN
+    private var lastAppliedAvatarScale: Float = Float.NaN
+    private var lastAppliedPedestalVis: Boolean = true
 
     private var isPlaying: Boolean = true
     private var loopClip: Boolean = true
@@ -206,17 +222,18 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     private fun effectiveDisplayHeightMeters(): Float {
-        return (heightCm * 0.01f).coerceIn(0.15f, 0.49f)
+        return (heightCm * 0.01f).coerceIn(0.15f, 0.50f)
     }
 
     /**
-     * Positions the pedestal right above PICO OS 6's always-visible bottom window grab bar
-     * (`VOLUME_BASE_FLOOR_Y = -0.24f`) inside the compact `0.46m x 0.54m x 0.46m` stage!
+     * Positions the pedestal 9 cm above the bottom of the `0.52m x 0.62m x 0.52m` volume
+     * (`VOLUME_BASE_FLOOR_Y = -0.22f`), keeping a clear 19 cm lower ray corridor for PICO OS 6's
+     * native bare-hand window grab bar!
      */
     private fun effectiveFloorY(): Float {
         val figH = effectiveDisplayHeightMeters()
         val maxY = (VOLUME_TOP_CEILING_Y - figH).coerceAtLeast(VOLUME_BASE_FLOOR_Y)
-        return (VOLUME_BASE_FLOOR_Y + fineOffsetY).coerceIn(-0.255f, maxY)
+        return (VOLUME_BASE_FLOOR_Y + fineOffsetY).coerceIn(-0.26f, maxY)
     }
 
     private fun modelScale(): Float {
@@ -273,9 +290,11 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     /**
-     * Stationary, invisible `ModelEntity` cylinder attached directly to `rootEntity`:
-     * - Has a real `MeshResource` surface (eliminating `SPR-HoverEffectAgent: nullptr` spam!).
-     * - Never moves or rotates when `avatarAnchor` spins or shifts -> ZERO gaze-ray feedback jitter!
+     * Compact upper-torso stationary `ModelEntity` cylinder attached directly to `rootEntity`:
+     * - Covers ONLY the mid/upper body (`floorY + 0.30*H` .. `floorY + 0.94*H`, `0.09m` radius)
+     *   so downward bare-hand gaze rays aimed near the feet/pedestal NEVER get stolen from PICO OS 6's
+     *   native bottom Volumetric Window grab bar!
+     * - Never dirtied at 90 Hz and frozen during active pinch-drags -> ZERO ray feedback oscillation!
      */
     private fun buildStationaryBareHandCylinder() {
         runCatching {
@@ -285,11 +304,11 @@ class ShowcaseSpatialController(private val context: Context) {
                 setDepthWrite(false)
             }
             val cyl = ModelEntity(
-                MeshResource.createCylinder(0.125f, 0.36f),
+                MeshResource.createCylinder(0.09f, 0.22f),
                 ghostMat,
             ).apply {
-                setName("StationaryBareHandCylinder")
-                val shape = ShapeResource.createBox(Vector3(0.25f, 0.36f, 0.25f))
+                setName("StationaryUpperBodySpinCylinder")
+                val shape = ShapeResource.createBox(Vector3(0.18f, 0.22f, 0.18f))
                 components.set(
                     CollisionComponent(
                         listOf(shape),
@@ -309,6 +328,16 @@ class ShowcaseSpatialController(private val context: Context) {
         }
     }
 
+    fun matchesInteractiveEntity(entity: Entity): Boolean {
+        val target = stationaryTouchCylinder ?: return false
+        var cur: Entity? = entity
+        while (cur != null) {
+            if (cur == target) return true
+            cur = cur.getParent()
+        }
+        return false
+    }
+
     private fun refreshPinchFeedbackColor() {
         runCatching {
             if (isPinchingAvatar) {
@@ -321,46 +350,75 @@ class ShowcaseSpatialController(private val context: Context) {
         }
     }
 
-    private fun updateSpatialTransforms() {
+    private fun updateSpatialTransforms(force: Boolean = false) {
         val floorY = effectiveFloorY()
         val s = modelScale()
         val figH = effectiveDisplayHeightMeters()
         val pedestalScale = (figH / 0.35f).coerceIn(0.60f, 1.35f)
+        val pedVis = showPedestal || isPinchingAvatar
 
-        setEntityTransform(
-            avatarAnchor,
-            Vector3(fineOffsetX, floorY, fineOffsetZ),
-            quatFromYaw(currentYawRad),
-            Vector3(s, s, s),
-        )
+        val posOrScaleChanged = force ||
+            abs(fineOffsetX - lastAppliedAvatarX) > 1e-4f ||
+            abs(floorY - lastAppliedAvatarY) > 1e-4f ||
+            abs(fineOffsetZ - lastAppliedAvatarZ) > 1e-4f ||
+            abs(s - lastAppliedAvatarScale) > 1e-4f
+        val yawChanged = force || abs(normalizeAngleRad(currentYawRad - lastAppliedAvatarYaw)) > 1e-4f
 
-        pedestalGroup.enabled = showPedestal || isPinchingAvatar
-        setEntityTransform(
-            pedestalGroup,
-            Vector3(fineOffsetX, floorY, fineOffsetZ),
-            Quat.identity(),
-            Vector3(pedestalScale, 1f, pedestalScale),
-        )
-
-        // Keep stationary interaction volume sized tightly around the 35 cm figurine
-        // (ONLY updates when NOT actively pinching so hit-surface NEVER shifts mid-drag!)
-        if (!isPinchingAvatar) {
-            stationaryTouchCylinder?.let { cyl ->
-                val cylScaleY = (figH / 0.36f).coerceIn(0.45f, 1.38f)
-                val cylScaleXZ = (pedestalScale * 0.95f).coerceIn(0.55f, 1.25f)
-                setEntityTransform(
-                    cyl,
-                    Vector3(fineOffsetX, floorY + figH * 0.5f, fineOffsetZ),
-                    Quat.identity(),
-                    Vector3(cylScaleXZ, cylScaleY, cylScaleXZ),
-                )
-            }
+        if (posOrScaleChanged || yawChanged) {
+            lastAppliedAvatarX = fineOffsetX
+            lastAppliedAvatarY = floorY
+            lastAppliedAvatarZ = fineOffsetZ
+            lastAppliedAvatarYaw = currentYawRad
+            lastAppliedAvatarScale = s
+            setEntityTransform(
+                avatarAnchor,
+                Vector3(fineOffsetX, floorY, fineOffsetZ),
+                quatFromYaw(currentYawRad),
+                Vector3(s, s, s),
+            )
         }
 
-        setEntityTransform(
-            recallPillAnchor,
-            Vector3(0f, (floorY + figH + 0.04f).coerceAtMost(0.22f), 0.08f),
-        )
+        if (posOrScaleChanged || pedVis != lastAppliedPedestalVis) {
+            lastAppliedPedestalVis = pedVis
+            pedestalGroup.enabled = pedVis
+            setEntityTransform(
+                pedestalGroup,
+                Vector3(fineOffsetX, floorY, fineOffsetZ),
+                Quat.identity(),
+                Vector3(pedestalScale, 1f, pedestalScale),
+            )
+            setEntityTransform(
+                recallPillAnchor,
+                Vector3(fineOffsetX, (floorY + figH + 0.045f).coerceAtMost(0.26f), fineOffsetZ + 0.08f),
+            )
+        }
+
+        // CRITICAL: Only update `CollisionComponent` entity when NOT pinching AND position/height actually changed!
+        // Never write to `stationaryTouchCylinder` at 90 Hz during idle playback -> prevents breaking bare-hand pinch lock!
+        if (!isPinchingAvatar) {
+            val colliderNeedsSync = force ||
+                abs(fineOffsetX - lastColliderX) > 1e-4f ||
+                abs(floorY - lastColliderY) > 1e-4f ||
+                abs(fineOffsetZ - lastColliderZ) > 1e-4f ||
+                abs(figH - lastColliderFigH) > 1e-4f
+            if (colliderNeedsSync) {
+                lastColliderX = fineOffsetX
+                lastColliderY = floorY
+                lastColliderZ = fineOffsetZ
+                lastColliderFigH = figH
+                stationaryTouchCylinder?.let { cyl ->
+                    // Center at 62% of figure height (upper torso/head), leaving bottom 30% + feet + PICO bottom bar 100% clear!
+                    val cylScaleY = (figH / 0.35f).coerceIn(0.55f, 1.35f)
+                    val cylScaleXZ = (figH / 0.35f).coerceIn(0.65f, 1.25f)
+                    setEntityTransform(
+                        cyl,
+                        Vector3(fineOffsetX, floorY + figH * 0.62f, fineOffsetZ),
+                        Quat.identity(),
+                        Vector3(cylScaleXZ, cylScaleY, cylScaleXZ),
+                    )
+                }
+            }
+        }
     }
 
     private suspend fun runLiveSyncLoop() {
@@ -754,11 +812,16 @@ class ShowcaseSpatialController(private val context: Context) {
             targetYawRad = normalizeAngleRad(targetYawRad + dt * 0.65f)
         }
 
-        val omega = if (isPinchingAvatar) 22f else 10.5f
+        val omega = if (isPinchingAvatar) 28f else 11.5f
         val diff = normalizeAngleRad(targetYawRad - currentYawRad)
-        val accel = (omega * omega) * diff - (2f * omega) * yawVelRad
-        yawVelRad += accel * dt
-        currentYawRad = normalizeAngleRad(currentYawRad + yawVelRad * dt)
+        if (abs(diff) < 0.0003f && abs(yawVelRad) < 0.0003f) {
+            currentYawRad = targetYawRad
+            yawVelRad = 0f
+        } else {
+            val accel = (omega * omega) * diff - (2f * omega) * yawVelRad
+            yawVelRad += accel * dt
+            currentYawRad = normalizeAngleRad(currentYawRad + yawVelRad * dt)
+        }
 
         val ctrl = activePlayback
         if (ctrl != null) {
@@ -779,78 +842,73 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     // =========================================================================
-    // ZERO-JITTER BARE-HAND AVATAR PINCH-SPIN & FINE OFFSET
+    // ZERO-JITTER WINDOW-LOCAL BARE-HAND AVATAR PINCH-SPIN & STAGE DRAGGING
     // =========================================================================
 
-    fun handleAvatarTap() {
-        sendRemoteCommand("toggle_play")
-    }
-
-    fun handleBareHandDragStart(rawHandX: Float, rawHandY: Float, rawHandZ: Float) {
+    fun handleBareHandDragStart(hitEntity: Entity?, interactionKind: InteractionKind) {
+        if (hitEntity != null && !matchesInteractiveEntity(hitEntity)) return
         isPinchingAvatar = true
-        val hasValidHand = abs(rawHandX) > 1e-5f || abs(rawHandY) > 1e-5f || abs(rawHandZ) > 1e-5f
-        hasPrevRawHandPos = hasValidHand
-        prevRawHandX = rawHandX
-        prevRawHandY = rawHandY
-        prevRawHandZ = rawHandZ
+        pinchPassedDeadzone = false
+        pendingDeadzoneDx = 0f
+        pendingDeadzoneDy = 0f
+        pendingDeadzoneDz = 0f
         refreshPinchFeedbackColor()
         _uiState.update { it.copy(isPinchingAvatar = true) }
+        Log.i(TAG, "Bare-hand drag START mode=$bodyPinchMode kind=$interactionKind")
     }
 
     /**
-     * Uses physical bare-hand 3D pinch displacement (`rawHand` in meters) when available so
-     * gaze micro-saccades never cause jitter, falling back to stationary cylinder `fallbackMeters`.
+     * Consumes pure window-local 3D hand deltas (`dragVal.dragAmount` converted to meters:
+     * `+dx` = window right, `+dy` = window up, `+dz` = toward viewer), 100% independent of
+     * which compass direction your desk faces in SLAM room space!
      */
     fun handleBareHandDragDelta(
-        rawHandX: Float,
-        rawHandY: Float,
-        rawHandZ: Float,
-        fallbackDxMeters: Float,
-        fallbackDyMeters: Float,
-        fallbackDzMeters: Float,
+        dxMeters: Float,
+        dyMeters: Float,
+        dzMeters: Float,
     ) {
         if (!isPinchingAvatar) return
 
-        val hasValidHand = abs(rawHandX) > 1e-5f || abs(rawHandY) > 1e-5f || abs(rawHandZ) > 1e-5f
-        val dx: Float
-        val dy: Float
-        val dz: Float
+        val dx = dxMeters.coerceIn(-0.08f, 0.08f)
+        val dy = dyMeters.coerceIn(-0.08f, 0.08f)
+        val dz = dzMeters.coerceIn(-0.08f, 0.08f)
 
-        if (hasValidHand && hasPrevRawHandPos) {
-            dx = (rawHandX - prevRawHandX).coerceIn(-0.08f, 0.08f)
-            dy = (rawHandY - prevRawHandY).coerceIn(-0.08f, 0.08f)
-            dz = (rawHandZ - prevRawHandZ).coerceIn(-0.08f, 0.08f)
-        } else {
-            dx = fallbackDxMeters.coerceIn(-0.08f, 0.08f)
-            dy = fallbackDyMeters.coerceIn(-0.08f, 0.08f)
-            dz = fallbackDzMeters.coerceIn(-0.08f, 0.08f)
-        }
-
-        if (hasValidHand) {
-            hasPrevRawHandPos = true
-            prevRawHandX = rawHandX
-            prevRawHandY = rawHandY
-            prevRawHandZ = rawHandZ
+        if (!pinchPassedDeadzone) {
+            pendingDeadzoneDx += dx
+            pendingDeadzoneDy += dy
+            pendingDeadzoneDz += dz
+            val dist = sqrt(
+                pendingDeadzoneDx * pendingDeadzoneDx +
+                    pendingDeadzoneDy * pendingDeadzoneDy +
+                    pendingDeadzoneDz * pendingDeadzoneDz
+            )
+            if (dist < PINCH_SETTLE_DEADZONE_M) return
+            pinchPassedDeadzone = true
         }
 
         if (bodyPinchMode == BodyPinchMode.SPIN_360) {
-            // 20 cm of comfortable bare-hand horizontal slide = ~130 deg smooth turntable rotation!
-            targetYawRad = normalizeAngleRad(targetYawRad + dx * 11.0f)
+            // Slide bare hand right (+dx) -> avatar front turns right (+yaw); ~20 cm slide = ~90 deg smooth spin!
+            val dYaw = (dx * 7.8f).coerceIn(-0.22f, 0.22f)
+            targetYawRad = normalizeAngleRad(targetYawRad + dYaw)
         } else {
-            fineOffsetX = (fineOffsetX + dx).coerceIn(-0.14f, 0.14f)
-            fineOffsetY = (fineOffsetY + dy).coerceIn(-0.02f, 0.16f)
-            fineOffsetZ = (fineOffsetZ + dz).coerceIn(-0.14f, 0.14f)
+            fineOffsetX = (fineOffsetX + dx).coerceIn(-0.18f, 0.18f)
+            fineOffsetY = (fineOffsetY + dy).coerceIn(-0.04f, 0.18f)
+            fineOffsetZ = (fineOffsetZ + dz).coerceIn(-0.18f, 0.18f)
             _uiState.update { it.copy(stageTrimCm = (fineOffsetY * 100f).toInt()) }
         }
         updateSpatialTransforms()
     }
 
     fun handleBareHandDragEnd() {
+        if (!isPinchingAvatar) return
         isPinchingAvatar = false
-        hasPrevRawHandPos = false
+        pinchPassedDeadzone = false
         savePrefs()
         refreshPinchFeedbackColor()
         _uiState.update { it.copy(isPinchingAvatar = false) }
+        // Snap stationary collider cleanly to the avatar's new resting offset only after pinch release!
+        updateSpatialTransforms(force = true)
+        Log.i(TAG, "Bare-hand drag END yawDeg=${(targetYawRad * 180f / PI.toFloat()).toInt()} offset=(${fineOffsetX}, ${fineOffsetY}, ${fineOffsetZ})")
     }
 
     fun toggleBodyPinchMode() {
@@ -879,10 +937,10 @@ class ShowcaseSpatialController(private val context: Context) {
     }
 
     fun adjustFloorHeightCm(deltaCm: Int) {
-        fineOffsetY = (fineOffsetY + deltaCm * 0.01f).coerceIn(-0.02f, 0.16f)
+        fineOffsetY = (fineOffsetY + deltaCm * 0.01f).coerceIn(-0.04f, 0.18f)
         savePrefs()
         _uiState.update { it.copy(stageTrimCm = (fineOffsetY * 100f).toInt()) }
-        updateSpatialTransforms()
+        updateSpatialTransforms(force = true)
     }
 
     fun setHeightCm(newCm: Int) {

@@ -47,7 +47,6 @@ import com.pico.spatial.ui.foundation.dsl.WindowContainerSize
 import com.pico.spatial.ui.foundation.dsl.launch
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
-import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import com.pico.spatial.ui.foundation.layout.Box3D
 import com.pico.spatial.ui.foundation.layout.requiredDepth
 import com.pico.spatial.ui.platform.LengthUnit
@@ -85,12 +84,12 @@ class MainApplication : Application() {
         super.onCreate()
 
         launch {
-            // Window #1: Compact Desk-Sized 3D Stereoscopic Avatar Volumetric Window (0.46m x 0.54m x 0.46m for 35cm figurine!)
+            // Window #1: Compact Desk-Sized 3D Stereoscopic Avatar Volumetric Window (0.52m x 0.62m x 0.52m for 35cm figurine!)
             WindowContainer(
                 id = "NeroAvatarShowcaseVolume",
                 form = Form.Volumetric,
                 properties = {
-                    defaultSize = WindowContainerSize(0.46f, 0.54f, 0.46f, LengthUnit.Meters)
+                    defaultSize = WindowContainerSize(0.52f, 0.62f, 0.52f, LengthUnit.Meters)
                     resizeType = ContainerResizeType.Automatic
                     enableMaterialBackground = false
                     volumeAlignment = VolumeAlignment.Gravity
@@ -153,32 +152,33 @@ fun AvatarVolumetricStage(controller: ShowcaseSpatialController) {
         }
     }
 
-    val pxToMeters = remember(density) {
+    val mPerPx = remember(density) {
         val pxPerDp = density.density.coerceAtLeast(1f)
         1f / (1000f * pxPerDp)
+    }
+
+    val dragTargets = remember(controller) {
+        TargetEntity.any { entity -> controller.matchesInteractiveEntity(entity) }
     }
 
     Box3D(
         modifier = Modifier
             .fillMaxSize()
-            .requiredDepth(460.dp),
+            .requiredDepth(520.dp),
     ) {
         SpatialView(
             modifier = Modifier
                 .fillMaxSize()
-                .requiredDepth(460.dp)
-                .pointerInput(controller) {
-                    detectSpatialTapGesture(context, TargetEntity.any()) {
-                        controller.handleAvatarTap()
-                    }
-                }
-                .pointerInput(controller) {
+                .requiredDepth(520.dp)
+                .pointerInput(controller, mPerPx) {
                     detectSpatialDragGesture(
                         context = context,
-                        targetedToEntity = TargetEntity.any(),
+                        targetedToEntity = dragTargets,
                         onDragStart = { _, dragVal ->
-                            val raw = dragVal.inputDevicePose.rawPosition
-                            controller.handleBareHandDragStart(raw.x, raw.y, raw.z)
+                            controller.handleBareHandDragStart(
+                                hitEntity = dragVal.targetEntity,
+                                interactionKind = dragVal.interactionKind,
+                            )
                         },
                         onDragEnd = {
                             controller.handleBareHandDragEnd()
@@ -187,15 +187,11 @@ fun AvatarVolumetricStage(controller: ShowcaseSpatialController) {
                             controller.handleBareHandDragEnd()
                         },
                         onDrag = { dragVal ->
-                            val raw = dragVal.inputDevicePose.rawPosition
                             val d = dragVal.dragAmount
                             controller.handleBareHandDragDelta(
-                                rawHandX = raw.x,
-                                rawHandY = raw.y,
-                                rawHandZ = raw.z,
-                                fallbackDxMeters = d.x * pxToMeters,
-                                fallbackDyMeters = d.y * pxToMeters,
-                                fallbackDzMeters = d.z * pxToMeters,
+                                dxMeters = d.x * mPerPx,
+                                dyMeters = -d.y * mPerPx,
+                                dzMeters = d.z * mPerPx,
                             )
                         },
                     )
@@ -303,7 +299,7 @@ fun IndependentControlPanelWindow(controller: ShowcaseSpatialController) {
                 .padding(horizontal = 10.dp, vertical = 6.dp),
         ) {
             Text(
-                text = "🖐 Bare Hands: Pinch the PICO white bottom bar beneath either this Panel or the 3D Avatar to drag & place them anywhere in your room! Pinch & slide on the 3D Avatar to spin 360°.",
+                text = "🖐 Bare Hands: Look at the PICO white bottom bar under the Character's feet (or under this Panel) and pinch to drag & place anywhere in your room! Pinch the Character's chest & slide left/right to rotate 360°.",
                 color = Color(0xFFE0F2FE),
                 fontSize = 11.sp,
             )
@@ -384,14 +380,14 @@ fun IndependentControlPanelWindow(controller: ShowcaseSpatialController) {
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Button(onClick = { controller.rotateAvatarByDegrees(-35f) }) {
-                    Text("⟲ -35°", fontSize = 12.sp)
+                Button(onClick = { controller.rotateAvatarByDegrees(-45f) }) {
+                    Text("⟲ -45°", fontSize = 12.sp)
                 }
                 Button(onClick = { controller.resetAvatarStageOffsetAndFacing() }) {
                     Text("Reset", fontSize = 12.sp)
                 }
-                Button(onClick = { controller.rotateAvatarByDegrees(35f) }) {
-                    Text("+35° ⟳", fontSize = 12.sp)
+                Button(onClick = { controller.rotateAvatarByDegrees(45f) }) {
+                    Text("+45° ⟳", fontSize = 12.sp)
                 }
             }
         }
